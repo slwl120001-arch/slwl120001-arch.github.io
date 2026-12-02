@@ -112,8 +112,8 @@ h1.hero__h em{font-style:italic;font-weight:400}
 
 /* ---------- bundle bar ---------- */
 .bundle{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(30,30,26,.97);color:var(--paper);
-  transform:translateY(102%);transition:transform .2s ease;padding-bottom:env(safe-area-inset-bottom)}
-.bundle[data-open="1"]{transform:translateY(0)}
+  transform:translateY(102%);visibility:hidden;transition:transform .2s ease,visibility .2s;padding-bottom:env(safe-area-inset-bottom)}
+.bundle[data-open="1"]{transform:translateY(0);visibility:visible}
 .bundle__in{max-width:1120px;margin:0 auto;padding:9px 16px 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bundle__label{font-family:var(--mono);font-size:9px;letter-spacing:.16em;color:#CFD6C9;text-transform:uppercase}
 .bundle__sum{font-family:var(--mono);font-size:14px;letter-spacing:.02em}
