@@ -227,7 +227,7 @@ h1.hero__h em{font-style:italic;font-weight:400}
 
 /* ---------- footer ---------- */
 footer{margin:34px 0 0;border-top:1px solid var(--rule2);padding:18px 0 90px}
-footer .mono{line-height:1.7}
+footer .mono{line-height:1.75;text-transform:none;letter-spacing:.02em;font-size:10.5px;color:var(--mute)}
 footer a{color:var(--ink2)}
 
 /* ---------- product page ---------- */
