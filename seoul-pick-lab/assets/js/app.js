@@ -9,7 +9,7 @@
   var SKIN_LABEL = { all: "All skin", oily: "Oily & pore", dry: "Dry", sensitive: "Sensitive", acne: "Acne-prone" };
   var CONCERN_LABEL = { glass: "Glass skin", pores: "Pores & exfoliation", barrier: "Barrier & hydration", lip: "Lip & overnight" };
   var BUDGET_LABEL = { under15: "Under $15", under25: "Under $25", set60: "Free-ship set" };
-  var STEP_LABEL = { 1: ["01", "PREP"], 2: ["02", "TREAT"], 3: ["03", "SEAL & PROTECT"] };
+  var STEP_LABEL = { 1: ["01", "PREP"], 2: ["02", "TREAT"], 3: ["03", "SEAL"] };
 
   var state = { skin: "all", concern: "glass", budget: "under25" };
   var bundle = [];
@@ -83,12 +83,13 @@
     var wrap = document.getElementById("fallbackNote");
     var count = document.getElementById("matchCount");
 
-    count.textContent = res.list.length + " match" + (res.list.length === 1 ? "" : "es") + " · " + BUDGET_LABEL[state.budget];
+    count.textContent = res.list.length + (res.exact ? " match" : " closest pick") + (res.list.length === 1 ? "" : "s") +
+      " · " + BUDGET_LABEL[state.budget] + (res.exact ? "" : " (relaxed)");
 
     rEl.innerHTML = routine.map(function (r) {
       var p = r.p, st = STEP_LABEL[p.step];
       var why = r.fallback ? "Closest " + st[1].toLowerCase() + " pick" : (CONCERN_LABEL[state.concern] + (state.skin !== "all" ? " · " + SKIN_LABEL[state.skin] : ""));
-      return '<div class="step" data-open="' + p.id + '" role="link" tabindex="0" aria-label="' + esc(p.brand + " " + p.name + " — open record") + '">' +
+      return '<div class="step" data-record="' + p.id + '" role="link" tabindex="0" aria-label="' + esc(p.brand + " " + p.name + " — open record") + '">' +
         '<span class="step__no"><b>' + st[0] + '</b>' + st[1] + '</span>' +
         '<span class="step__img"><img src="' + p.image + '" alt="' + esc(p.brand + " " + p.name) + '" width="120" height="120" loading="eager"></span>' +
         '<span class="step__body">' +
@@ -112,7 +113,7 @@
         '<div class="card__img"><img src="' + p.image + '" alt="' + esc(p.brand + " " + p.name) + '" width="300" height="300" loading="lazy"></div>' +
         '<div class="card__body">' +
           '<span class="card__brand">' + esc(p.brand) + '</span>' +
-          '<a class="card__name" href="#p=' + encodeURIComponent(p.id) + '" data-open="' + p.id + '">' + esc(p.name) + '</a>' +
+          '<a class="card__name" href="#p=' + encodeURIComponent(p.id) + '" data-record="' + p.id + '">' + esc(p.name) + '</a>' +
           '<span class="card__sub">' + esc(p.seoul) + '</span>' +
           '<span class="card__row"><span class="card__price">' + money(p.price) + '</span>' +
           '<button class="card__add" type="button" data-add="' + p.id + '" data-on="' + (bundle.indexOf(p.id) >= 0 ? 1 : 0) + '">' + (bundle.indexOf(p.id) >= 0 ? "In set ✓" : "+ Set") + '</button></span>' +
@@ -225,8 +226,8 @@
     var add = e.target.closest("[data-add]");
     if (add) { e.preventDefault(); e.stopPropagation(); toggleBundle(add.getAttribute("data-add")); return; }
 
-    var open = e.target.closest("[data-open]");
-    if (open) { e.preventDefault(); openModal(open.getAttribute("data-open")); return; }
+    var open = e.target.closest("[data-record]");
+    if (open) { e.preventDefault(); openModal(open.getAttribute("data-record")); return; }
 
     if (e.target.closest("[data-close]")) { closeModal(); return; }
 
@@ -261,7 +262,7 @@
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && document.getElementById("modal").getAttribute("data-open") === "1") closeModal();
     if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("step")) {
-      e.preventDefault(); openModal(e.target.getAttribute("data-open"));
+      e.preventDefault(); openModal(e.target.getAttribute("data-record"));
     }
   });
 
