@@ -23,13 +23,13 @@
   function money(v) { return "$" + (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, ""); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
 
-  function skinOk(p) { return state.skin === "all" || p.skins.indexOf(state.skin) >= 0; }
+  function skinOk(p) { return state.skin === "all" || p.skins.indexOf(state.skin) >= 0 || p.skins.indexOf("all") >= 0; }
   function concernOk(p) { return p.concerns.indexOf(state.concern) >= 0; }
   function budgetOk(p) { return p.bands.indexOf(state.budget) >= 0; }
 
   function score(p) {
     var s = 0;
-    if (state.skin !== "all" && p.skins.indexOf(state.skin) >= 0) s += 3;
+    if (state.skin !== "all" && (p.skins.indexOf(state.skin) >= 0 || p.skins.indexOf("all") >= 0)) s += 3;
     if (p.concerns.indexOf(state.concern) >= 0) s += 3;
     if (p.bands.indexOf(state.budget) >= 0) s += 1;
     return s;
