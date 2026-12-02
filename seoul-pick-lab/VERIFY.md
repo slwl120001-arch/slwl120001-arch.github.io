@@ -43,7 +43,7 @@ texture/feel/mistake/Seoul method/skip/fact and every how-to step), **featured**
 least one pick on the concern), quick-jump and sticky-bar markup, affiliate config, and all 60 filter
 combinations (only `Lip & Overnight × Under $15` has no exact match — the UI says so).
 
-## Browser pass — `tools/verify.py` (0 failures, local)
+## Browser pass — `tools/verify.py` (0 failures, local) and `--live` (0 failures, production)
 
 Mobile **390×844**, desktop **1440×900**:
 
@@ -76,6 +76,15 @@ Mobile **390×844**, desktop **1440×900**:
 | `spl_mobile_fallback.png`, `spl_checker_warn.png`, `spl_checker_synergy.png`, `spl_mobile_bundle.png` | fallback, checker verdicts, bundle bar |
 | `spl_desktop_top.png`, `spl_desktop_full.png`, `spl_desktop_modal.png` | desktop |
 | `spl_product_medicube.png` | product page with the compressed copy |
+
+## Live checks (2026-12-03, after Pages rebuild, commit 1123288)
+
+- `verify.py --live` → **0 failures**: tabs bottom 76 px, first routine top 583 px, singular `1 match`,
+  preset → 3 matches / 3 steps, one-line facts `[]`, buy bar top 787 / bottom 844
+- page errors 0; count on load `9 matches · Under $25`; Pore Reset → `3 matches`
+- live mobile screenshots: `live_390_1_first_screen.png`, `live_390_2_conflict_check.png`,
+  `live_390_3_preset_pores.png`, `live_390_4_cards.png`, `live_390_5_modal_top.png`,
+  `live_390_6_modal_mid.png`
 
 ## Not confirmed from here
 
