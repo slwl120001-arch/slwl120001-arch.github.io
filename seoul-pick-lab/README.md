@@ -10,8 +10,13 @@ Live: https://slwl120001-arch.github.io/seoul-pick-lab/
 
 | Piece | Detail |
 |---|---|
+| Quick jump | Sticky `[ 01 Routine Finder ]` / `[ 02 Conflict Check ]` tabs, on the first screen at 390 px; the current tab follows the scroll. |
+| Today's lab pick | One-line spotlight above the finder. `CONFIG["featuredId"]` in `tools/products.py` is the only knob; clicking opens the record. Empty the field and it rotates through the shelf by day of year. |
+| 1-tap presets | `🔥 Viral Glass Skin`, `🫧 Pore Reset`, `🛡️ Barrier SOS`: one tap sets skin × concern × budget and shows a curated 3-step routine. They never add to the free-ship set. |
 | Finder | 3 chip rows (skin type · concern · budget) → 3-step routine (PREP → TREAT → SEAL) + all matches. No page reload, no fetch: product data is inlined. |
 | 14 product records | `product/{slug}.html` with Product + FAQPage + BreadcrumbList JSON-LD, texture, actives, Seoul method, mistake/Seoul comparison, honest skip verdict, YouTube embed, two buy buttons. |
+| Instant actions | Every routine card and grid card carries `Details` (opens the record), `Buy ↗` (Amazon search, new tab) and a `+` free-ship toggle — no modal needed. |
+| Sticky buy bar | The record sheet keeps `Check on Amazon US` / `Shop Olive Young Global` pinned to the bottom while the body scrolls. |
 | Ingredient checker | Pick any two products/actives → Barrier warning and/or Seoul glow synergy, with a "use it like this" schedule. Two taps, ~150 ms. |
 | Bundle builder | Free-ship set bar: running total against the US$60 Olive Young Global free-shipping threshold, saved in localStorage. |
 | Affiliate switch | `tools/products.py` → `CONFIG["affiliateTags"]` (`amazon_us`, `olive_young_global`, `yesstyle`). Empty = plain links. |
@@ -20,7 +25,7 @@ Live: https://slwl120001-arch.github.io/seoul-pick-lab/
 
 ```bash
 python3 tools/build.py       # index, 14 product pages, OG images, sitemap, robots
-python3 tools/validate.py    # 569 structural/data checks
+python3 tools/validate.py    # 811 structural/data/copy checks
 LD_LIBRARY_PATH=/workspace/.browserlibs/usr/lib/x86_64-linux-gnu \
 FONTCONFIG_FILE=/workspace/.fonts/fonts.conf python3 tools/verify.py   # 390x844 + 1440x900 browser pass
 ```
@@ -29,6 +34,9 @@ Add `--live` to `verify.py` to run the same pass against the deployed URL.
 
 ## Data rules
 
+- Copy rule (UX v2): every product fact is one line, at most 14 words — texture, each how-to step,
+  common mistake, Seoul method, who should skip. No paragraphs; the reader scans and buys.
+  `validate.py` enforces the word cap and `verify.py` checks each fact renders on one line at 390 px.
 - Actives/percentages come from brand product pages and official storefront listings (read 2026-12-03).
 - Prices are **estimates** in USD; the UI says so and the retailer's live price applies.
 - Product images are brand-owned packshots used for identification; each record names the source.

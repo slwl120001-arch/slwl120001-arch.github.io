@@ -5,6 +5,8 @@
   var PRODUCTS = window.SPL_PRODUCTS || [];
   var CONFIG = window.SPL_CONFIG || { bundle: { threshold: 60 }, currency: "USD" };
   var THRESHOLD = (CONFIG.bundle && CONFIG.bundle.threshold) || 60;
+  var PRESETS = CONFIG.presets || [];
+  var activePreset = null;
 
   var SKIN_LABEL = { all: "All skin", oily: "Oily & pore", dry: "Dry", sensitive: "Sensitive", acne: "Acne-prone" };
   var CONCERN_LABEL = { glass: "Glass skin", pores: "Pores & exfoliation", barrier: "Barrier & hydration", lip: "Lip & overnight" };
@@ -78,18 +80,31 @@
   /* ---------- render: routine ---------- */
   function render() {
     var res = pick();
-    var routine = routineFor(res.list);
+    var pr = activePreset ? presetById(activePreset) : null;
+    var routine = [];
+    if (pr && pr.top && pr.top.length) {
+      routine = pr.top.map(function (id) { return { p: byId(id), fallback: false }; })
+        .filter(function (r) { return r.p; });
+    }
+    if (routine.length !== 3) routine = routineFor(res.list);
     var rEl = document.getElementById("routine");
     var wrap = document.getElementById("fallbackNote");
     var count = document.getElementById("matchCount");
 
-    count.textContent = res.list.length + (res.exact ? " match" : " closest pick") + (res.list.length === 1 ? "" : "s") +
-      " · " + BUDGET_LABEL[state.budget] + (res.exact ? "" : " (relaxed)");
+    var n = res.list.length;
+    var noun = res.exact ? (n === 1 ? "match" : "matches") : (n === 1 ? "closest pick" : "closest picks");
+    count.textContent = n + " " + noun + (pr ? "" : " · " + BUDGET_LABEL[state.budget] + (res.exact ? "" : " (relaxed)"));
+    var tag = document.getElementById("routineTag");
+    if (tag) {
+      tag.textContent = pr ? (pr.emoji + " " + pr.label) : "";
+      tag.setAttribute("data-on", pr ? "1" : "0");
+    }
 
     rEl.innerHTML = routine.map(function (r) {
       var p = r.p, st = STEP_LABEL[p.step];
       var why = r.fallback ? "Closest " + st[1].toLowerCase() + " pick" : (CONCERN_LABEL[state.concern] + (state.skin !== "all" ? " · " + SKIN_LABEL[state.skin] : ""));
-      return '<div class="step" data-record="' + p.id + '" role="link" tabindex="0" aria-label="' + esc(p.brand + " " + p.name + " — open record") + '">' +
+      var inSet = bundle.indexOf(p.id) >= 0;
+      return '<div class="step" data-record="' + p.id + '">' +
         '<span class="step__no"><b>' + st[0] + '</b>' + st[1] + '</span>' +
         '<span class="step__img"><img src="' + p.image + '" alt="' + esc(p.brand + " " + p.name) + '" width="120" height="120" loading="eager"></span>' +
         '<span class="step__body">' +
@@ -97,8 +112,12 @@
           '<span class="step__name">' + esc(p.name) + '</span>' +
           '<span class="step__meta"><span class="p">' + money(p.price) + '</span><span>' + esc(p.sub) + '</span>' + (r.fallback ? '<span class="step__flag">closest ' + st[1].toLowerCase() + '</span>' : '') + '</span>' +
           '<span class="step__why">' + esc(p.seoul) + (r.fallback ? '' : ' — ' + esc(why)) + '</span>' +
+          '<span class="step__acts">' +
+            '<button class="mini" type="button" data-record="' + p.id + '" aria-label="Details for ' + esc(p.brand + " " + p.name) + '">Details</button>' +
+            '<a class="mini mini--buy" href="' + p.amazon + '" target="_blank" rel="noopener nofollow" aria-label="Buy ' + esc(p.brand + " " + p.name) + ' — opens an Amazon US search">Buy ↗</a>' +
+            '<button class="step__add" type="button" data-add="' + p.id + '" aria-label="' + (inSet ? "Remove " : "Add ") + esc(p.name) + (inSet ? " from" : " to") + ' the free-ship set" aria-pressed="' + (inSet ? "true" : "false") + '" data-on="' + (inSet ? 1 : 0) + '">' + (inSet ? "✓" : "+") + '</button>' +
+          '</span>' +
         '</span>' +
-        '<button class="step__add" type="button" data-add="' + p.id + '" aria-label="Add ' + esc(p.name) + ' to the free-ship set" data-on="' + (bundle.indexOf(p.id) >= 0 ? 1 : 0) + '">' + (bundle.indexOf(p.id) >= 0 ? "✓" : "+") + '</button>' +
       '</div>';
     }).join("");
 
@@ -108,15 +127,20 @@
     document.getElementById("gridCount").textContent = res.list.length + " of " + PRODUCTS.length;
     g.innerHTML = res.list.map(function (p) {
       var st = STEP_LABEL[p.step];
+      var inSet = bundle.indexOf(p.id) >= 0;
       return '<article class="card">' +
         '<span class="card__step">' + st[0] + ' ' + st[1] + '</span>' +
-        '<div class="card__img"><img src="' + p.image + '" alt="' + esc(p.brand + " " + p.name) + '" width="300" height="300" loading="lazy"></div>' +
+        '<div class="card__img" data-record="' + p.id + '\" role="button" tabindex="0" aria-label="Open the record for ' + esc(p.brand + " " + p.name) + '"><img src="' + p.image + '" alt="' + esc(p.brand + " " + p.name) + '" width="300" height="300" loading="lazy"></div>' +
         '<div class="card__body">' +
           '<span class="card__brand">' + esc(p.brand) + '</span>' +
           '<a class="card__name" href="#p=' + encodeURIComponent(p.id) + '" data-record="' + p.id + '">' + esc(p.name) + '</a>' +
           '<span class="card__sub">' + esc(p.seoul) + '</span>' +
           '<span class="card__row"><span class="card__price">' + money(p.price) + '</span>' +
-          '<button class="card__add" type="button" data-add="' + p.id + '" data-on="' + (bundle.indexOf(p.id) >= 0 ? 1 : 0) + '">' + (bundle.indexOf(p.id) >= 0 ? "In set ✓" : "+ Set") + '</button></span>' +
+          '<button class="card__add" type="button" data-add="' + p.id + '" aria-label="' + (inSet ? "Remove " : "Add ") + esc(p.name) + (inSet ? " from" : " to") + ' the free-ship set" aria-pressed="' + (inSet ? "true" : "false") + '" data-on="' + (inSet ? 1 : 0) + '">' + (inSet ? "✓ In set" : "+ Set") + '</button></span>' +
+          '<span class="card__acts">' +
+            '<button class="card__det" type="button" data-record="' + p.id + '" aria-label="Details for ' + esc(p.brand + " " + p.name) + '">Details</button>' +
+            '<a class="card__buy" href="' + p.amazon + '" target="_blank" rel="noopener nofollow" aria-label="Buy ' + esc(p.brand + " " + p.name) + ' — opens an Amazon US search">Buy ↗</a>' +
+          '</span>' +
         '</div></article>';
     }).join("");
   }
@@ -174,7 +198,7 @@
       '<div class="mbody">' +
         '<div class="sect"><div class="sect__h"><span>What\'s in it</span><i></i></div>' +
           '<table class="actives">' + p.actives.map(function (a) { return '<tr><th>' + esc(a.k) + '</th><td>' + esc(a.v) + '</td></tr>'; }).join("") + '</table>' +
-          '<p class="note"><b>Texture:</b> ' + esc(p.texture) + ' ' + esc(p.feel) + '</p>' +
+          '<p class="note"><b>Texture:</b> ' + esc(p.texture) + '</p>' +
         '</div>' +
         '<div class="sect"><div class="sect__h"><span>How to use it — Seoul method</span><i></i></div>' +
           '<ol class="how">' + p.howto.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join("") + '</ol>' +
@@ -193,19 +217,21 @@
             '<img src="https://i.ytimg.com/vi/' + esc(p.video.id) + '/hqdefault.jpg" alt="' + esc(p.video.title) + '" loading="lazy" width="480" height="360">' +
             '<button type="button" data-play="1" aria-label="Play video: ' + esc(p.video.title) + '"><span class="play">▶</span><span class="cap">▶ ' + esc(p.video.channel) + '</span></button>' +
           '</div>' +
-          '<p class="note">' + esc(p.video.title) + ' — ' + esc(p.video.channel) + ' (YouTube, loaded only when you press play). <a href="https://www.youtube.com/watch?v=' + esc(p.video.id) + '" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>' +
+          '<p class="note">' + esc(p.video.channel) + ' · loaded only when you press play. <a href="https://www.youtube.com/watch?v=' + esc(p.video.id) + '" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>' +
         '</div>' +
-        '<div class="buy">' +
-          '<a href="' + p.amazon + '" target="_blank" rel="noopener nofollow">Check on Amazon US <small>search</small></a>' +
-          '<a class="alt" href="' + p.oy + '" target="_blank" rel="noopener nofollow">Shop Olive Young Global <small>search</small></a>' +
-        '</div>' +
-        '<p class="note">' + esc(p.fact) + ' Prices are estimates; the retailer\'s live price applies. Links are unaffiliated while no affiliate tag is configured.</p>' +
+        '<p class="note">' + esc(p.fact) + '</p>' +
+        '<p class="note">Estimate only; the retailer\'s live price applies. Links are unaffiliated.</p>' +
         '<div class="mfoot">' +
           '<button type="button" data-add="' + p.id + '" data-on="' + (inSet ? 1 : 0) + '">' + (inSet ? "✓ In your free-ship set" : "+ Add to the free-ship set") + '</button>' +
           '<a href="' + p.url + '" style="text-decoration:none"><button type="button">Full record →</button></a>' +
         '</div>' +
         '<p class="note">' + esc(p.image_note || "") + '</p>' +
       '</div>';
+
+    var barAm = document.getElementById("mBarAm"), barOy = document.getElementById("mBarOy");
+    barAm.href = p.amazon; barOy.href = p.oy;
+    barAm.setAttribute("aria-label", "Check " + p.brand + " " + p.name + " on Amazon US — opens a search");
+    barOy.setAttribute("aria-label", "Shop " + p.brand + " " + p.name + " on Olive Young Global — opens a search");
 
     document.getElementById("modal").setAttribute("data-open", "1");
     document.body.style.overflow = "hidden";
@@ -226,8 +252,9 @@
     var add = e.target.closest("[data-add]");
     if (add) { e.preventDefault(); e.stopPropagation(); toggleBundle(add.getAttribute("data-add")); return; }
 
+    var link = e.target.closest("a[href]");
     var open = e.target.closest("[data-record]");
-    if (open) { e.preventDefault(); openModal(open.getAttribute("data-record")); return; }
+    if (open && (!link || link.hasAttribute("data-record"))) { e.preventDefault(); openModal(open.getAttribute("data-record")); return; }
 
     if (e.target.closest("[data-close]")) { closeModal(); return; }
 
@@ -245,12 +272,15 @@
       return;
     }
 
+    var preset = e.target.closest("[data-preset]");
+    if (preset) { applyPreset(preset.getAttribute("data-preset")); return; }
+
     var chip = e.target.closest(".chip");
     if (chip) {
       if (chip.hasAttribute("data-skin")) state.skin = chip.getAttribute("data-skin");
       if (chip.hasAttribute("data-concern")) state.concern = chip.getAttribute("data-concern");
       if (chip.hasAttribute("data-budget")) state.budget = chip.getAttribute("data-budget");
-      syncChips(); render();
+      syncChips(); syncPresetFromState(); render();
       return;
     }
 
@@ -261,7 +291,8 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && document.getElementById("modal").getAttribute("data-open") === "1") closeModal();
-    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("step")) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.getAttribute && e.target.getAttribute("data-record") &&
+        !e.target.closest("button, a")) {
       e.preventDefault(); openModal(e.target.getAttribute("data-record"));
     }
   });
@@ -272,8 +303,92 @@
     document.querySelectorAll("#budgetChips .chip").forEach(function (c) { c.setAttribute("aria-pressed", c.getAttribute("data-budget") === state.budget ? "true" : "false"); });
   }
 
+  /* ---------- 1-tap presets ---------- */
+  function presetById(id) {
+    for (var i = 0; i < PRESETS.length; i++) if (PRESETS[i].id === id) return PRESETS[i];
+    return null;
+  }
+
+  function renderPresets() {
+    document.querySelectorAll("[data-preset]").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-preset") === activePreset ? "true" : "false");
+    });
+  }
+
+  function syncPresetFromState() {
+    activePreset = null;
+    PRESETS.forEach(function (pr) {
+      if (pr.skin === state.skin && pr.concern === state.concern && pr.budget === state.budget) activePreset = pr.id;
+    });
+    renderPresets();
+  }
+
+  function applyPreset(id) {
+    var pr = presetById(id);
+    if (!pr) return;
+    state.skin = pr.skin; state.concern = pr.concern; state.budget = pr.budget;
+    activePreset = pr.id;
+    syncChips(); renderPresets(); render();
+    // A preset never adds anything to the free-ship set — the visitor picks.
+    var head = document.querySelector(".rhead");
+    if (head && head.getBoundingClientRect().top > window.innerHeight - 150) {
+      head.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /* ---------- today's lab pick ---------- */
+  function todayISO() {
+    var d = new Date();
+    return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+  }
+
+  function renderFeatured() {
+    var btn = document.getElementById("featBtn");
+    if (!btn) return;
+    var p = CONFIG.featuredId ? byId(CONFIG.featuredId) : null;
+    if (!p) {
+      var d = new Date();
+      var doy = Math.floor((d - new Date(d.getFullYear(), 0, 0)) / 86400000);
+      p = PRODUCTS[doy % PRODUCTS.length];
+    }
+    if (!p) return;
+    btn.setAttribute("data-record", p.id);
+    btn.setAttribute("aria-label", "Today's lab pick: " + p.brand + " " + p.name + " — open the record");
+    var img = btn.querySelector(".feat__img img");
+    img.src = p.image; img.alt = p.brand + " " + p.name;
+    document.getElementById("featName").innerHTML = esc(p.brand + " " + p.name);
+    document.getElementById("featPrice").textContent = money(p.price);
+    var t = document.getElementById("featDate");
+    var iso = todayISO();
+    t.textContent = iso; t.setAttribute("datetime", iso);
+  }
+
+  /* ---------- quick jump tabs ---------- */
+  function setJump(name) {
+    document.querySelectorAll("[data-jump]").forEach(function (a) {
+      if (a.getAttribute("data-jump") === name) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+  }
+
+  var jumpTick = false;
+  function trackJump() {
+    var c = document.getElementById("checker");
+    if (!c) return;
+    setJump(c.getBoundingClientRect().top <= 150 ? "checker" : "finder");
+  }
+
+  window.addEventListener("scroll", function () {
+    if (jumpTick) return;
+    jumpTick = true;
+    requestAnimationFrame(function () { jumpTick = false; trackJump(); });
+  }, { passive: true });
+
   render();
   renderBundle();
+  renderFeatured();
+  renderPresets();
+  trackJump();
 
   var m = location.hash.match(/^#p=(.+)$/);
   if (m) openModal(decodeURIComponent(m[1]), false);
