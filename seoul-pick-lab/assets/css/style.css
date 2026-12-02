@@ -33,9 +33,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- top bar ---------- */
 .top{position:sticky;top:0;z-index:30;background:rgba(250,248,242,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule2)}
 .top__in{max-width:1120px;margin:0 auto;padding:9px 16px;display:flex;align-items:baseline;gap:10px}
-.brand{font-family:var(--serif);font-weight:300;font-size:19px;letter-spacing:.12em;text-decoration:none;white-space:nowrap}
+.brand{font-family:var(--serif);font-weight:300;font-size:17px;letter-spacing:.1em;text-decoration:none;white-space:nowrap}
 .brand b{font-weight:600}
-.top__rec{margin-left:auto;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--mute);white-space:nowrap;flex:0 0 auto}
+.top__rec{margin-left:auto;padding-left:8px;font-family:var(--mono);font-size:8px;letter-spacing:.1em;color:var(--mute);white-space:nowrap;flex:0 0 auto}
 .top__rec .rec-loc{display:none}
 .top__nav{display:none}
 
@@ -50,7 +50,7 @@ h1.hero__h em{font-style:italic;font-weight:400}
 
 /* ---------- console (filters) ---------- */
 .console{margin:10px 0 0;border-top:1px solid var(--rule2)}
-.frow{display:flex;gap:9px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--rule)}
+.frow{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--rule)}
 .frow__lab{flex:0 0 62px;padding-top:8px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--sage);text-transform:uppercase;line-height:1.35}
 .frow__lab b{display:block;color:var(--ink);font-size:9px;letter-spacing:.2em}
 .chips{display:flex;flex-wrap:wrap;gap:5px;padding:1px 0}
@@ -69,7 +69,7 @@ h1.hero__h em{font-style:italic;font-weight:400}
 /* ---------- routine ---------- */
 .routine{display:grid;gap:8px;margin:10px 0 0}
 .step{display:grid;grid-template-columns:42px 72px 1fr;gap:9px;align-items:center;background:var(--paper2);
-  border:1px solid var(--rule);padding:8px;color:inherit;position:relative;cursor:pointer;transition:border-color .12s}
+  border:1px solid var(--rule);padding:8px 30px 8px 8px;color:inherit;position:relative;cursor:pointer;transition:border-color .12s}
 .step:hover{border-color:var(--ink2)}
 .step__no{font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--sage);line-height:1.4;text-align:center;border-right:1px solid var(--rule);padding-right:6px}
 .step__no b{display:block;font-family:var(--serif);font-size:24px;color:var(--ink);font-weight:400;letter-spacing:0}
