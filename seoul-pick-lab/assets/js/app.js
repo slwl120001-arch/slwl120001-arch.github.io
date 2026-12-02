@@ -193,7 +193,7 @@
             '<img src="https://i.ytimg.com/vi/' + esc(p.video.id) + '/hqdefault.jpg" alt="' + esc(p.video.title) + '" loading="lazy" width="480" height="360">' +
             '<button type="button" data-play="1" aria-label="Play video: ' + esc(p.video.title) + '"><span class="play">▶</span><span class="cap">▶ ' + esc(p.video.channel) + '</span></button>' +
           '</div>' +
-          '<p class="note">' + esc(p.video.title) + ' — ' + esc(p.video.channel) + ' (YouTube, loaded only when you press play).</p>' +
+          '<p class="note">' + esc(p.video.title) + ' — ' + esc(p.video.channel) + ' (YouTube, loaded only when you press play). <a href="https://www.youtube.com/watch?v=' + esc(p.video.id) + '" target="_blank" rel="noopener">Watch on YouTube ↗</a></p>' +
         '</div>' +
         '<div class="buy">' +
           '<a href="' + p.amazon + '" target="_blank" rel="noopener nofollow">Check on Amazon US <small>search</small></a>' +

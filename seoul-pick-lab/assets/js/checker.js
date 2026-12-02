@@ -160,6 +160,7 @@
       return;
     }
     var conf = match(it, "conflict"), syn = match(it, "synergy"), my = myth(it);
+    syn = syn.slice(0, conf.length ? 1 : 2);
     var html = '<div class="combo"><span>' + esc(it.a.name) + '</span><i>×</i><span>' + esc(it.b.name) + '</span></div>';
     if (conf.length && syn.length) {
       html += '<p class="combo__note">Both apply. The conflict is about the same slot — separate them in time and the synergy still holds.</p>';

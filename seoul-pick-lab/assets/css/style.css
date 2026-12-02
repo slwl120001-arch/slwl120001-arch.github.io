@@ -184,6 +184,7 @@ h1.hero__h em{font-style:italic;font-weight:400}
 /* ---------- checker ---------- */
 .checker-teaser{margin:12px 0 0;border-top:1px solid var(--rule);padding-top:8px}
 .checker-teaser a{font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--sage)}
+#finder,#all,#checker,#method{scroll-margin-top:58px}
 .checker{margin:34px 0 0;border-top:1px solid var(--rule2);padding-top:14px}
 .checker__head{margin-bottom:10px}
 .checker__h2{font-family:var(--serif);font-weight:300;font-size:24px;line-height:1.1;margin:0 0 5px;max-width:20em}
