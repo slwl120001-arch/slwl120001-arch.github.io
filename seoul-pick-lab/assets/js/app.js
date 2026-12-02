@@ -88,17 +88,17 @@
     rEl.innerHTML = routine.map(function (r) {
       var p = r.p, st = STEP_LABEL[p.step];
       var why = r.fallback ? "Closest " + st[1].toLowerCase() + " pick" : (CONCERN_LABEL[state.concern] + (state.skin !== "all" ? " · " + SKIN_LABEL[state.skin] : ""));
-      return '<a class="step" href="#p=' + encodeURIComponent(p.id) + '" data-open="' + p.id + '">' +
+      return '<div class="step" data-open="' + p.id + '" role="link" tabindex="0" aria-label="' + esc(p.brand + " " + p.name + " — open record") + '">' +
         '<span class="step__no"><b>' + st[0] + '</b>' + st[1] + '</span>' +
         '<span class="step__img"><img src="' + p.image + '" alt="' + esc(p.brand + " " + p.name) + '" width="120" height="120" loading="eager"></span>' +
         '<span class="step__body">' +
           '<span class="step__brand">' + esc(p.brand) + '</span>' +
           '<span class="step__name">' + esc(p.name) + '</span>' +
-          '<span class="step__meta"><span class="p">' + money(p.price) + '</span><span>' + esc(p.sub) + '</span></span>' +
-          '<span class="step__why">' + esc(p.seoul) + ' — ' + esc(why) + '</span>' +
+          '<span class="step__meta"><span class="p">' + money(p.price) + '</span><span>' + esc(p.sub) + '</span>' + (r.fallback ? '<span class="step__flag">closest ' + st[1].toLowerCase() + '</span>' : '') + '</span>' +
+          '<span class="step__why">' + esc(p.seoul) + (r.fallback ? '' : ' — ' + esc(why)) + '</span>' +
         '</span>' +
         '<button class="step__add" type="button" data-add="' + p.id + '" aria-label="Add ' + esc(p.name) + ' to the free-ship set" data-on="' + (bundle.indexOf(p.id) >= 0 ? 1 : 0) + '">' + (bundle.indexOf(p.id) >= 0 ? "✓" : "+") + '</button>' +
-      '</a>';
+      '</div>';
     }).join("");
 
     wrap.innerHTML = res.note ? '<p class="fallback-note">' + esc(res.note) + '</p>' : "";
@@ -260,6 +260,9 @@
 
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && document.getElementById("modal").getAttribute("data-open") === "1") closeModal();
+    if ((e.key === "Enter" || e.key === " ") && e.target.classList && e.target.classList.contains("step")) {
+      e.preventDefault(); openModal(e.target.getAttribute("data-open"));
+    }
   });
 
   function syncChips() {
