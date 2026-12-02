@@ -134,11 +134,11 @@
     var pct = Math.min(100, sum / THRESHOLD * 100);
     fill.style.width = pct + "%";
     if (!bundle.length) {
-      msg.textContent = "Add picks to reach free shipping";
+      msg.textContent = "Add picks for free shipping";
     } else if (sum >= THRESHOLD) {
-      msg.textContent = "Free shipping unlocked · " + bundle.length + " item" + (bundle.length === 1 ? "" : "s");
+      msg.textContent = "Free shipping unlocked · " + bundle.length;
     } else {
-      msg.textContent = money(THRESHOLD - sum) + " to free shipping · " + bundle.length + " item" + (bundle.length === 1 ? "" : "s");
+      msg.textContent = money(THRESHOLD - sum) + " to free ship · " + bundle.length + " item" + (bundle.length === 1 ? "" : "s");
     }
     bar.setAttribute("data-open", bundle.length ? "1" : "0");
   }
