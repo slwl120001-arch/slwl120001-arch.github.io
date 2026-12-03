@@ -308,7 +308,7 @@ footer a{color:var(--ink2)}
 .pp__brand{font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
 .pp__sub{font-size:12px;color:var(--mute)}
 .pp__price{font-family:var(--mono);font-size:14px;margin-top:8px}
-.pp__price small{font-size:9.5px;color:var(--mute);white-space:nowrap}
+.pp__price small{display:block;font-size:9.5px;color:var(--mute);white-space:normal;margin-top:2px}
 .pp__unit{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--mute);margin-top:3px}
 .pp__step{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;
   border:1px solid var(--rule2);padding:4px 7px;text-transform:uppercase}
