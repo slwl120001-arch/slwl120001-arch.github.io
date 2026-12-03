@@ -105,7 +105,8 @@ $ python3 tools/validate.py        → checks: 811 · errors: 0
 $ tools/verify.py                  → RESULT: 0 failures (390×844 + 1440×900)
 ```
 
-Commit `fd6e9b2` in the Pages repo. **Live push blocked at the time of writing:** the platform's forward
+Commits `fd6e9b2` (content) + `dec9200` (record-page price note on its own line, shorter date label) in the Pages
+repo, both local only. **Live push blocked at the time of writing:** the platform's forward
 proxy returned `502` for `api.github.com` and for every `*.git/info/refs` request (`github.com` HTML pages
 still 200), so `git push` / `git ls-remote` failed; `GH_TOKEN` also fails `gh auth status` (401). Once GitHub
 is reachable again: `git push origin main`, then `tools/verify.py --live`.
