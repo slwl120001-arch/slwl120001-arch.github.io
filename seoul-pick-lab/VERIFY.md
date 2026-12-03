@@ -6,7 +6,7 @@
 
 1. **Plural fix** — the routine header counts `1 match` / `N matches` (was `9 matchs`); a closest-pick
    fallback reads `1 closest pick` / `N closest picks`.
-2. **Sticky quick jump** — `[ 01 Routine Finder ]` / `[ 02 Conflict Check ]` tabs sit in the header and
+2. **Sticky quick jump** — `[ 01 Routine Finder ]` / `[ 02 Ingredient Check ]` tabs sit in the header and
    are on the first screen at 390×844 (header bottom = 76 px). One tap lands the checker at 134 px with
    the tab marked current; the tab flips back to Finder at the top of the page.
 3. **1-tap presets** — `🔥 Viral Glass Skin`, `🫧 Pore Reset`, `🛡️ Barrier SOS` set skin × concern × budget
@@ -16,10 +16,10 @@
    new tab) and a `+` free-ship toggle; the card image also opens the record. No modal needed to add or buy.
 5. **Sticky buy bar** — inside the record sheet, `Check on Amazon US` / `Shop Olive Young Global` stay pinned
    to the bottom (top = 787, bottom = 844 in an 844 px viewport) before and during scrolling.
-6. **Today's lab pick** (added by the second instruction) — `TODAY'S LAB PICK · 2026-12-03 · $24
-   medicube Zero Pore Pad 2.0`, one tap opens the record. `CONFIG["featuredId"]` in `tools/products.py` is the
-   only knob; blank it and the bar rotates through the shelf by day of year. The date label follows the
-   reader's calendar day at runtime.
+6. **Today's lab pick** (added by the second instruction) — `TODAY'S LAB PICK · 2026-12-03`, the product name,
+   and the record's price at the right edge above `Open ↗`; one tap opens the record. `CONFIG["featuredId"]` in
+   `tools/products.py` is the only knob; blank it and the bar rotates through the shelf by day of year. The
+   date label follows `priceChecked` (the date the prices were read).
 7. **One-line facts** (third instruction) — every product fact is ≤ 14 words and renders on a single line at
    390 px: texture, each of the three how-to steps, common mistake, Seoul method, who should skip. `feel`
    is no longer shown in the record (it duplicated the texture line). The record's meta copy (YouTube credit,
@@ -71,7 +71,7 @@ Mobile **390×844**, desktop **1440×900**:
 |---|---|
 | `v2_after_top.png` | 390×844 first screen: tabs, today's pick, presets, filters, routine |
 | `spl_mobile_preset.png` | Pore Reset pressed, curated routine |
-| `spl_mobile_jump_checker.png` | after tapping `02 Conflict Check` |
+| `spl_mobile_jump_checker.png` | after tapping `02 Ingredient Check` |
 | `spl_mobile_modal_top.png` / `spl_mobile_modal_scrolled.png` | record with the pinned buy bar, top / mid-scroll |
 | `spl_mobile_fallback.png`, `spl_checker_warn.png`, `spl_checker_synergy.png`, `spl_mobile_bundle.png` | fallback, checker verdicts, bundle bar |
 | `spl_desktop_top.png`, `spl_desktop_full.png`, `spl_desktop_modal.png` | desktop |
@@ -85,6 +85,30 @@ Mobile **390×844**, desktop **1440×900**:
 - live mobile screenshots: `live_390_1_first_screen.png`, `live_390_2_conflict_check.png`,
   `live_390_3_preset_pores.png`, `live_390_4_cards.png`, `live_390_5_modal_top.png`,
   `live_390_6_modal_mid.png`
+
+## V3.2 alignment — price + CTA (2026-12-03)
+
+Ran for the 1호 shorts V3.2 upload (Amazon US $18.90, 70 pads, $0.27/pad).
+
+| Change | Where | Verified |
+|---|---|---|
+| medicube price `$24` → `$18.90` | `tools/products.py` `price=18.9` → index card, featured bar, record sheet, product page, JSON-LD `"price": "18.90"` | no `$24` left in the record or the medicube page |
+| `70 pads · $0.27 per pad` line | new optional `unit` field → `product/medicube-zero-pore-pad-2-0.html` (`.pp__unit`) | rendered at 390 px, no overflow |
+| Featured bar re-layout | `$18.90` moved to the right column above `Open ↗` (it wrapped to a second line in the meta run) | single-line meta at 360 / 390 / 1440 px, overflow 0 |
+| Tab label `Conflict Check` → `Ingredient Check` | header quick jump (all pages) | `jump tab labels: ['01Routine Finder', '02Ingredient Check']` |
+| `FREE INGREDIENT CHECKER` wording | teaser above the grid + checker eyebrow | teaser on one line at 360 px; CTAs match the shorts' end card |
+| New checks | `verify.py`: featured price `== $18.90`, record sheet `$18.90` / no `$24`, medicube page `$18.90` + `$0.27` + `70 pads` | included in the 0-failure pass |
+
+```
+$ python3 tools/build.py           → built: 14 products
+$ python3 tools/validate.py        → checks: 811 · errors: 0
+$ tools/verify.py                  → RESULT: 0 failures (390×844 + 1440×900)
+```
+
+Commit `fd6e9b2` in the Pages repo. **Live push blocked at the time of writing:** the platform's forward
+proxy returned `502` for `api.github.com` and for every `*.git/info/refs` request (`github.com` HTML pages
+still 200), so `git push` / `git ls-remote` failed; `GH_TOKEN` also fails `gh auth status` (401). Once GitHub
+is reachable again: `git push origin main`, then `tools/verify.py --live`.
 
 ## Not confirmed from here
 
