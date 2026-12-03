@@ -60,7 +60,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .feat__btn:hover{border-color:var(--ink)}
 .feat__img{width:46px;height:46px;background:#fff;border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;padding:2px}
 .feat__img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
-.feat__k{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--sage)}
+.feat__k{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.15em;text-transform:uppercase;color:var(--sage);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.feat__side{display:flex;flex-direction:column;align-items:flex-end;gap:4px;align-self:center}
+.feat__price{font-family:var(--mono);font-size:11px;line-height:1;letter-spacing:.03em;color:var(--ink)}
 .feat__n{display:block;font-family:var(--serif);font-size:15.5px;line-height:1.12;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .feat__n small{font-family:var(--sans);font-size:10.5px;color:var(--mute);letter-spacing:0;margin-left:6px}
 .feat__go{font-family:var(--mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule2);
@@ -307,6 +309,7 @@ footer a{color:var(--ink2)}
 .pp__sub{font-size:12px;color:var(--mute)}
 .pp__price{font-family:var(--mono);font-size:14px;margin-top:8px}
 .pp__price small{font-size:9.5px;color:var(--mute);white-space:nowrap}
+.pp__unit{font-family:var(--mono);font-size:9.5px;letter-spacing:.04em;color:var(--mute);margin-top:3px}
 .pp__step{display:inline-block;margin-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.12em;
   border:1px solid var(--rule2);padding:4px 7px;text-transform:uppercase}
 .related{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
