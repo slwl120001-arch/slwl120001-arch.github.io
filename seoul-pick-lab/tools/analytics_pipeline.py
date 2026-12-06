@@ -183,6 +183,7 @@ def update_index(s, products, links):
         '<a id="mBarOy" class="alt" href="https://global.oliveyoung.com/" target="_blank" rel="noopener nofollow">Shop Olive Young Global</a>',
         '<a id="mBarOy" class="alt" href="https://us.oliveyoung.com/" target="_blank" rel="noopener nofollow">Shop Olive Young US</a>')
     s = s.replace("Olive Young Global ships free over US$60.", "Olive Young US ships free over US$35.")
+    s = s.replace("$60 Free-Ship Set", "$%d Free-Ship Set" % links["store"]["freeShippingThreshold"])
     s = re.sub(r"app\.js\?v=\d+", "app.js?v=" + TRACK_VER, s)
     s = re.sub(r"checker\.js\?v=\d+", "checker.js?v=" + TRACK_VER, s)
     return s
