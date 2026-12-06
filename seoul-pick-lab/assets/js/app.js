@@ -11,7 +11,7 @@
   var SKIN_LABEL = { all: "All skin", oily: "Oily & pore", dry: "Dry", sensitive: "Sensitive", acne: "Acne-prone" };
   var CONCERN_LABEL = { glass: "Glass skin", pores: "Pores & exfoliation", barrier: "Barrier & hydration", lip: "Lip & overnight" };
   var BUDGET_LABEL = { under15: "Under $15", under25: "Under $25", set60: "Free-ship set" };
-  var STEP_LABEL = { 1: ["01", "PREP"], 2: ["02", "TREAT"], 3: ["03", "SEAL"] };
+  var STEP_LABEL = { 0: ["00", "CLEANSE"], 1: ["01", "PREP"], 2: ["02", "TREAT"], 3: ["03", "SEAL"] };
 
   var state = { skin: "all", concern: "glass", budget: "under25" };
   var bundle = [];
