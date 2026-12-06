@@ -25,6 +25,12 @@
   function money(v) { return "$" + (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, ""); }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]; }); }
 
+  /* GA4 buy tracking hook (assets/js/spl-track.js reads these). */
+  function buyData(p, retailer, pageType) {
+    return ' data-buy="' + retailer + '" data-item="' + esc(p.id) + '" data-item-name="' + esc(p.brand + " " + p.name) + '" data-brand="' + esc(p.brand) + '" data-price="' + p.price + '" data-page-type="' + pageType + '"';
+  }
+  function oyLabel(p) { return /\/search/.test(p.oy || "") ? "Search Olive Young US" : "Shop Olive Young US"; }
+
   function skinOk(p) { return state.skin === "all" || p.skins.indexOf(state.skin) >= 0 || p.skins.indexOf("all") >= 0; }
   function concernOk(p) { return p.concerns.indexOf(state.concern) >= 0; }
   function budgetOk(p) { return p.bands.indexOf(state.budget) >= 0; }
@@ -114,7 +120,7 @@
           '<span class="step__why">' + esc(p.seoul) + (r.fallback ? '' : ' — ' + esc(why)) + '</span>' +
           '<span class="step__acts">' +
             '<button class="mini" type="button" data-record="' + p.id + '" aria-label="Details for ' + esc(p.brand + " " + p.name) + '">Details</button>' +
-            '<a class="mini mini--buy" href="' + p.amazon + '" target="_blank" rel="noopener nofollow" aria-label="Buy ' + esc(p.brand + " " + p.name) + ' — opens an Amazon US search">Buy ↗</a>' +
+            '<a class="mini mini--buy" href="' + p.amazon + '"' + buyData(p, "amazon", "routine") + ' target="_blank" rel="noopener nofollow" aria-label="Buy ' + esc(p.brand + " " + p.name) + ' — opens an Amazon US search">Buy ↗</a>' +
             '<button class="step__add" type="button" data-add="' + p.id + '" aria-label="' + (inSet ? "Remove " : "Add ") + esc(p.name) + (inSet ? " from" : " to") + ' the free-ship set" aria-pressed="' + (inSet ? "true" : "false") + '" data-on="' + (inSet ? 1 : 0) + '">' + (inSet ? "✓" : "+") + '</button>' +
           '</span>' +
         '</span>' +
@@ -139,7 +145,7 @@
           '<button class="card__add" type="button" data-add="' + p.id + '" aria-label="' + (inSet ? "Remove " : "Add ") + esc(p.name) + (inSet ? " from" : " to") + ' the free-ship set" aria-pressed="' + (inSet ? "true" : "false") + '" data-on="' + (inSet ? 1 : 0) + '">' + (inSet ? "✓ In set" : "+ Set") + '</button></span>' +
           '<span class="card__acts">' +
             '<button class="card__det" type="button" data-record="' + p.id + '" aria-label="Details for ' + esc(p.brand + " " + p.name) + '">Details</button>' +
-            '<a class="card__buy" href="' + p.amazon + '" target="_blank" rel="noopener nofollow" aria-label="Buy ' + esc(p.brand + " " + p.name) + ' — opens an Amazon US search">Buy ↗</a>' +
+            '<a class="card__buy" href="' + p.amazon + '"' + buyData(p, "amazon", "grid") + ' target="_blank" rel="noopener nofollow" aria-label="Buy ' + esc(p.brand + " " + p.name) + ' — opens an Amazon US search">Buy ↗</a>' +
           '</span>' +
         '</div></article>';
     }).join("");
@@ -230,8 +236,18 @@
 
     var barAm = document.getElementById("mBarAm"), barOy = document.getElementById("mBarOy");
     barAm.href = p.amazon; barOy.href = p.oy;
+    barAm.setAttribute("data-buy", "amazon");
+    barOy.setAttribute("data-buy", "olive_young");
+    [barAm, barOy].forEach(function (b) {
+      b.setAttribute("data-item", p.id);
+      b.setAttribute("data-item-name", p.brand + " " + p.name);
+      b.setAttribute("data-brand", p.brand);
+      b.setAttribute("data-price", p.price);
+      b.setAttribute("data-page-type", "sheet");
+    });
     barAm.setAttribute("aria-label", "Check " + p.brand + " " + p.name + " on Amazon US — opens a search");
-    barOy.setAttribute("aria-label", "Shop " + p.brand + " " + p.name + " on Olive Young Global — opens a search");
+    barOy.setAttribute("aria-label", oyLabel(p) + " — " + p.brand + " " + p.name + " at Olive Young US");
+    barOy.textContent = oyLabel(p);
 
     document.getElementById("modal").setAttribute("data-open", "1");
     document.body.style.overflow = "hidden";

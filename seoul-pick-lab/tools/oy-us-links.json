@@ -1,0 +1,107 @@
+{
+  "_note": "Olive Young US (us.oliveyoung.com) stock checked 2026-12-06 through the storefront's own search API. 'id' present = product page deep link; absent = not sold at OY US, so the button points at OY US search.",
+  "_checked": "2026-12-06",
+  "products": {
+    "medicube-zero-pore-pad-2-0": {
+      "id": "UA80322342",
+      "name": "medicube Zero Pore Pad 70 Pads Refill Set 5.46 oz.(155g)",
+      "price": 32.9,
+      "note": "Only the 70-pad refill set is sold at OY US ($32.90); no case included."
+    },
+    "biodance-bio-collagen-real-deep-mask": {
+      "id": "UA22731950",
+      "name": "Biodance Bio Collagen-Real Deep Mask 16 Sheets 1.19 oz.(34g)",
+      "price": 62.0,
+      "note": "16-sheet box; single sheet is UA84734551 at $5.00."
+    },
+    "laneige-lip-sleeping-mask": {
+      "id": "UA37129317",
+      "name": "LANEIGE Lip Sleeping Mask (4 colors)",
+      "price": 24.0,
+      "note": ""
+    },
+    "beauty-of-joseon-relief-sun": {
+      "search": "beauty of joseon relief sun",
+      "note": "Not sold at OY US (brand search returns 0)."
+    },
+    "cosrx-advanced-snail-96-mucin-essence": {
+      "id": "UA68908382",
+      "name": "COSRX Advanced Snail 96 Mucin Power Essence",
+      "price": 15.99,
+      "note": "4.8 stars, 2,165 reviews."
+    },
+    "round-lab-birch-juice-sunscreen": {
+      "id": "UA38918945",
+      "name": "ROUND LAB Birch Juice Moisturizing UVLOCK Set",
+      "price": 16.24,
+      "note": "Sold as a set (sunscreen 50 ml + cleanser + scrunchie)."
+    },
+    "torriden-dive-in-serum": {
+      "id": "UA56625219",
+      "name": "Torriden DIVE-IN Low Molecule Hyaluronic Acid Serum",
+      "price": 20.49,
+      "note": ""
+    },
+    "aestura-atobarrier365-cream": {
+      "id": "UA71026007",
+      "name": "AESTURA Atobarrier365 Cream 2.70 fl. oz.(80ml)",
+      "price": 25.99,
+      "note": "Rank 1 best seller at OY US on 2026-12-06."
+    },
+    "skin1004-madagascar-centella-ampoule": {
+      "id": "UA67034780",
+      "name": "SKIN1004 Madagascar Centella Ampoule 100 ml",
+      "price": 14.99,
+      "note": ""
+    },
+    "anua-heartleaf-77-toner": {
+      "id": "UA53025014",
+      "name": "Anua Heartleaf 77% Soothing Toner",
+      "price": 21.0,
+      "note": ""
+    },
+    "illiyoon-ceramide-ato-cream": {
+      "id": "UA39684183",
+      "name": "ILLIYOON Ceramide Ato Concentrate Cream",
+      "price": 9.49,
+      "note": "Out of stock at OY US on 2026-12-06 (in_stock=false)."
+    },
+    "dalba-white-truffle-first-spray-serum": {
+      "id": "UA60547637",
+      "name": "d'Alba White Truffle First Spray Serum 100 ml",
+      "price": 18.99,
+      "note": ""
+    },
+    "cosrx-acne-pimple-master-patch": {
+      "search": "cosrx acne pimple master patch",
+      "note": "Not sold at OY US (search returns 0)."
+    },
+    "pyunkang-yul-essence-toner": {
+      "search": "pyunkang yul essence toner",
+      "note": "Not sold at OY US (search returns 0)."
+    },
+    "cosrx-retinol-0-1-cream": {
+      "id": "UA19490774",
+      "name": "COSRX The Retinol 0.1 Cream",
+      "price": 17.99,
+      "note": ""
+    },
+    "manyo-pure-soybean-cleansing-oil": {
+      "id": "UA32525107",
+      "name": "manyo Pure Soybean Cleansing Oil 6.76 fl. oz.(200ml)",
+      "price": 14.0,
+      "note": "4.8 stars, 2,992 reviews."
+    },
+    "cosrx-low-ph-gel-cleanser": {
+      "id": "UA10823673",
+      "name": "COSRX Low pH Good Morning Gel Cleanser",
+      "price": 10.99,
+      "note": "4.8 stars, 1,082 reviews."
+    }
+  },
+  "store": {
+    "base": "https://us.oliveyoung.com",
+    "freeShippingThreshold": 35,
+    "shippingNote": "Free standard shipping on orders $35 and over; $6.95 below that (us.oliveyoung.com/help/shipping, last updated 2026-08-18)."
+  }
+}
