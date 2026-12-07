@@ -1,6 +1,6 @@
 {
   "_note": "Olive Young US (us.oliveyoung.com) stock checked 2026-12-06 through the storefront's own search API. 'id' present = product page deep link; absent = not sold at OY US, so the button points at OY US search.",
-  "_checked": "2026-12-07",
+  "_checked": "2026-12-08",
   "products": {
     "medicube-zero-pore-pad-2-0": {
       "id": "UA80322342",
@@ -32,9 +32,9 @@
     },
     "round-lab-birch-juice-sunscreen": {
       "id": "UA38918945",
-      "name": "ROUND LAB Birch Juice Moisturizing UVLOCK Set",
+      "name": "ROUND LAB Birch Juice Moisturizing UVLOCK Set 1.69 fl. oz.(50ml) (+ Cleanser 0.67 fl. oz.(20ml) + OUWR Scrunchie Set)",
       "price": 16.24,
-      "note": "Sold as a set (sunscreen 50 ml + cleanser + scrunchie)."
+      "note": "Sale 35% off list $24.99 (checked 2026-12-08). Set = 50 ml sunscreen + 20 ml cleanser + scrunchie."
     },
     "torriden-dive-in-serum": {
       "id": "UA56625219",
