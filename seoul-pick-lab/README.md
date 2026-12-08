@@ -19,6 +19,7 @@ Live: https://slwl120001-arch.github.io/seoul-pick-lab/
 | Sticky buy bar | The record sheet keeps `Check on Amazon US` / `Shop Olive Young Global` pinned to the bottom while the body scrolls. |
 | Ingredient checker | Pick any two products/actives → Barrier warning and/or Seoul glow synergy, with a "use it like this" schedule. Two taps, ~150 ms. Free, and reachable from the header tab or the teaser above the grid. |
 | Bundle builder | Free-ship set bar: running total against the US$60 Olive Young Global free-shipping threshold, saved in localStorage. |
+| Affiliate disclosure | A `Disclosure:` bar is the first element in `<body>` on every page (index, 19 records, 404, privacy): 15 px text (equal to body), lime on deep green, fully on the first screen without scrolling — the four Rakuten Network Policies tests. `privacy.html` covers affiliate cookies, GA4, local storage, YouTube embeds and opt-out routes; it is linked from the bar, the top nav and every footer, and listed in `sitemap.xml`. |
 | Affiliate switch | Amazon tag is unset (plain links). Olive Young links go to **us.oliveyoung.com** product pages via `tools/oy-us-links.json`; OY US affiliate runs through Rakuten Advertising. See `VERIFY_ANALYTICS.md`. |
 | Analytics | GA4 `G-QFG7D10EYK` (stream "Seoul Pick Lab") on every page + `select_item` / `outbound_click` on every buy link (`assets/js/spl-track.js`). Re-run `python3 tools/analytics_pipeline.py` after adding pages. |
 
