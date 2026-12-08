@@ -1,6 +1,6 @@
 {
   "_note": "Olive Young US (us.oliveyoung.com) stock checked 2026-12-06 through the storefront's own search API. 'id' present = product page deep link; absent = not sold at OY US, so the button points at OY US search.",
-  "_checked": "2026-12-08",
+  "_checked": "2026-12-09",
   "products": {
     "medicube-zero-pore-pad-2-0": {
       "id": "UA80322342",
@@ -109,6 +109,12 @@
       "name": "HEIMISH All Clean Green Foam 5.29 oz.(150g)",
       "price": 9.72,
       "note": "10% off list $10.80 (checked 2026-12-08). No US reviews yet on this new listing."
+    },
+    "mediheal-madecassoside-blemish-pad": {
+      "id": "UA74545007",
+      "name": "MEDIHEAL Toner Pad 100 Pads (option: Madecassoside Blemish Pad, 5.74 fl. oz./170 ml)",
+      "price": 23.99,
+      "note": "9% off list $26.40; 4.8 stars, 11,239 reviews (checked 2026-12-09). Other formulas in the same listing: PDRN, Collagen, Teatree, Vitamin C, Hyaluronate, Phyto Enzyme."
     }
   },
   "store": {
