@@ -171,7 +171,7 @@
   <section class="card">
     <div class="step"><span>2</span> 저장 이름 확인</div>
     <label class="lbl" for="outName">저장할 파일 이름</label>
-    <input id="outName" type="text" value="batagaika_ep01_v7.mp4" autocomplete="off" spellcheck="false" autocapitalize="off">
+    <input id="outName" type="text" value="batagaika_ep01_v8.mp4" autocomplete="off" spellcheck="false" autocapitalize="off">
     <p class="hint">그대로 두시면 됩니다. 이름을 바꿔도 <code>.part00</code>은 자동으로 떼어 냅니다.</p>
   </section>
 
@@ -201,7 +201,7 @@
       <p><b>“저장 실패”가 뜰 때</b> — 크롬을 새로고침하고 파일 6개를 다시 고른 뒤, 아래 <b>다시 합쳐서 저장하기</b>를 누르세요. 파일은 원본 그대로라 몇 번을 다시 해도 결과는 같습니다.</p>
       <p><b>그래도 안 되면</b> — 결과 칸의 <b>“저장이 안 보이면 여기를 한 번 더 누르세요”</b>를 <b>길게 눌러</b> “링크 다운로드”를 선택해 보세요.</p>
       <p><b>6개 중 하나가 빠지면</b> 영상이 깨집니다. 목록의 순서 번호가 <b>1~6</b>으로 끊김 없이 채워졌는지 보세요.</p>
-      <p><b>합친 파일 확인</b> — 길이가 <b>10분 02초</b>, 크기가 <b>798MB</b>면 정상입니다.</p>
+      <p><b>합친 파일 확인</b> — 길이가 <b>10분 02초</b>, 크기가 <b>768MB</b>면 정상입니다.</p>
     </details>
   </section>
 
@@ -212,9 +212,10 @@
 (function(){
   "use strict";
 
-  // 기대값 (batagaika_ep01_v7.mp4, part00~05)
-  var EXPECTED_TOTAL = 836822559;
-  var DEFAULT_NAME = "batagaika_ep01_v7.mp4";
+  // 기대값 (batagaika_ep01_v8.mp4, part00~05 — 배포본은 batagaika_ep01_v8_fix2.mp4.part00~05)
+  var EXPECTED_TOTAL = 805063971;
+  var DEFAULT_NAME = "batagaika_ep01_v8.mp4";
+  var EXPECTED_BASES = ["batagaika_ep01_v8.mp4", "batagaika_ep01_v8_fix2.mp4"];
 
   var picker   = document.getElementById("picker");
   var pickBtn  = document.getElementById("pickBtn");
@@ -260,10 +261,19 @@
   function stripPart(name){
     return name.replace(PART_TAIL_RE, "");
   }
+  function baseOf(name){
+    var b = (name || "").trim();
+    return /\.mp4$/i.test(b) ? b : b + ".mp4";
+  }
+  function isExpectedBase(name){
+    return EXPECTED_BASES.indexOf(baseOf(name)) !== -1;
+  }
   function inferName(items){
     if (!items.length) return DEFAULT_NAME;
     var base = items[0].base || DEFAULT_NAME;
-    return /\.mp4$/i.test(base) ? base : base + ".mp4";
+    // 배포본 이름(_fix2)으로 골라도 저장 이름은 기본 이름으로
+    if (isExpectedBase(base)) return DEFAULT_NAME;
+    return baseOf(base);
   }
   function normalizeName(raw, items){
     var v = (raw || "").trim();
@@ -388,7 +398,7 @@
 
     // 용량 검증
     var okLines = [];
-    if (count === 6 && items[0] && items[0].base === "batagaika_ep01_v7.mp4") {
+    if (count === 6 && items[0] && isExpectedBase(items[0].base)) {
       var diff = current.total - EXPECTED_TOTAL;
       if (diff === 0) {
         okLines.push("용량이 원본과 정확히 일치해요 — <b>" + fmt(EXPECTED_TOTAL) + " B</b>");
