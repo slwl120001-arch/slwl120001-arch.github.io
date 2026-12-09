@@ -1,6 +1,6 @@
 {
   "_note": "Olive Young US (us.oliveyoung.com) stock checked 2026-12-06 through the storefront's own search API. 'id' present = product page deep link; absent = not sold at OY US, so the button points at OY US search.",
-  "_checked": "2026-12-09",
+  "_checked": "2026-12-10",
   "products": {
     "medicube-zero-pore-pad-2-0": {
       "id": "UA80322342",
@@ -121,6 +121,12 @@
       "name": "SKIN1004 Madagascar Centella Ampoule 1.85 fl. oz.(55ml)",
       "price": 11.9,
       "note": "30% off list $17.00; 4.8 stars, 10,521 reviews (checked 2026-12-09). Larger 100 ml size is a separate listing (UA67034780)."
+    },
+    "round-lab-1025-dokdo-toner": {
+      "id": "UA46196074",
+      "name": "ROUND LAB 1025 Dokdo Toner 6.76 fl. oz.(200ml)",
+      "price": 11.49,
+      "note": "32% off list $17.00; 4.7 stars, 22 reviews (checked 2026-12-10). BEST/HOT DEAL badges, in stock."
     }
   },
   "store": {
