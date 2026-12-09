@@ -24,6 +24,7 @@
     --ok-bg:#0f3326;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none !important}
   html,body{margin:0;padding:0}
   body{
     background:radial-gradient(120% 60% at 50% 0%, #16233a 0%, var(--bg) 55%) fixed, var(--bg);
@@ -77,6 +78,7 @@
   .hint b{color:var(--tx)}
   .hint code{background:#0d1727;border:1px solid #24354c;border-radius:6px;padding:1px 5px;font-size:12px}
 
+  #listWrap{margin-top:16px}
   .listhead,.filelist li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center}
   .listhead{font-size:11px;letter-spacing:.08em;color:var(--tx2);padding:0 2px 6px}
   .listhead span:last-child,.filelist .sz{text-align:right}
@@ -435,6 +437,7 @@
   outName.addEventListener("input", function(){ nameEdited = true; });
 
   function setStatus(title, desc, spinning){
+    statusEl.className = "status";
     statusEl.hidden = false;
     statusTtl.textContent = title;
     statusDsc.textContent = desc;
@@ -498,6 +501,8 @@
           if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
           spinner.style.display = "none";
           setStatus("저장 중", "완료될 때까지 이 화면을 닫지 마세요. 다운로드 폴더에서 확인할 수 있어요.", false);
+          mergeBtn.disabled = false;
+          mergeBtn.textContent = "🎬 다시 합쳐서 저장하기";
         }, 2500);
         setTimeout(function(){
           if (lastUrl === url) { try { URL.revokeObjectURL(url); } catch (e) {} }
@@ -509,7 +514,7 @@
           ? "폰 저장공간이 부족해 임시 파일을 만들지 못했어요. 사진·영상 몇 개를 지워 공간을 1GB 이상 비운 뒤 새로고침하고 다시 시도해 주세요."
           : "합치는 중 문제가 생겼어요 (" + (err && err.message ? err.message : err) + "). 페이지를 새로고침한 뒤 파일 6개를 다시 골라 주세요.";
         setStatus("저장하지 못했어요", msg, false);
-        statusEl.className = "note err";
+        statusEl.classList.add("note", "err");
         mergeBtn.disabled = false;
         mergeBtn.textContent = "🎬 하나로 합쳐서 저장하기";
       }
