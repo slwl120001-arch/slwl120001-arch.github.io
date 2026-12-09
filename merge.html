@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<meta name="robots" content="noindex, nofollow">
+<title>분할 파일 합치기 · 폰에서 한 번에</title>
+<style>
+  :root{
+    --bg:#0b1220;
+    --card:#131d2e;
+    --card2:#182438;
+    --line:#26374f;
+    --tx:#e9f0fa;
+    --tx2:#9db0c8;
+    --accent:#2ee6a8;
+    --accent-dark:#0d3b2c;
+    --warn:#ffca6b;
+    --warn-bg:#3a2a0d;
+    --err:#ff8b8b;
+    --err-bg:#3a1414;
+    --ok:#5ee0a0;
+    --ok-bg:#0f3326;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0}
+  body{
+    background:radial-gradient(120% 60% at 50% 0%, #16233a 0%, var(--bg) 55%) fixed, var(--bg);
+    color:var(--tx);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+    font-size:17px;
+    line-height:1.5;
+    -webkit-text-size-adjust:100%;
+    padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  main{max-width:520px;margin:0 auto;padding:22px 16px 48px}
+  header{padding:6px 2px 18px}
+  .badge{
+    display:inline-block;font-size:11px;letter-spacing:.14em;font-weight:700;
+    color:var(--accent);background:var(--accent-dark);border:1px solid #1c6b52;
+    padding:5px 10px;border-radius:999px;
+  }
+  h1{font-size:26px;line-height:1.28;margin:12px 0 8px;letter-spacing:-.02em}
+  .sub{margin:0;color:var(--tx2);font-size:15px}
+  .sub b{color:var(--tx);font-weight:600}
+  .tiny{font-size:13px;margin-top:8px;opacity:.85}
+
+  .card{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:16px;
+    margin:14px 0;
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+  }
+  .step{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:-.01em;margin-bottom:12px}
+  .step span{
+    width:24px;height:24px;flex:0 0 24px;border-radius:8px;
+    background:var(--accent);color:#06231a;display:grid;place-items:center;
+    font-size:13px;font-weight:800;
+  }
+  .btn{
+    display:block;width:100%;border:0;border-radius:14px;
+    font-family:inherit;font-size:17px;font-weight:700;letter-spacing:-.01em;
+    padding:17px 14px;cursor:pointer;transition:transform .08s ease,filter .15s ease;
+  }
+  .btn:active{transform:scale(.985)}
+  .btn:disabled{opacity:.42;cursor:not-allowed}
+  .btn.primary{background:#24374f;color:var(--tx);border:1px solid #35506e}
+  .btn.accent{
+    background:linear-gradient(180deg,#3af0b4,#17c78e);color:#04241a;
+    box-shadow:0 8px 22px rgba(46,230,168,.22);
+  }
+  .btn.ghost{background:transparent;color:var(--accent);border:1px solid #2b6b55;font-size:15px;padding:14px}
+  .hint{margin:10px 2px 0;font-size:13px;color:var(--tx2);line-height:1.6}
+  .hint b{color:var(--tx)}
+  .hint code{background:#0d1727;border:1px solid #24354c;border-radius:6px;padding:1px 5px;font-size:12px}
+
+  .listhead,.filelist li{display:grid;grid-template-columns:38px 1fr auto;gap:10px;align-items:center}
+  .listhead{font-size:11px;letter-spacing:.08em;color:var(--tx2);padding:0 2px 6px}
+  .listhead span:last-child,.filelist .sz{text-align:right}
+  .filelist{list-style:none;margin:0;padding:0}
+  .filelist li{
+    padding:10px 2px;border-top:1px solid #21324a;font-size:14px;
+  }
+  .filelist .no{
+    font-variant-numeric:tabular-nums;font-size:12px;font-weight:700;color:#06231a;
+    background:var(--accent);border-radius:6px;text-align:center;padding:3px 0;
+  }
+  .filelist .nm{overflow-wrap:anywhere;color:#dbe7f6}
+  .filelist .sz{font-variant-numeric:tabular-nums;color:var(--tx2);font-size:13px;white-space:nowrap}
+  .totalRow{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-top:12px;padding-top:12px;border-top:1px dashed #2a3d58;font-size:14px;color:var(--tx2);
+  }
+  .totalRow b{color:var(--tx);font-size:17px;font-variant-numeric:tabular-nums}
+  .totalRow .mb{color:var(--tx2);font-size:13px;font-weight:500;margin-left:4px}
+
+  .note{margin-top:12px;border-radius:12px;padding:12px 13px;font-size:13.5px;line-height:1.55}
+  .note.warn{background:var(--warn-bg);border:1px solid #6b5119;color:var(--warn)}
+  .note.ok{background:var(--ok-bg);border:1px solid #1d5c45;color:var(--ok)}
+  .note.err{background:var(--err-bg);border:1px solid #6b2424;color:var(--err)}
+  .note ul{margin:0;padding-left:18px}
+  .note li+li{margin-top:5px}
+
+  .lbl{display:block;font-size:12.5px;color:var(--tx2);margin:0 2px 6px;letter-spacing:.02em}
+  #outName{
+    width:100%;font-family:inherit;font-size:16px;color:var(--tx);
+    background:#0d1727;border:1px solid #2a3d58;border-radius:12px;
+    padding:15px 14px;outline:none;
+  }
+  #outName:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(46,230,168,.16)}
+
+  .status{
+    margin-top:14px;display:flex;gap:11px;align-items:flex-start;
+    background:#0d1727;border:1px solid #24354c;border-radius:13px;padding:13px;font-size:14px;
+  }
+  .status .ttl{font-weight:700;color:var(--tx);display:block;margin-bottom:3px}
+  .status .dsc{color:var(--tx2);font-size:13px;line-height:1.55}
+  .spinner{
+    width:18px;height:18px;flex:0 0 18px;margin-top:2px;border-radius:50%;
+    border:2.5px solid #2c425c;border-top-color:var(--accent);
+    animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .done{margin-top:14px;border-radius:16px;border:1px solid #1d5c45;background:linear-gradient(180deg,#10382a,#0c2a20);padding:16px}
+  .done h2{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+  .done p{margin:0 0 10px;font-size:13.5px;color:#b6e6d1;line-height:1.6}
+  .done ol{margin:0 0 12px;padding-left:19px;font-size:13.5px;color:#d8f2e5;line-height:1.7}
+  .done ol b{color:#fff}
+  #manualLink{display:block;text-align:center;margin-top:4px}
+
+  details{margin-top:14px;border-top:1px solid #223349;padding-top:12px}
+  summary{font-size:13.5px;color:var(--tx2);cursor:pointer;outline:none}
+  details p{font-size:13px;color:var(--tx2);line-height:1.65;margin:10px 0 0}
+  details p b{color:#cfdced}
+  footer{margin-top:22px;text-align:center;font-size:11.5px;color:#61748d;letter-spacing:.01em}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="badge">PHONE MERGE</div>
+    <h1>분할 파일,<br>하나로 합치기</h1>
+    <p class="sub">받아 둔 <b>part00 ~ part05</b> 6개를 고르면<br>mp4 한 개로 합쳐서 폰에 저장해요.</p>
+    <p class="sub tiny">파일은 어디로도 전송되지 않고, 이 폰 안에서만 처리됩니다.</p>
+  </header>
+
+  <section class="card">
+    <div class="step"><span>1</span> 파일 6개 고르기</div>
+    <input id="picker" type="file" multiple hidden>
+    <button id="pickBtn" class="btn primary" type="button">📂 분할 파일 고르기</button>
+    <p class="hint"><b>내 파일</b> 앱 → <b>다운로드</b> 폴더에서 <code>.part00</code>부터 <code>.part05</code>까지 길게 눌러 모두 선택하세요.</p>
+
+    <div id="listWrap" hidden>
+      <div class="listhead" aria-hidden="true"><span>순서</span><span>파일 이름</span><span>용량</span></div>
+      <ol id="fileList" class="filelist"></ol>
+      <div class="totalRow">
+        <div>총 <b id="countTxt">0</b>개</div>
+        <div><b id="totalTxt">0 B</b><span class="mb" id="totalMb"></span></div>
+      </div>
+      <div id="warnBox" class="note warn" hidden></div>
+      <div id="okBox" class="note ok" hidden></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="step"><span>2</span> 저장 이름 확인</div>
+    <label class="lbl" for="outName">저장할 파일 이름</label>
+    <input id="outName" type="text" value="batagaika_ep01_v7.mp4" autocomplete="off" spellcheck="false" autocapitalize="off">
+    <p class="hint">그대로 두시면 됩니다. 이름을 바꿔도 <code>.part00</code>은 자동으로 떼어 냅니다.</p>
+  </section>
+
+  <section class="card">
+    <div class="step"><span>3</span> 합쳐서 저장</div>
+    <button id="mergeBtn" class="btn accent" type="button" disabled>🎬 하나로 합쳐서 저장하기</button>
+    <p class="hint" id="spaceHint" hidden></p>
+    <div id="status" class="status" hidden>
+      <div class="spinner" id="spinner"></div>
+      <div><span class="ttl" id="statusTtl"></span><span class="dsc" id="statusDsc"></span></div>
+    </div>
+    <div id="done" class="done" hidden>
+      <h2>✅ 저장을 시작했어요</h2>
+      <p id="doneMsg"></p>
+      <ol>
+        <li>유튜브 앱 → <b>+</b> → <b>동영상 업로드</b></li>
+        <li>방금 저장된 <b id="doneName">mp4</b> 선택</li>
+        <li>공개 범위를 <b>일부 공개</b>로 두고 게시</li>
+      </ol>
+      <a id="manualLink" class="btn ghost" href="#" download>저장이 안 보이면 여기를 한 번 더 누르세요</a>
+      <p style="margin-top:10px">올리고 나면 <b>part00 ~ part05</b> 6개는 지워서 폰 용량을 비워 두세요.</p>
+    </div>
+
+    <details>
+      <summary>잘 안 될 때 확인할 것</summary>
+      <p><b>버튼을 눌러도 저장이 안 될 때</b> — 폰 저장공간이 1GB 이상 남아 있는지 확인하세요. 합치는 동안 원본과 같은 크기의 임시 공간이 필요합니다.</p>
+      <p><b>“저장 실패”가 뜰 때</b> — 크롬을 새로고침한 뒤 파일 6개를 다시 골라 주세요.</p>
+      <p><b>6개 중 하나가 빠지면</b> 영상이 깨집니다. 목록의 순서 번호가 <b>1~6</b>으로 끊김 없이 채워졌는지 보세요.</p>
+      <p><b>합친 파일 확인</b> — 길이가 <b>10분 02초</b>, 크기가 <b>798MB</b>면 정상입니다.</p>
+    </details>
+  </section>
+
+  <footer>서버 전송 없음 · 기기 안에서만 처리 · slwl120001-arch</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  // 기대값 (batagaika_ep01_v7.mp4, part00~05)
+  var EXPECTED_TOTAL = 836822559;
+  var DEFAULT_NAME = "batagaika_ep01_v7.mp4";
+
+  var picker   = document.getElementById("picker");
+  var pickBtn  = document.getElementById("pickBtn");
+  var listWrap = document.getElementById("listWrap");
+  var fileList = document.getElementById("fileList");
+  var countTxt = document.getElementById("countTxt");
+  var totalTxt = document.getElementById("totalTxt");
+  var totalMb  = document.getElementById("totalMb");
+  var warnBox  = document.getElementById("warnBox");
+  var okBox    = document.getElementById("okBox");
+  var outName  = document.getElementById("outName");
+  var mergeBtn = document.getElementById("mergeBtn");
+  var statusEl = document.getElementById("status");
+  var statusTtl= document.getElementById("statusTtl");
+  var statusDsc= document.getElementById("statusDsc");
+  var spinner  = document.getElementById("spinner");
+  var doneEl   = document.getElementById("done");
+  var doneMsg  = document.getElementById("doneMsg");
+  var doneName = document.getElementById("doneName");
+  var manual   = document.getElementById("manualLink");
+  var spaceHint= document.getElementById("spaceHint");
+
+  var current = { items: [], others: [], total: 0 };
+  var nameEdited = false;
+  var lastUrl = null;
+  var wakeLock = null;
+
+  function fmt(n){
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function mb(n){
+    return (n / 1048576).toFixed(1) + " MB";
+  }
+  // 파일명에서 .partNN 추출
+  function partInfo(name){
+    var m = /^(.*?)\.part(\d+)$/i.exec(name);
+    if (!m) return null;
+    return { base: m[1], idx: parseInt(m[2], 10) };
+  }
+  function stripPart(name){
+    return name.replace(/\.part\d+$/i, "");
+  }
+  function inferName(items){
+    if (!items.length) return DEFAULT_NAME;
+    var base = items[0].base || DEFAULT_NAME;
+    return /\.mp4$/i.test(base) ? base : base + ".mp4";
+  }
+  function normalizeName(raw, items){
+    var v = (raw || "").trim();
+    v = stripPart(v);
+    if (!v) return inferName(items);
+    if (!/\.[a-z0-9]{2,5}$/i.test(v)) v += ".mp4";
+    return v;
+  }
+
+  pickBtn.addEventListener("click", function(){ picker.click(); });
+
+  picker.addEventListener("change", function(){
+    var files = Array.prototype.slice.call(picker.files || []);
+    handleFiles(files);
+  });
+
+  // 드래그 앤 드롭(데스크톱에서도 쓸 수 있게)
+  var card = pickBtn.closest(".card");
+  card.addEventListener("dragover", function(e){ e.preventDefault(); });
+  card.addEventListener("drop", function(e){
+    e.preventDefault();
+    if (e.dataTransfer && e.dataTransfer.files) {
+      handleFiles(Array.prototype.slice.call(e.dataTransfer.files));
+    }
+  });
+
+  function handleFiles(files){
+    doneEl.hidden = true;
+    statusEl.hidden = true;
+    lastUrl = null;
+
+    if (!files.length) return;
+
+    var items = [], others = [];
+    files.forEach(function(f){
+      var p = partInfo(f.name);
+      if (p) items.push({ file: f, base: p.base, idx: p.idx, name: f.name, size: f.size });
+      else others.push(f);
+    });
+
+    items.sort(function(a, b){ return a.idx - b.idx; });
+
+    current.items = items;
+    current.others = others;
+    current.total = items.reduce(function(s, it){ return s + it.size; }, 0);
+
+    render();
+
+    if (!nameEdited) outName.value = inferName(items);
+  }
+
+  function render(){
+    var items = current.items, others = current.others;
+
+    fileList.innerHTML = "";
+    items.forEach(function(it, i){
+      var li = document.createElement("li");
+      var no = document.createElement("span");
+      no.className = "no";
+      no.textContent = String(i + 1);
+      var nm = document.createElement("span");
+      nm.className = "nm";
+      nm.textContent = it.name;
+      var sz = document.createElement("span");
+      sz.className = "sz";
+      sz.textContent = mb(it.size);
+      li.appendChild(no); li.appendChild(nm); li.appendChild(sz);
+      fileList.appendChild(li);
+    });
+
+    listWrap.hidden = items.length === 0 && others.length === 0;
+
+    var count = items ? items.length : 0;
+    countTxt.textContent = String(count);
+    totalTxt.textContent = fmt(current.total) + " B";
+    totalMb.textContent = current.total ? "(" + mb(current.total) + ")" : "";
+
+    // ── 경고 계산 ──
+    var warns = [];
+
+    if (others.length) {
+      warns.push("이름이 <b>.partNN</b> 형식이 아닌 파일 " + others.length + "개는 합치기에서 뺐어요: " +
+        others.slice(0, 3).map(function(f){ return f.name; }).join(", ") +
+        (others.length > 3 ? " 외" : ""));
+    }
+
+    if (count === 0) {
+      warns.push("합칠 수 있는 분할 파일이 없어요. <b>part00 ~ part05</b>를 골라 주세요.");
+    } else {
+      // 이름(앞부분)이 서로 다른 파일이 섞였는지
+      var bases = {};
+      items.forEach(function(it){ bases[it.base] = (bases[it.base] || 0) + 1; });
+      var baseKeys = Object.keys(bases);
+      if (baseKeys.length > 1) {
+        warns.push("서로 다른 파일의 조각이 섞여 있어요: " + baseKeys.map(function(k){ return k; }).join(" / "));
+      }
+
+      // 번호 중복
+      var seen = {}, dup = [];
+      items.forEach(function(it){
+        if (seen[it.idx]) dup.push(it.idx); else seen[it.idx] = true;
+      });
+      if (dup.length) warns.push("같은 번호의 파일이 중복됐어요: part" + dup.join(", part"));
+
+      // 번호 빠짐
+      var min = items[0].idx, max = items[items.length - 1].idx, miss = [];
+      for (var i = min; i <= max; i++) { if (!seen[i]) miss.push(i); }
+      if (miss.length) {
+        warns.push("순서가 비어 있어요: " +
+          miss.map(function(n){ return ".part" + String(n).padStart(2, "0"); }).join(", ") +
+          " — 이대로 합치면 영상이 깨집니다.");
+      }
+      if (min !== 0) {
+        warns.push(".part" + String(min).padStart(2, "0") + "부터 시작해요. 보통은 <b>.part00</b>부터 있어야 합니다.");
+      }
+
+      // 개수
+      if (count !== 6) {
+        warns.push("파일이 <b>" + count + "개</b>예요. 원본은 6개(part00 ~ part05)입니다.");
+      }
+    }
+
+    // 용량 검증
+    var okLines = [];
+    if (count === 6 && items[0] && items[0].base === "batagaika_ep01_v7.mp4") {
+      var diff = current.total - EXPECTED_TOTAL;
+      if (diff === 0) {
+        okLines.push("용량이 원본과 정확히 일치해요 — <b>" + fmt(EXPECTED_TOTAL) + " B</b>");
+      } else {
+        warns.push("원본 용량(" + fmt(EXPECTED_TOTAL) + " B)과 <b>" + fmt(Math.abs(diff)) + " B</b> " +
+          (diff < 0 ? "모자라요" : "많아요") + ". 다운로드가 덜 끝난 파일이 있는지 확인하세요.");
+      }
+    }
+    if (!warns.length && count > 0) {
+      okLines.unshift("<b>" + count + "개</b> 모두 있고 순서도 맞아요.");
+    }
+
+    if (warns.length) {
+      warnBox.innerHTML = "<ul>" + warns.map(function(w){ return "<li>" + w + "</li>"; }).join("") + "</ul>";
+      warnBox.hidden = false;
+    } else {
+      warnBox.hidden = true;
+      warnBox.innerHTML = "";
+    }
+
+    if (okLines.length) {
+      okBox.innerHTML = okLines.map(function(w){ return "<div>✔ " + w + "</div>"; }).join("");
+      okBox.hidden = false;
+    } else {
+      okBox.hidden = true;
+      okBox.innerHTML = "";
+    }
+
+    mergeBtn.disabled = count === 0;
+
+    checkSpace();
+  }
+
+  // 저장 공간 힌트 (브라우저가 알려줄 때만)
+  function checkSpace(){
+    spaceHint.hidden = true;
+    if (!navigator.storage || !navigator.storage.estimate) return;
+    navigator.storage.estimate().then(function(est){
+      if (!est || !est.quota) return;
+      var need = Math.max(current.total, EXPECTED_TOTAL);
+      var free = est.quota - (est.usage || 0);
+      if (free < need * 1.05) {
+        spaceHint.hidden = false;
+        spaceHint.innerHTML = "브라우저가 쓸 수 있는 공간이 <b>" + mb(Math.max(free, 0)) +
+          "</b> 정도예요. 합치려면 <b>" + mb(need) + "</b> 이상 필요합니다. 폰 저장공간을 먼저 비워 주세요.";
+      }
+    }).catch(function(){});
+  }
+
+  outName.addEventListener("input", function(){ nameEdited = true; });
+
+  function setStatus(title, desc, spinning){
+    statusEl.hidden = false;
+    statusTtl.textContent = title;
+    statusDsc.textContent = desc;
+    spinner.style.display = spinning ? "" : "none";
+  }
+  function paint(){
+    return new Promise(function(res){
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ setTimeout(res, 60); }); });
+    });
+  }
+  function keepAwake(){
+    try {
+      if (navigator.wakeLock && navigator.wakeLock.request) {
+        navigator.wakeLock.request("screen").then(function(l){ wakeLock = l; }).catch(function(){});
+      }
+    } catch (e) {}
+  }
+
+  mergeBtn.addEventListener("click", function(){
+    var items = current.items;
+    if (!items.length) return;
+
+    var files = items.map(function(it){ return it.file; });
+    var name = normalizeName(outName.value, items);
+    outName.value = name;
+
+    mergeBtn.disabled = true;
+    mergeBtn.textContent = "합치는 중…";
+    doneEl.hidden = true;
+    setStatus("합치는 중이에요", "조각 " + files.length + "개를 이어 붙여 하나의 mp4로 만드는 중입니다. " +
+      mb(current.total) + "라 30초~2분쯤 걸려요. 화면을 끄지 마세요.", true);
+    keepAwake();
+
+    paint().then(function(){
+      try {
+        var blob = new Blob(files, { type: "video/mp4" });
+        if (lastUrl) { try { URL.revokeObjectURL(lastUrl); } catch (e) {} }
+        var url = URL.createObjectURL(blob);
+        lastUrl = url;
+
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        a.rel = "noopener";
+        a.style.display = "none";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+
+        setStatus("저장을 시작했어요", mb(blob.size) + " 파일을 폰 다운로드 폴더에 저장하고 있습니다. 화면을 켜 둔 채로 잠시만 기다려 주세요.", true);
+
+        doneMsg.innerHTML = "<b>" + name + "</b> (" + mb(blob.size) + ") — 다운로드 폴더에 저장됩니다. " +
+          "크롬 알림(⬇)에서 진행률을 볼 수 있어요.";
+        doneName.textContent = name;
+        manual.href = url;
+        manual.setAttribute("download", name);
+        doneEl.hidden = false;
+
+        // 다운로드가 시작될 시간을 준 뒤 URL 정리
+        setTimeout(function(){
+          if (wakeLock) { try { wakeLock.release(); } catch (e) {} wakeLock = null; }
+          spinner.style.display = "none";
+          setStatus("저장 중", "완료될 때까지 이 화면을 닫지 마세요. 다운로드 폴더에서 확인할 수 있어요.", false);
+        }, 2500);
+        setTimeout(function(){
+          if (lastUrl === url) { try { URL.revokeObjectURL(url); } catch (e) {} }
+        }, 10 * 60 * 1000);
+
+      } catch (err) {
+        spinner.style.display = "none";
+        var msg = (err && err.name === "QuotaExceededError")
+          ? "폰 저장공간이 부족해 임시 파일을 만들지 못했어요. 사진·영상 몇 개를 지워 공간을 1GB 이상 비운 뒤 새로고침하고 다시 시도해 주세요."
+          : "합치는 중 문제가 생겼어요 (" + (err && err.message ? err.message : err) + "). 페이지를 새로고침한 뒤 파일 6개를 다시 골라 주세요.";
+        setStatus("저장하지 못했어요", msg, false);
+        statusEl.className = "note err";
+        mergeBtn.disabled = false;
+        mergeBtn.textContent = "🎬 하나로 합쳐서 저장하기";
+      }
+    });
+  });
+
+  window.addEventListener("pagehide", function(){ if (wakeLock) { try { wakeLock.release(); } catch (e) {} } });
+})();
+</script>
+</body>
+</html>
