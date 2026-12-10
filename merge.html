@@ -154,7 +154,7 @@
     <div class="step"><span>1</span> 파일 6개 고르기</div>
     <input id="picker" type="file" multiple hidden>
     <button id="pickBtn" class="btn primary" type="button">📂 분할 파일 고르기</button>
-    <p class="hint"><b>내 파일</b> 앱 → <b>다운로드</b> 폴더에서 <code>.part00</code>부터 <code>.part05</code>까지 길게 눌러 모두 선택하세요.<br>이름이 <code>ep02v4_part_0</code>·<code>ep02_part_00</code>처럼 되어 있어도, 뒤에 <code>.mp4</code>나 <code>(1)</code>이 더 붙어 있어도 그대로 인식해요.</p>
+    <p class="hint"><b>내 파일</b> 앱 → <b>다운로드</b> 폴더에서 <code>.part00</code>부터 <code>.part05</code>까지 길게 눌러 모두 선택하세요.<br>이름이 <code>ep02v3_part_0</code>·<code>ep02_part_00</code>처럼 되어 있어도, 뒤에 <code>.mp4</code>나 <code>(1)</code>이 더 붙어 있어도 그대로 인식해요.</p>
 
     <div id="listWrap" hidden>
       <div class="listhead" aria-hidden="true"><span>순서</span><span>파일 이름</span><span>용량</span></div>
@@ -171,7 +171,7 @@
   <section class="card">
     <div class="step"><span>2</span> 저장 이름 확인</div>
     <label class="lbl" for="outName">저장할 파일 이름</label>
-    <input id="outName" type="text" value="coord_ep02_10min_v4.mp4" autocomplete="off" spellcheck="false" autocapitalize="off">
+    <input id="outName" type="text" value="coord_ep02_10min_v3.mp4" autocomplete="off" spellcheck="false" autocapitalize="off">
     <p class="hint">그대로 두시면 됩니다. 이름을 바꿔도 <code>.part00</code>은 자동으로 떼어 냅니다.</p>
   </section>
 
@@ -201,7 +201,7 @@
       <p><b>“저장 실패”가 뜰 때</b> — 크롬을 새로고침하고 파일 6개를 다시 고른 뒤, 아래 <b>다시 합쳐서 저장하기</b>를 누르세요. 파일은 원본 그대로라 몇 번을 다시 해도 결과는 같습니다.</p>
       <p><b>그래도 안 되면</b> — 결과 칸의 <b>“저장이 안 보이면 여기를 한 번 더 누르세요”</b>를 <b>길게 눌러</b> “링크 다운로드”를 선택해 보세요.</p>
       <p><b>6개 중 하나가 빠지면</b> 영상이 깨집니다. 목록의 순서 번호가 <b>1~6</b>으로 끊김 없이 채워졌는지 보세요.</p>
-      <p><b>합친 파일 확인</b> — 길이가 <b>10분 10초</b>, 크기가 <b>1,429MB</b>(1,498,652,144바이트)면 정상입니다.</p>
+      <p><b>합친 파일 확인</b> — 길이가 <b>10분 10초</b>, 크기가 <b>1,419MB</b>(1,487,843,573바이트)면 정상입니다.</p>
     </details>
   </section>
 
@@ -212,11 +212,11 @@
 (function(){
   "use strict";
 
-  // 기대값 (coord_ep02_10min_v4.mp4, part00~05 — 실제 배포본은 coord_ep02_10min_v4.mp4.part00~05 이름으로 올라온다)
-  var EXPECTED_TOTAL = 1498652144;
-  var DEFAULT_NAME = "coord_ep02_10min_v4.mp4";
+  // 기대값 (coord_ep02_10min_v3.mp4, part00~05 — 실제 배포본은 coord_ep02_10min_v3.mp4.part00~05 이름으로 올라온다. v4가 올라오면 이 세 줄만 교체)
+  var EXPECTED_TOTAL = 1487843573;
+  var DEFAULT_NAME = "coord_ep02_10min_v3.mp4";
   var EXPECTED_PARTS = 6;
-  var EXPECTED_BASES = ["coord_ep02_10min_v4.mp4", "ep02v4", "coord_ep02_10min_v3.mp4", "ep02v3"];
+  var EXPECTED_BASES = ["coord_ep02_10min_v3.mp4", "ep02v3", "coord_ep02_10min_v4.mp4", "ep02v4", "ep02v2"];
 
   var picker   = document.getElementById("picker");
   var pickBtn  = document.getElementById("pickBtn");
