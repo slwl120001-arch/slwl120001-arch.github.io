@@ -1,6 +1,6 @@
 {
   "_note": "Olive Young US (us.oliveyoung.com) stock checked 2026-12-06 through the storefront's own search API. 'id' present = product page deep link; absent = not sold at OY US, so the button points at OY US search.",
-  "_checked": "2026-12-10",
+  "_checked": "2026-12-11",
   "products": {
     "medicube-zero-pore-pad-2-0": {
       "id": "UA80322342",
@@ -133,6 +133,12 @@
       "name": "[2options] Anua Niacinamide 10 TXA 4 Serum (Set / Single)",
       "price": 31.99,
       "note": "Refill Set 30 ml + 30 ml refill, 23% off list $42.00; Single 30 ml is $22.00 (list $23.00). 4.7 stars, 1,817 reviews (checked 2026-12-10). BEST/HOT DEAL badges, in stock."
+    },
+    "goodal-green-tangerine-vita-c-serum": {
+      "id": "UA20006708",
+      "name": "[2options] goodal Green Tangerine Vita C Dark Spot Care Serum Alpha (Sanrio / Single)",
+      "price": 23.9,
+      "note": "Single 40 ml $23.90 (list $31.00, -23%); Sanrio Refill Set 50 ml + magnet $49.99 (list $64.50). 4.9 stars, 4,215 reviews (checked 2026-12-11). HOT DEAL / ONLY at OLIVEYOUNG, in stock."
     }
   },
   "store": {
