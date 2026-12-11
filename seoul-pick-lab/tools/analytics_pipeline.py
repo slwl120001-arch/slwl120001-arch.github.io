@@ -56,11 +56,14 @@ def load_links():
 
 def page_files():
     # 404.html has no <head> and carries no analytics on purpose.
-    pages = [os.path.join(ROOT, "index.html")]
-    pdir = os.path.join(ROOT, "product")
-    for name in sorted(os.listdir(pdir)):
-        if name.endswith(".html"):
-            pages.append(os.path.join(pdir, name))
+    pages = [os.path.join(ROOT, "index.html"), os.path.join(ROOT, "about.html")]
+    for sub in ("product", "guides"):
+        d = os.path.join(ROOT, sub)
+        if not os.path.isdir(d):
+            continue
+        for name in sorted(os.listdir(d)):
+            if name.endswith(".html"):
+                pages.append(os.path.join(d, name))
     return [p for p in pages if os.path.exists(p)]
 
 
@@ -76,7 +79,7 @@ def inject_head(path, s):
 
 def inject_tracker(path, s):
     """spl-track.js before </body>, path relative to the page."""
-    rel = "../assets/js/spl-track.js" if os.sep + "product" + os.sep in path else "assets/js/spl-track.js"
+    rel = os.path.relpath(os.path.join(ROOT, "assets/js/spl-track.js"), os.path.dirname(path))
     tag = '<script src="%s?v=%s" defer></script>' % (rel, TRACK_VER)
     if "spl-track.js" in s:
         s = re.sub(r'<script src="[^"]*spl-track\.js[^"]*"[^>]*></script>', tag, s)
@@ -211,8 +214,8 @@ def main():
             products[p["id"]] = p
 
     for path in page_files():
-        page = read(path)
-        page = inject_head(path, page)
+        original = read(path)
+        page = inject_head(path, original)
         page = inject_tracker(path, page)
         rel = os.path.relpath(path, ROOT)
         if rel == "index.html":
@@ -220,9 +223,12 @@ def main():
         elif rel.startswith("product" + os.sep):
             slug = os.path.splitext(os.path.basename(path))[0]
             page = rewrite_buy_anchors(path, page, products.get(slug), oy_target(slug, links))
-        check_page(path, page)
         if apply:
             write(path, page)
+            check_page(path, page)
+        else:
+            # --check reports what is on disk, not what would be written
+            check_page(path, original)
 
     if DRIFT:
         print("DRIFT (%d):" % len(DRIFT))
