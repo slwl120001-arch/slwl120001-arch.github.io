@@ -488,3 +488,14 @@ h1.gd__h{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.0
   .home__split{grid-template-columns:1fr 1fr}
   .home__sec>h2{font-size:28px}
 }
+.prose .gd__toc li{font-size:12.5px;line-height:1.5;margin-bottom:2px;color:var(--ink2)}
+.prose .gd__toc>p{font-size:8.5px;letter-spacing:.16em;margin:0 0 6px;color:var(--sage)}
+@media(max-width:699px){
+  /* data tables stay readable on a phone: the table scrolls inside the page */
+  .prose .tbl{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;font-size:11.5px;max-width:100%}
+  .prose .tbl caption{display:block}
+  .prose .tbl th,.prose .tbl td{padding-right:7px}
+  .gd__meta{gap:5px 10px;font-size:9px}
+  .gd__toc ol{padding-left:15px}
+  .gcard__t{font-size:19px}
+}
