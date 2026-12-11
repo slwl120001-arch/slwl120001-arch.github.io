@@ -499,3 +499,9 @@ h1.gd__h{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.0
   .gd__toc ol{padding-left:15px}
   .gcard__t{font-size:19px}
 }
+@media(min-width:700px) and (max-width:880px){
+  /* five nav items: keep them on one line on tablets */
+  .top__nav{gap:11px;font-size:8.5px;letter-spacing:.1em;margin-left:12px}
+  .top__rec{font-size:7.5px}
+  .brand{font-size:19px}
+}
