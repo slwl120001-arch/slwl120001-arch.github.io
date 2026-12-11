@@ -1,6 +1,6 @@
 {
   "_note": "Olive Young US (us.oliveyoung.com) stock checked 2026-12-06 through the storefront's own search API. 'id' present = product page deep link; absent = not sold at OY US, so the button points at OY US search.",
-  "_checked": "2026-12-11",
+  "_checked": "2026-12-12",
   "products": {
     "medicube-zero-pore-pad-2-0": {
       "id": "UA80322342",
@@ -84,7 +84,7 @@
       "id": "UA19490774",
       "name": "COSRX The Retinol 0.1 Cream 0.67 fl. oz.(20ml)",
       "price": 23.5,
-      "note": "List $23.50; $17.99 sale ended 7 Dec 2026 (evening check). 4.6 stars, 432 reviews."
+      "note": "20 ml $23.50, no discount today. 4.6 stars, 432 reviews (checked 2026-12-12)."
     },
     "manyo-pure-soybean-cleansing-oil": {
       "id": "UA32525107",
@@ -145,6 +145,12 @@
       "name": "Torriden Dive-in Hyaluronic Acid Soothing Cream 3.38 fl. oz.(100ml)",
       "price": 27.0,
       "note": "100 ml $27.00, no discount. 4.8 stars, 6 reviews (checked 2026-12-11). Five HA forms in the INCI."
+    },
+    "cosrx-bha-blackhead-power-liquid": {
+      "id": "UA36606114",
+      "name": "COSRX BHA Blackhead Power Liquid 3.38 fl. oz.(100ml)",
+      "price": 21.0,
+      "note": "100 ml $21.00 (list $25.00, -16%). 4.6 stars, 324 reviews (checked 2026-12-12). Label: do not use with other strong exfoliants or retinoids simultaneously."
     }
   },
   "store": {
