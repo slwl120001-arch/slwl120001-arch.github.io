@@ -279,11 +279,37 @@
     });
   }
 
-  function applyRemote(root) {
-    var tasks = (root && root.tasks && typeof root.tasks === 'object') ? root.tasks : {};
-    var guides = (root && root.guides && typeof root.guides === 'object') ? root.guides : {};
-    state.tasks = tasks;
-    state.guides = guides;
+  // 원격 스냅샷 적용 — 원격이 비었는데 이 화면에 작업이 있으면 '지우지 않고' 올린다.
+  function handleRemote(root) {
+    var remoteTasks = (root && root.tasks && typeof root.tasks === 'object') ? root.tasks : {};
+    var remoteGuides = (root && root.guides && typeof root.guides === 'object') ? root.guides : {};
+    var remoteEmpty = Object.keys(remoteTasks).length === 0;
+    var localTasks = Object.keys(state.tasks).length;
+
+    if (remoteEmpty && localTasks > 0) {
+      if (state.pushedOnce) {
+        // 이미 한 번 올렸는데도 비어 있다 = 다른 쪽에서 일부러 비운 것 → 그대로 따른다
+        state.tasks = {};
+        state.guides = remoteGuides;
+        state.lastSync = Date.now();
+        mirrorLocal();
+        render();
+        return;
+      }
+      state.pushedOnce = true;
+      state.lastSync = Date.now();
+      fbWrite('', 'PUT', { tasks: state.tasks, guides: state.guides });
+      render();
+      return;
+    }
+
+    var localGuides = state.guides;
+    var guidesMissing = Object.keys(remoteGuides).length === 0 && Object.keys(localGuides).length > 0;
+    state.tasks = remoteTasks;
+    state.guides = guidesMissing ? localGuides : remoteGuides;
+    if (guidesMissing) {
+      Object.keys(localGuides).forEach(function (gid) { fbWrite('guides/' + gid, 'PUT', localGuides[gid]); });
+    }
     state.lastSync = Date.now();
     mirrorLocal();
     render();
@@ -297,7 +323,7 @@
         if (!r.ok) throw new Error('HTTP ' + r.status);
         return r.json();
       }).then(function (data) {
-        applyRemote(data);
+        handleRemote(data);
         if (state.sync !== 'live') setSync('live');
       }).catch(function () {
         setSync('error');
@@ -320,7 +346,7 @@
       var payload = null;
       try { payload = JSON.parse(ev.data); } catch (e) { return; }
       if (payload && payload.path === '/') {
-        applyRemote(payload.data);
+        handleRemote(payload.data);
         setSync('live');
       } else {
         resync();
@@ -404,18 +430,9 @@
       if (!res.ok) throw new Error('응답 오류(' + res.status + ')');
       return res.json();
     }).then(function (data) {
-      var remoteTasksEmpty = !(data && data.tasks && Object.keys(data.tasks).length > 0);
-      var remoteGuidesEmpty = !(data && data.guides && Object.keys(data.guides).length > 0);
-      if (remoteTasksEmpty && Object.keys(state.tasks).length > 0) {
-        // 원격이 비어 있으면 지금 화면의 작업·지침을 그대로 올립니다.
-        return fbWrite('', 'PUT', { tasks: state.tasks, guides: state.guides }).then(function () { return data; });
-      }
-      if (remoteGuidesEmpty && Object.keys(state.guides).length > 0) {
-        Object.keys(state.guides).forEach(function (gid) { fbWrite('guides/' + gid, 'PUT', state.guides[gid]); });
-      }
-      return data;
-    }).then(function (data) {
       try { localStorage.setItem(LS.fb, url); } catch (e) {}
+      state.pushedOnce = false;
+      handleRemote(data);
       st.className = 'fb-status ok';
       st.textContent = '연결됨 · 실시간 동기화를 시작합니다.';
       openStream();
