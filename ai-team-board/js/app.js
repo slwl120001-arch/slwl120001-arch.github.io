@@ -532,18 +532,20 @@
     var badge = document.getElementById('syncBadge');
     var text = document.getElementById('syncText');
     if (!badge || !text) return;
+    // 휴대폰처럼 좁은 화면에서는 배지 글자를 짧게 쓴다(제목·탭 영역을 가리지 않게)
+    var narrow = window.matchMedia && window.matchMedia('(max-width: 600px)').matches;
     badge.classList.remove('is-local', 'is-connecting', 'is-live', 'is-error');
     if (kind === 'live') {
       badge.classList.add('is-live');
-      text.textContent = 'Firebase 실시간 연결됨';
+      text.textContent = narrow ? '실시간 연결' : 'Firebase 실시간 연결됨';
       badge.title = '실시간 동기화 중 · 눌러서 설정';
     } else if (kind === 'connecting') {
       badge.classList.add('is-connecting');
-      text.textContent = 'Firebase 연결 중…';
+      text.textContent = narrow ? '연결 중…' : 'Firebase 연결 중…';
       badge.title = '보드 데이터를 불러오는 중';
     } else {
       badge.classList.add('is-error');
-      text.textContent = 'Firebase 연결 오류';
+      text.textContent = narrow ? '연결 오류' : 'Firebase 연결 오류';
       badge.title = '연결을 확인하세요 · 눌러서 설정';
     }
     renderSyncMeta();

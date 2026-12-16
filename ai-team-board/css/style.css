@@ -995,6 +995,14 @@ select.input {
   .badge { max-width: 30vw; }
 }
 
+/* 휴대폰: 헤더에서 로그아웃 버튼을 빼고(설정 모달에 있음) 제목이 잘리지 않게 */
+@media (max-width: 600px) {
+  .logout-btn { display: none; }
+  .brand { gap: 8px; }
+  .brand h1 { font-size: 15px; }
+  .badge { max-width: 31vw; }
+}
+
 /* ─────────── 팀 PIN 입력 ─────────── */
 .pin-form {
   width: 100%;
