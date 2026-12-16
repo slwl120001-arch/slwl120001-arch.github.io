@@ -145,6 +145,67 @@
     </div>
 
     <div class="panel">
+      <h2 class="panel-title">🤖 AI 10명 — 역할 · 담당 · 호출</h2>
+      <p class="panel-sub">정기 루틴이 있는 AI는 시간표대로, 나머지는 <code>@이름</code> 호출을 받으면 움직입니다. <b>@부이는 정기 루틴이 없는 수시 호출</b>입니다.</p>
+      <div class="table-wrap">
+        <table class="tbl" id="roleTable">
+          <thead><tr><th>AI</th><th>역할 · 담당</th><th>루틴</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">🔍 검수 2단계 — 기계·프레임 → 텍스트</h2>
+      <p class="panel-sub">영상·글 모두 <b>발행 전 두 단계</b>를 통과해야 올라갑니다. 기준 미달이면 발행하지 않습니다.</p>
+      <div class="inspect">
+        <div class="inspect-step">
+          <div class="inspect-head"><b>1차</b> 기계 · 프레임 검수 <span class="who">@하리보 · @비서</span></div>
+          <ul>
+            <li><code>ffmpeg</code>로 길이 · 해상도 · fps · 오디오(LUFS) 실측</li>
+            <li>첫 정지컷 트림 · 몸/소품 관통 · 문 손잡이·경첩 방향 · 외형 고정 프레임 스트립 확인</li>
+            <li>컨택트시트로 전 컷을 눈으로 훑은 뒤 통과 판정</li>
+          </ul>
+        </div>
+        <div class="inspect-step">
+          <div class="inspect-head"><b>2차</b> 대본 · 자막 · 훅 텍스트 검수 <span class="who">@GPT</span></div>
+          <ul>
+            <li>대본 · 자막 · 훅 · 제목 · 설명 <b>텍스트만</b> 넘겨 검수</li>
+            <li><b>원본 MP4 통째 업로드 금지</b> (용량 · 열람 한도 · 검수 누락 방지)</li>
+            <li>결함은 카드에 한 줄씩, 고친 뒤 재검수</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">🕒 하루 루틴 시간표 <span class="stamp">2026-12-16 기준</span></h2>
+      <p class="panel-sub">시간은 고정이 아니라 <b>랜덤 지터 구간</b>입니다(봇 패턴 회피). <b>*</b> 표시는 내일(12-17)부터 적용.</p>
+      <div class="table-wrap">
+        <table class="tbl tbl--time" id="routineTable">
+          <thead><tr><th>시간</th><th>담당</th><th>하는 일</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">수시 호출 — <b>@부이</b> 고화질 이미지(정기 루틴 없음) · <b>@GPT</b> 2차 검수 · <b>@클로드</b> 글감·I2V·자막 프롬프트 · <b>@제미나이</b> 정보수집 · <b>@국내비서3</b> 「통역관」(정규 님이 직접 지시)</p>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">📁 자료 · 지침 드라이브</h2>
+      <p class="panel-sub">파일 주고받기와 백업은 구글 드라이브(`slwl120001@gmail.com`)에서 합니다.</p>
+      <div class="drive-links">
+        <a class="drive-link" href="https://drive.google.com/drive/folders/1nub3r5h4UZEHxQa04RhWkRSD8kmFfP0U" target="_blank" rel="noopener noreferrer">
+          <span class="drive-ico" aria-hidden="true">📁</span>
+          <span><b>AI 팀</b> — 분야별 13개 폴더<br><span class="drive-url">drive.google.com/drive/folders/1nub3r5h4UZEHxQa04RhWkRSD8kmFfP0U</span></span>
+        </a>
+        <a class="drive-link" href="https://drive.google.com/drive/folders/1f7VaoEGPP1TeNsJWtybSUUS1TuZEp_lg" target="_blank" rel="noopener noreferrer">
+          <span class="drive-ico" aria-hidden="true">📚</span>
+          <span><b>00_지침서</b> — 마스터 지침서 01~07<br><span class="drive-url">drive.google.com/drive/folders/1f7VaoEGPP1TeNsJWtybSUUS1TuZEp_lg</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="panel">
       <h2 class="panel-title">🤖 AI에게 붙여넣기 (복사용 텍스트)</h2>
       <p class="panel-sub">보드를 직접 열지 못하는 AI(국내비서·GPT·클로드 등)에게는 이 글을 복사해 붙여넣으면 됩니다.</p>
       <div class="paste-head">
@@ -159,8 +220,8 @@
     </div>
 
     <div class="panel">
-      <h2 class="panel-title">📚 마스터 지침서 6종</h2>
-      <p class="panel-sub">트랙별 주관 AI와 핵심 기준입니다. 문서 링크는 <b>링크 추가</b>를 눌러 연결하세요.</p>
+      <h2 class="panel-title">📚 마스터 지침서 01~07</h2>
+      <p class="panel-sub">트랙별 주관 AI와 핵심 기준입니다. 문서는 위 <b>00_지침서</b> 드라이브 폴더의 같은 파일과 연결되어 있고, <b>링크 변경</b>으로 다른 문서를 붙일 수 있습니다.</p>
       <div id="guideList" class="guide-list"></div>
     </div>
   </section>
@@ -196,7 +257,7 @@
       <section class="modal-section">
         <h3>데이터</h3>
         <div class="btn-row">
-          <button id="btnReseed" class="btn ghost" type="button">샘플 6개 되살리기</button>
+          <button id="btnReseed" class="btn ghost" type="button">12-16 카드 6장 복구</button>
           <button id="btnWipe" class="btn danger-ghost" type="button">전체 비우기</button>
         </div>
         <p id="saveHint" class="modal-desc small"></p>

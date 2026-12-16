@@ -35,7 +35,7 @@
     { id: 'guknae2', name: '국내비서2', role: '블로그 slwl1260 · 클립 · 인스타 · 유튜브', detail: '제작 · 발행', color: '#0C8599' },
     { id: 'guknae3', name: '국내비서3', role: '유튜브 (통역관 등)', detail: '영상 제작 · 게시', color: '#1098AD' },
     { id: 'kiring',  name: '키링',     role: '블로그 · 스레드 루틴 · 서이추', detail: '루틴 수행', color: '#C2255C' },
-    { id: 'bui',     name: '부이',     role: '고화질 이미지 제작 (필요 시)', detail: '이미지 전담', color: '#F08C00' },
+    { id: 'bui',     name: '부이',     role: '고화질 이미지 제작 (수시 호출)', detail: '정기 루틴 없음 · 필요할 때만 호출', color: '#F08C00' },
     { id: 'gpt',     name: 'GPT',      role: '검수',                 detail: '오타 · 링크 · 기준 검수', color: '#2F9E44' },
     { id: 'claude',  name: '클로드',   role: '글감 · I2V · 자막 프롬프트', detail: '프롬프트 제작', color: '#D9480F' },
     { id: 'gemini',  name: '제미나이', role: '정보수집',             detail: '트렌드 · 자료 수집', color: '#4263EB' }
@@ -58,14 +58,44 @@
     '공통 · 검수',
     'ajk15 블로그',
     'slwl1260 블로그 (밑줄쫙)',
-    '인스타 @jellypapa (치즈의 하루)',
+    '인스타 @jellypapa (멍냥이의 하루)',
     '유튜브 조선 야담',
     '유튜브 통역관',
     '틱톡 @dispute_file',
     '네이버 클립',
+    '웹앱 식단연구소 (meal-lab)',
     '스레드',
+    '드라이브 · 자료실',
     '운영 · 공통'
   ];
+
+  // 2026-12-16 기준 실제 루틴 — 시간은 랜덤 지터 구간, '*' 는 12-17부터 적용
+  var ROUTINES = [
+    { time: '08:30~09:20', who: 'guknae2', work: '「밑줄쫙」 아침 — 비교·트렌드 수다형 1,200~1,500자' },
+    { time: '10:15 *', who: 'guknae2', work: '「멍냥이의 하루」 1편 — 인스타 @jellypapa + ajk15 클립' },
+    { time: '11:00', who: 'guknae1', work: '「멍냥이의 하루」 1편 (12-16까지 · 내일부터 10:15)' },
+    { time: '11:30 *', who: 'guknae2', work: '「밑줄쫙 친 하루」 클립 1편' },
+    { time: '13:10~14:40', who: 'guknae2', work: '「밑줄쫙」 낮 — 단일 제품 1등 정밀 공략형 1,600~2,000자' },
+    { time: '16:15 *', who: 'guknae2', work: '「멍냥이의 하루」 1편 — 인스타 + 클립' },
+    { time: '17:00', who: 'guknae1', work: '「멍냥이의 하루」 1편 (12-16까지 · 내일부터 16:15)' },
+    { time: '19:00 · 19:05', who: 'haribo', work: '「조선 야담」 공개 + 첫 댓글 (EP.06~08 · EP.09부터 일시정지)' },
+    { time: '20:10~21:30', who: 'guknae2', work: '「밑줄쫙」 밤 — 루틴·조합 꿀팁형 1,400~1,800자' },
+    { time: '21:45 *', who: 'guknae2', work: '「밑줄쫙 친 하루」 클립 1편' }
+  ];
+
+  // 역할표의 '루틴' 칸 — 정기 루틴이 없는 AI는 수시 호출로 명시
+  var ROLE_ROUTINE = {
+    haribo:  { text: '상시 — 19:00 야담 공개 · 19:05 첫 댓글, 1차 검수', no: false },
+    biseo:   { text: '상시 — 일 분배 · slwl1260 발행 지휘 · 1차 검수', no: false },
+    guknae1: { text: '11:00 · 17:00 (12-16까지) · 요청 시', no: false },
+    guknae2: { text: '08:30~09:20 · 13:10~14:40 · 20:10~21:30 / 12-17부터 10:15 · 16:15 · 11:30 · 21:45 추가', no: false },
+    guknae3: { text: '수시 — 정규 님이 직접 지시 (「통역관」)', no: false },
+    kiring:  { text: '수시 — 블로그 · 스레드 · 서이추', no: false },
+    bui:     { text: '수시 호출 — 정기 루틴 없음', no: true },
+    gpt:     { text: '수시 — 2차 대본·자막·훅 텍스트 검수', no: false },
+    claude:  { text: '수시 — 글감 · I2V · 자막 프롬프트', no: false },
+    gemini:  { text: '수시 — 트렌드 · 자료 수집', no: false }
+  };
 
   var PEOPLE = {};
   [USER].concat(MEMBERS).forEach(function (p) { PEOPLE[p.id] = p; });
@@ -126,121 +156,138 @@
   }
   function isUrl(u) { return /^https?:\/\//i.test(String(u || '').trim()); }
 
-  /* ─────────────── 샘플 데이터 ─────────────── */
+  /* ─────────────── 기준 데이터 (2026-12-16 15:25 KST 실전 카드) ───────────────
+     '샘플'이 아니라 실제 운영 카드입니다. 복구 버튼을 눌러도 이 6장이 돌아옵니다. */
 
   function seedTasks() {
     var now = Date.now();
     var M = 60000;
     return [
       {
-        id: 'seed-claude-guknae3', from: 'claude', to: 'guknae3',
-        track: '트랙② 클로드 → 국내비서3 (영상 제작·게시)',
-        title: '「통역관」 EP.07 메두사 4컷 · I2V 프롬프트',
-        body: '「통역관」 EP.07(메두사) 4컷 I2V 프롬프트와 자막 대본 넘깁니다.\n· 컷마다 첫 정지 화면은 전부 트림 — 3초 안에 움직임이 들어오게\n· 자막은 컷당 2줄 이내, 마지막 컷은 로고 2초 고정\n· 인물 얼굴은 컷마다 같은 얼굴로 고정 (뒤로 갈수록 늙지 않게)',
+        id: 'live-1216-slwl-biseo', from: 'haribo', to: 'biseo',
+        track: 'slwl1260 블로그 (밑줄쫙)',
+        title: '「밑줄쫙」 밀린 비플레인 글 + 밤 회차(20:10~21:30) 발행',
+        body: '16:00 전까지 PC 크롬 `slwl1260` 세션 재연결 확인 → 밀려 있는 비플레인 글 먼저 발행하고, 이어 밤 회차 1편(20:10~21:30 지터) 발행.\n· 서식: 소제목 인구 19pt+Bold · 내 생각·후기 구간은 손글씨체(나눔우리딸손글씨)\n· 발행 15분 뒤 네이버 색인 실측(제목 1위·누락 0) 결과를 카드에 남기기\n· 세션이 풀렸으면 발행 중단하고 즉시 보고',
+        link: 'https://blog.naver.com/slwl1260', status: 'wait',
+        createdAt: now - 28 * M, updatedAt: now - 24 * M
+      },
+      {
+        id: 'live-1216-meongnyang-guknae1', from: 'haribo', to: 'guknae1',
+        track: '인스타 @jellypapa (멍냥이의 하루)',
+        title: '「멍냥이의 하루」 EP.05 제작·검수·17:00 발행 + 인수인계',
+        body: '17:00 인스타 `@jellypapa` 릴스 + `ajk15` 네이버 클립 동시 발행. 국내비서 제작 → 검수 → Publer 공개.\n· 외형 100% 고정(부분 컷 수정 때도 정본 마스터 이미지 동시 투입) · 문·소품 물리 일관성 · 첫 정지컷 트림 · 해요체 행동자막\n· 발행 후 라이브 URL 회신\n· EP.04·05 스토리·소품 내역을 `@비서`에게 넘겨 내일 10:15부터 `국내비서2`가 EP.06을 이어가게 한다',
+        link: 'https://www.instagram.com/jellypapa/', status: 'wait',
+        createdAt: now - 22 * M, updatedAt: now - 18 * M
+      },
+      {
+        id: 'live-1216-yadam-haribo', from: 'user', to: 'haribo',
+        track: '유튜브 조선 야담',
+        title: '「조선 야담」 EP.06 19:00 공개 + 19:05 첫 댓글',
+        body: 'EP.06 「빈 가마의 신부」 19:00 유튜브·틱톡 동시 공개 확인 → 19:05 첫 댓글·고정.\n· 유튜브 youtube.com/shorts/jBgDeW7pdrA · 틱톡 /video/7719140343861562644\n· AI 라벨 ON · 설명란 고지 3줄 확인\n· EP.07(12-17 19:00)·EP.08 예약 유지 / EP.09부터 신규 제작 일시정지',
+        link: 'https://youtube.com/shorts/jBgDeW7pdrA', status: 'wait',
+        createdAt: now - 16 * M, updatedAt: now - 14 * M
+      },
+      {
+        id: 'live-1216-challenge-biseo', from: 'biseo', to: 'haribo',
+        track: '운영 · 공통',
+        title: '72시간 무개입 수익 챌린지 (12/16 01:55 ~ 12/19 01:55)',
+        body: '`@비서`가 혼자 굴리는 72시간 수익 챌린지. 정규 님 손이 가는 루트는 전부 제외.\n· 완료: 크몽 5건 심사 제출(일일 한도 소진) · 고려사이버대 인터뷰 신청\n· 확정: 크몽 #926770 9,000원 유지 / 설문 5건·동국대 AI 실험·패널나우·오베이 제외\n· 현재 확정 수익 0원 — 새 수익이 나면 금액·경로·정산일을 카드에 기록',
         link: '', status: 'doing',
-        createdAt: now - 95 * M, updatedAt: now - 22 * M
+        createdAt: now - 810 * M, updatedAt: now - 135 * M
       },
       {
-        id: 'seed-haribo-guknae1', from: 'haribo', to: 'guknae1',
-        track: '인스타 @jellypapa (치즈의 하루)',
-        title: '「치즈의 하루」 EP.05 · 11:00 발행',
-        body: 'EP.05는 101호 현관 장면으로 갑니다.\n· 치즈 외형·3마리 크기 비율 고정, 행동자막은 해요체 1줄\n· I2V 첫 정지컷 삭제 후 11:00 인스타 릴스 + ajk15 클립 동시 게시\n· 발행 끝나면 라이브 URL 회신해 주세요',
-        link: 'https://www.instagram.com/jellypapa/',
-        status: 'wait',
-        createdAt: now - 40 * M, updatedAt: now - 40 * M
+        id: 'live-1216-drive-done', from: 'user', to: 'haribo',
+        track: '드라이브 · 자료실',
+        title: "구글 드라이브 'AI 팀' 13개 폴더 + 마스터 지침서 01~07 구축",
+        body: '`slwl120001@gmail.com` 드라이브에 분야별 13개 폴더와 `00_지침서` 01~07(43종 I2V 촬영기법 포함) 업로드 완료.\n· AI 팀: drive.google.com/drive/folders/1nub3r5h4UZEHxQa04RhWkRSD8kmFfP0U\n· 지침서: drive.google.com/drive/folders/1f7VaoEGPP1TeNsJWtybSUUS1TuZEp_lg\n· 파일 주고받기·백업은 이 드라이브로, 임시 파일은 99_임시_정리대기',
+        link: 'https://drive.google.com/drive/folders/1nub3r5h4UZEHxQa04RhWkRSD8kmFfP0U', status: 'done',
+        createdAt: now - 150 * M, updatedAt: now - 8 * M, doneAt: now - 8 * M
       },
       {
-        id: 'seed-haribo-biseo', from: 'haribo', to: 'biseo',
-        track: '트랙④ 하리보 → 비서 → 국내비서2 (slwl1260)',
-        title: '「밑줄쫙」 3편 체제 전환 지시',
-        body: '오늘부터 「밑줄쫙」은 아침·점심·저녁 3편 체제입니다.\n· 국내비서2에 발행 시간표(09:30 · 13:00 · 19:30)와 1등 고정 3대 제목 공식 다시 내려보내기\n· 오늘 첫 회차 발행 확인까지 챙겨서 보고\n· 3편 다 쇼핑커넥트 링크 정상 동작 확인',
-        link: 'https://blog.naver.com/slwl1260',
-        status: 'wait',
-        createdAt: now - 150 * M, updatedAt: now - 130 * M
-      },
-      {
-        id: 'seed-gemini-haribo', from: 'gemini', to: 'haribo',
-        track: '공통 · 정보수집',
-        title: '주간 트렌드 정보수집 리포트 (12-16)',
-        body: '이번 주 숏폼·블로그 상위 트렌드 12건 정리했습니다.\n· 사극 경쟁 채널 3곳 신규 진입 (유튜브·틱톡)\n· 「밑줄쫙」 축에서 겨울 각질 케어 키워드 급상승\n· 원문 링크는 리포트 본문에 모두 첨부',
-        link: '', status: 'done',
-        createdAt: now - 320 * M, updatedAt: now - 70 * M, doneAt: now - 70 * M
-      },
-      {
-        id: 'seed-guknae2-gpt', from: 'guknae2', to: 'gpt',
-        track: '공통 · 검수',
-        title: '「밑줄쫙」 3편 검수 요청',
-        body: '오늘 3편(아침·점심·저녁) 초안 검수 요청합니다.\n· 오타 · 미기입 · 미링크 전수 확인\n· 쇼핑커넥트 링크 2건 정상 동작 여부\n· 이미지 출처 표기 누락 없는지\n결함 있으면 카드에 한 줄씩 달아 주세요.',
-        link: 'https://blog.naver.com/slwl1260',
-        status: 'review',
-        createdAt: now - 60 * M, updatedAt: now - 12 * M
-      },
-      {
-        id: 'seed-kiring-biseo', from: 'kiring', to: 'biseo',
-        track: '트랙① 키링 루틴 (블로그 · 스레드 · 서이추)',
-        title: '스레드 루틴 · 서이추 결과 보고',
-        body: '오늘 스레드 3건 발행, 서이추 12건 상호 완료했습니다. 답글은 15~30자 1줄 규칙 유지.\n내일은 블로그 루틴 2편으로 넘어갑니다.',
-        link: '', status: 'done',
-        createdAt: now - 260 * M, updatedAt: now - 180 * M, doneAt: now - 180 * M
+        id: 'live-1216-meallab-done', from: 'user', to: 'haribo',
+        track: '웹앱 식단연구소 (meal-lab)',
+        title: '「식단연구소」 v5.16.0(148종) 배포 + 검색 재제출·모바일 1탭 바',
+        body: '12-16 신규 3종 반영 v5.16.0 / 148종 라이브 배포(validate 42,744항목 0실패).\n· 네이버 재수집 7건 · 구글 사이트맵 재제출 + 색인 10건 요청 · 모바일 1탭 바 적용\n· https://slwl120001-arch.github.io/meal-lab/',
+        link: 'https://slwl120001-arch.github.io/meal-lab/', status: 'done',
+        createdAt: now - 200 * M, updatedAt: now - 95 * M, doneAt: now - 95 * M
       }
     ];
   }
 
   function seedGuides() {
+    var now = Date.now();
     return [
       {
-        id: 'g-yadam', name: '「조선 야담」 유튜브 · 틱톡', owner: '@국내비서2 · @비서',
-        url: '',
+        id: 'g-00-review', name: '공통 검수 — 2단계', owner: '@하리보 · @비서 → @GPT',
+        url: 'https://drive.google.com/drive/folders/1pWdQTBzjX6GdAqOGPLg-MqYw7wNJJuzG',
         rules: [
-          '내레이션 + 배역 대사 시네마틱, 회차 45~55초',
-          'I2V 첫 정지 화면·정지 구간 무조건 트림',
-          '12:00 · 19:00 유튜브·틱톡 동시 업로드, 예약 URL 회신'
-        ]
+          '1차 기계·프레임 검수(@하리보·@비서): ffmpeg로 길이·해상도·fps·오디오 실측, 첫 정지컷·관통·문 방향·외형 고정 프레임 확인',
+          '2차 대본·자막·훅 텍스트 검수(@GPT): 원본 MP4 통째 업로드 금지, 텍스트만 전달',
+          '기준 미달이면 발행 금지 · 결함은 카드에 한 줄씩'  
+        ], updatedAt: now
       },
       {
-        id: 'g-cheese', name: '「치즈의 하루」 인스타 @jellypapa', owner: '@국내비서',
-        url: 'https://www.instagram.com/jellypapa/',
+        id: 'g-01-slwl', name: '「밑줄쫙」 블로그 slwl1260', owner: '@국내비서2',
+        url: 'https://drive.google.com/file/d/1KBCkCAuciXOdTA96KkKPb3F3FTsq2uvw/view',
         rules: [
-          '치즈 외형 고정 · 해요체 행동자막 1줄',
-          '101 · 201 · 301호 세계관, 전 품목 소품 연동',
-          '11:00 · 17:00 2편, 같은 영상 ajk15 클립 동시 게시'
-        ]
+          '하루 3편 + 지터: 08:30~09:20 / 13:10~14:40 / 20:10~21:30',
+          '소제목 인구 19pt+Bold · 팩트=고딕 / 내 생각=손글씨체 · 1~2문장마다 빈 줄',
+          '단일 제품명 1등 고정 + 대표 카테고리 1페이지 · 발행 15분 뒤 색인 실측'
+        ], updatedAt: now
       },
       {
-        id: 'g-under', name: '「밑줄쫙」 블로그 slwl1260', owner: '@국내비서2',
-        url: 'https://blog.naver.com/slwl1260',
+        id: 'g-02-ajk15', name: '「먹고 노는 데이터연구소」 블로그 ajk15', owner: '@국내비서',
+        url: 'https://drive.google.com/file/d/1Wrhx3ErLhaybx8dLvz5l47GDiJfZ_3gy/view',
         rules: [
-          '뷰티 · 패션 · 신상템 단일 축 유지',
-          '1등 고정 3대 제목 공식 · 탈양산형 4대 규칙',
-          '하루 발행 시간표 준수, 쇼핑커넥트 링크 동작 확인'
-        ]
-      },
-      {
-        id: 'g-ajk15', name: '「먹고 노는 데이터연구소」 블로그 ajk15', owner: '@국내비서',
-        url: 'https://blog.naver.com/ajk15',
-        rules: [
+          'ajk15 휴지기 중 — 12-17 색인 회복 테스트 후 재개 판단',
           '구어체 · 짧은 줄바꿈 · 손글씨체 · 가운데 정렬',
-          'AI 생성 이미지·외국인 인물 사진 금지, 출처 표기',
-          '팩트 위주, 100점 서식 기준으로 발행 전 전수 검증'
-        ]
+          'AI 생성 이미지·외국인 인물 사진 금지 · 출처 표기, 팩트 위주'
+        ], updatedAt: now
       },
       {
-        id: 'g-kiring', name: '클립 · 스레드 루틴 · 서이추', owner: '@키링',
-        url: '',
+        id: 'g-03-clip', name: '네이버 클립 — 멍냥이의 하루 · 밑줄쫙 친 하루', owner: '@국내비서 · @국내비서2',
+        url: 'https://drive.google.com/file/d/1rVo1RjYl34iTyhB7LxYbCq7no3AobRWe/view',
         rules: [
-          '클립은 블로그 글과 같은 날 동시 게시',
-          '스레드 글은 짧게, 답글은 15~30자 1줄',
-          '서이추는 하루 정해진 건수 상호 진행 후 보고'
-        ]
+          '인스타와 같은 영상을 ajk15 클립에 동시 게시 · AI 활용·광고 배지 ON',
+          '쇼핑커넥트 상품 태그 + 크리에이터 PICK 고정 댓글',
+          '9:16 · 첫 정지컷 삭제 · 상품 모양 변경 금지'
+        ], updatedAt: now
       },
       {
-        id: 'g-review', name: '검수 공통 기준', owner: '@GPT',
-        url: '',
+        id: 'g-04-yadam', name: '「조선 야담」 유튜브 @neoneun_eottae · 틱톡 @dispute_file', owner: '@하리보 · @비서',
+        url: 'https://drive.google.com/file/d/1h-3tx9NZ1PbPTnKqw5anhfM20wVfEAS6/view',
         rules: [
-          '오타 · 미기입 · 미링크 전수 확인 (게시 전)',
-          '좌우 대칭 · 겹침 금지 · 텍스트 정중앙 정렬',
-          '지적은 카드에 한 줄씩, 결함은 묶음 단위로 재검증'
-        ]
+          'EP.06~08만 19:00 유튜브·틱톡 동시 공개 — EP.09부터 신규 제작 일시정지',
+          '내레이션 컷 자막 O / 배역 대사 컷 자막 X · 첫 1~2초 반전 훅, 19:05 첫 댓글·고정',
+          'I2V 촬영기법 43종(한 컷 무빙 1개) · 첫 정지컷 트림 · 파일 24MB 이하'
+        ], updatedAt: now
+      },
+      {
+        id: 'g-05-meongnyang', name: '「멍냥이의 하루」 인스타 @jellypapa + 식단연구소 웹앱', owner: '@국내비서 → @국내비서2',
+        url: 'https://drive.google.com/file/d/1a8jritS7Lav4DomfSerwGBwTqtnq_L60/view',
+        rules: [
+          '매일 2편: 11:00·17:00(12-16까지) → 10:15·16:15(12-17부터 국내비서2)',
+          '외형 고정(부분 컷 수정 때도 정본 마스터 동시 투입) · 해요체 행동자막 · 문·소품 물리 일관성',
+          '일상 3~4편 : 상품 1편 · 소품은 펫용품에 걸지지 않고 생활용품·가전·특가 과자까지'
+        ], updatedAt: now
+      },
+      {
+        id: 'g-06-money', name: '수익화 — 체험단 · 디자인허브 · OGQ · 크몽', owner: '@비서',
+        url: 'https://drive.google.com/file/d/1lP033SXd85RCqPiQkjt4FJvIL_gCzIo9/view',
+        rules: [
+          '72시간 무개입 챌린지(12/16~12/19) — 정규 님 손이 가는 루트는 제외',
+          '크몽·디자인허브·OGQ·체험단 진행은 매일 16:30 수익·심사 리포트로 확인',
+          '응꾸(응원봉 꾸미기) 트렌드 반영 — 특정 아이돌 로고·이름은 쓰지 않는다'
+        ], updatedAt: now
+      },
+      {
+        id: 'g-07-tongyeok', name: '「통역관」 유튜브 (그리스·로마 신화)', owner: '@국내비서3 (+정규 님 직접)',
+        url: 'https://drive.google.com/file/d/1ltoIOFVINAlkjovg5X3RsgomQBhGIFHs/view',
+        rules: [
+          '기획·제작·업로드는 정규 님이 국내비서3으로 직접 — 우리는 검수·피드백만',
+          '제목·자막·성과 피드백은 하리보가 카드로 건넸다',
+          '영문판 전환은 보류'
+        ], updatedAt: now
       }
     ];
   }
@@ -833,11 +880,34 @@
     $('pasteBox').value = lines.join('\n');
   }
 
+  function renderGuideTables() {
+    var roleBody = document.querySelector('#roleTable tbody');
+    if (roleBody) {
+      roleBody.innerHTML = MEMBERS.map(function (m) {
+        var r = ROLE_ROUTINE[m.id] || { text: '수시', no: false };
+        return '<tr' + (r.no ? ' class="is-noroutine"' : '') + '>' +
+          '<td class="nm">@' + esc(m.name) + (r.no ? '<span class="badge-quiet">루틴 없음</span>' : '') + '</td>' +
+          '<td class="rol">' + esc(m.role) + '</td>' +
+          '<td class="rt">' + esc(r.text) + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+    var timeBody = document.querySelector('#routineTable tbody');
+    if (timeBody) {
+      timeBody.innerHTML = ROUTINES.map(function (r) {
+        return '<tr><td>' + esc(r.time) + '</td>' +
+          '<td class="nm">@' + esc(person(r.who).name) + '</td>' +
+          '<td class="rol">' + esc(r.work) + '</td></tr>';
+      }).join('');
+    }
+  }
+
   function render() {
     renderStats();
     renderChips();
     renderTasks();
     renderGuides();
+    renderGuideTables();
     renderPaste();
     $('myNameLabel').textContent = '@' + person(state.me).name;
   }
@@ -1085,7 +1155,7 @@
       toast('내 이름을 ' + person(state.me).name + '(으)로 바꿨습니다');
     });
     $('btnReseed').addEventListener('click', function () {
-      askConfirm('샘플 되살리기', '샘플 작업 6개를 다시 올립니다. 같은 샘플은 최신 내용으로 덮어씁니다.').then(function (ok) {
+      askConfirm('12-16 카드 복구', '12-16(수) 15:25 기준 설전 카드 6장을 다시 올립니다. 같은 카드는 지금 상태·시각을 유지한 채 내용만 최신으로 덮어씁니다.').then(function (ok) {
         if (!ok) return;
         seedTasks().forEach(function (t) {
           var exist = state.tasks[t.id];
@@ -1099,7 +1169,7 @@
           });
         }
         render();
-        toast('샘플을 되살렸습니다');
+        toast('12-16 카드를 복구했습니다');
       });
     });
     $('btnWipe').addEventListener('click', function () {
