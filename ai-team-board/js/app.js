@@ -262,6 +262,7 @@
   function renderGate() {
     var gate = document.getElementById('authGate');
     if (!gate) return;
+    if (boardMounted) { gate.hidden = true; return; }
     gate.hidden = false;
     var err = document.getElementById('authError');
     if (gateError) { err.textContent = gateError; err.hidden = false; }
