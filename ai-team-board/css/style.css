@@ -46,15 +46,23 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.02em; }
 p { margin: 0; }
 button { font: inherit; color: inherit; }
 code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: .88em;
-  background: #f1f3f7;
+  font-family: inherit;
+  font-size: .93em;
+  font-weight: 700;
+  color: var(--ink);
+  background: #edf0f6;
   border-radius: 5px;
   padding: 1px 5px;
   word-break: keep-all;
   overflow-wrap: normal;
 }
-code.wrap { overflow-wrap: anywhere; word-break: normal; }
+code.wrap {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-weight: 400;
+  font-size: .88em;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
 
 /* ─────────── 상단 바 ─────────── */
 .topbar {
