@@ -1157,7 +1157,7 @@
       toast('내 이름을 ' + person(state.me).name + '(으)로 바꿨습니다');
     });
     $('btnReseed').addEventListener('click', function () {
-      askConfirm('12-16 카드 복구', '12-16(수) 15:25 기준 설전 카드 6장을 다시 올립니다. 같은 카드는 지금 상태·시각을 유지한 채 내용만 최신으로 덮어씁니다.').then(function (ok) {
+      askConfirm('12-16 카드 복구', '12-16(수) 15:25 기준 실전 카드 6장을 다시 올립니다. 같은 카드는 지금 상태·시각을 유지한 채 내용만 최신으로 덮어씁니다.').then(function (ok) {
         if (!ok) return;
         seedTasks().forEach(function (t) {
           var exist = state.tasks[t.id];
