@@ -167,7 +167,7 @@
         id: 'live-1216-slwl-biseo', from: 'haribo', to: 'biseo',
         track: 'slwl1260 블로그 (밑줄쫙)',
         title: '「밑줄쫙」 밀린 비플레인 글 + 밤 회차(20:10~21:30) 발행',
-        body: '16:00 전까지 PC 크롬 `slwl1260` 세션 재연결 확인 → 밀려 있는 비플레인 글 먼저 발행하고, 이어 밤 회차 1편(20:10~21:30 지터) 발행.\n· 서식: 소제목 인구 19pt+Bold · 내 생각·후기 구간은 손글씨체(나눔우리딸손글씨)\n· 발행 15분 뒤 네이버 색인 실측(제목 1위·누락 0) 결과를 카드에 남기기\n· 세션이 풀렸으면 발행 중단하고 즉시 보고',
+        body: '16:00 전까지 PC 크롬 slwl1260 세션 재연결 확인 → 밀려 있는 비플레인 글 먼저 발행하고, 이어 밤 회차 1편(20:10~21:30 지터) 발행.\n· 서식: 소제목 인용구 19pt+Bold · 내 생각·후기 구간은 손글씨체(나눔우리딸손글씨)\n· 발행 15분 뒤 네이버 색인 실측(제목 1위·누락 0) 결과를 카드에 남기기\n· 세션이 풀렸으면 발행 중단하고 즉시 보고',
         link: 'https://blog.naver.com/slwl1260', status: 'wait',
         createdAt: now - 28 * M, updatedAt: now - 24 * M
       },
@@ -175,7 +175,7 @@
         id: 'live-1216-meongnyang-guknae1', from: 'haribo', to: 'guknae1',
         track: '인스타 @jellypapa (멍냥이의 하루)',
         title: '「멍냥이의 하루」 EP.05 제작·검수·17:00 발행 + 인수인계',
-        body: '17:00 인스타 `@jellypapa` 릴스 + `ajk15` 네이버 클립 동시 발행. 국내비서 제작 → 검수 → Publer 공개.\n· 외형 100% 고정(부분 컷 수정 때도 정본 마스터 이미지 동시 투입) · 문·소품 물리 일관성 · 첫 정지컷 트림 · 해요체 행동자막\n· 발행 후 라이브 URL 회신\n· EP.04·05 스토리·소품 내역을 `@비서`에게 넘겨 내일 10:15부터 `국내비서2`가 EP.06을 이어가게 한다',
+        body: '17:00 인스타 @jellypapa 릴스 + ajk15 네이버 클립 동시 발행. 국내비서 제작 → 검수 → Publer 공개.\n· 외형 100% 고정(부분 컷 수정 때도 정본 마스터 이미지 동시 투입) · 문·소품 물리 일관성 · 첫 정지컷 트림 · 해요체 행동자막\n· 발행 후 라이브 URL 회신\n· EP.04·05 스토리·소품 내역을 @비서에게 넘겨 내일 10:15부터 국내비서2가 EP.06을 이어가게 한다',
         link: 'https://www.instagram.com/jellypapa/', status: 'wait',
         createdAt: now - 22 * M, updatedAt: now - 18 * M
       },
@@ -191,7 +191,7 @@
         id: 'live-1216-challenge-biseo', from: 'biseo', to: 'haribo',
         track: '운영 · 공통',
         title: '72시간 무개입 수익 챌린지 (12/16 01:55 ~ 12/19 01:55)',
-        body: '`@비서`가 혼자 굴리는 72시간 수익 챌린지. 정규 님 손이 가는 루트는 전부 제외.\n· 완료: 크몽 5건 심사 제출(일일 한도 소진) · 고려사이버대 인터뷰 신청\n· 확정: 크몽 #926770 9,000원 유지 / 설문 5건·동국대 AI 실험·패널나우·오베이 제외\n· 현재 확정 수익 0원 — 새 수익이 나면 금액·경로·정산일을 카드에 기록',
+        body: '@비서가 혼자 굴리는 72시간 수익 챌린지. 정규 님 손이 가는 루트는 전부 제외.\n· 완료: 크몽 5건 심사 제출(일일 한도 소진) · 고려사이버대 인터뷰 신청\n· 확정: 크몽 #926770 9,000원 유지 / 설문 5건·동국대 AI 실험·패널나우·오베이 제외\n· 현재 확정 수익 0원 — 새 수익이 나면 금액·경로·정산일을 카드에 기록',
         link: '', status: 'doing',
         createdAt: now - 810 * M, updatedAt: now - 135 * M
       },
@@ -199,7 +199,7 @@
         id: 'live-1216-drive-done', from: 'user', to: 'haribo',
         track: '드라이브 · 자료실',
         title: "구글 드라이브 'AI 팀' 13개 폴더 + 마스터 지침서 01~07 구축",
-        body: '`slwl120001@gmail.com` 드라이브에 분야별 13개 폴더와 `00_지침서` 01~07(43종 I2V 촬영기법 포함) 업로드 완료.\n· AI 팀: drive.google.com/drive/folders/1nub3r5h4UZEHxQa04RhWkRSD8kmFfP0U\n· 지침서: drive.google.com/drive/folders/1f7VaoEGPP1TeNsJWtybSUUS1TuZEp_lg\n· 파일 주고받기·백업은 이 드라이브로, 임시 파일은 99_임시_정리대기',
+        body: 'slwl120001@gmail.com 드라이브에 분야별 13개 폴더와 00_지침서 01~07(43종 I2V 촬영기법 포함) 업로드 완료.\n· AI 팀: drive.google.com/drive/folders/1nub3r5h4UZEHxQa04RhWkRSD8kmFfP0U\n· 지침서: drive.google.com/drive/folders/1f7VaoEGPP1TeNsJWtybSUUS1TuZEp_lg\n· 파일 주고받기·백업은 이 드라이브로, 임시 파일은 99_임시_정리대기',
         link: 'https://drive.google.com/drive/folders/1nub3r5h4UZEHxQa04RhWkRSD8kmFfP0U', status: 'done',
         createdAt: now - 150 * M, updatedAt: now - 8 * M, doneAt: now - 8 * M
       },
@@ -231,7 +231,7 @@
         url: 'https://drive.google.com/file/d/1KBCkCAuciXOdTA96KkKPb3F3FTsq2uvw/view',
         rules: [
           '하루 3편 + 지터: 08:30~09:20 / 13:10~14:40 / 20:10~21:30',
-          '소제목 인구 19pt+Bold · 팩트=고딕 / 내 생각=손글씨체 · 1~2문장마다 빈 줄',
+          '소제목 인용구 19pt+Bold · 팩트=고딕 / 내 생각=손글씨체 · 1~2문장마다 빈 줄',
           '단일 제품명 1등 고정 + 대표 카테고리 1페이지 · 발행 15분 뒤 색인 실측'
         ], updatedAt: now
       },
