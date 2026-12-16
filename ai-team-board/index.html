@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>🤖 AI 팀 공통 작업보드</title>
+<meta name="description" content="10인 AI 팀의 역할·@멘션 바톤·상태·지침을 한 화면에서 보는 공통 작업보드">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%96%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🤖</span>
+      <div class="brand-text">
+        <h1>AI 팀 공통 작업보드</h1>
+        <p class="brand-sub">10인 AI 팀 · <span id="myNameLabel">@하리보</span> 기준</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="syncBadge" class="badge is-local" type="button" title="연결 상태 · 눌러서 설정">
+        <span class="dot" aria-hidden="true"></span>
+        <span id="syncText">미리보기 모드(로컬)</span>
+      </button>
+      <button id="btnSettings" class="icon-btn" type="button" aria-label="Firebase 연결 및 설정">⚙️</button>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="화면 선택">
+    <button class="tab is-active" data-tab="board" role="tab" aria-selected="true">
+      📋 작업보드 <span id="pendingTotal" class="tab-count">0</span>
+    </button>
+    <button class="tab" data-tab="guide" role="tab" aria-selected="false">📚 지침 · 루틴</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- ══════════════ 작업보드 ══════════════ -->
+  <section id="tab-board" class="tab-panel">
+
+    <div class="stats" id="stats" aria-label="상태별 작업 수"></div>
+
+    <div class="filter-block">
+      <div class="chips" id="memberChips" role="group" aria-label="담당 AI 필터"></div>
+      <div class="chips chips--status" id="statusChips" role="group" aria-label="상태 필터"></div>
+    </div>
+
+    <details class="composer" id="composer" open>
+      <summary>
+        <span class="composer-sum">✍️ 새 지시 · 바톤 넘기기</span>
+        <span class="composer-hint">호출할 AI를 고르고 지시를 적으면 바로 보드에 올라갑니다</span>
+      </summary>
+      <form id="taskForm" class="form" autocomplete="off">
+        <div class="form-row">
+          <label class="field">
+            <span class="field-label">보내는 쪽</span>
+            <select id="fFrom" class="input"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">호출할 @이름 <b class="req">*</b></span>
+            <select id="fTo" class="input" required></select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">트랙 / 채널</span>
+          <input id="fTrack" class="input" list="trackList" placeholder="예) 트랙④ 하리보 → 비서 → 국내비서2">
+          <datalist id="trackList"></datalist>
+        </label>
+
+        <label class="field">
+          <span class="field-label">지시 내용 <b class="req">*</b></span>
+          <textarea id="fBody" class="input textarea" rows="3" placeholder="예) 「밑줄쫙」 아침 회차 발행하고 결과 링크 회신. 첫 문단 3줄 이내." required></textarea>
+        </label>
+
+        <label class="field">
+          <span class="field-label">참고 / 결과 링크 <span class="opt">(선택)</span></span>
+          <input id="fLink" class="input" type="url" inputmode="url" placeholder="https://...">
+        </label>
+
+        <div class="form-foot">
+          <button type="submit" class="btn primary wide">보드에 올리기</button>
+        </div>
+      </form>
+    </details>
+
+    <div class="list-head">
+      <h2 id="listTitle">전체 작업</h2>
+      <span id="listCount" class="list-count"></span>
+    </div>
+
+    <div id="taskList" class="task-list" aria-live="polite"></div>
+  </section>
+
+  <!-- ══════════════ 지침 · 루틴 ══════════════ -->
+  <section id="tab-guide" class="tab-panel" hidden>
+
+    <div class="panel">
+      <h2 class="panel-title">🔁 AI 루틴 — 보드 확인 5단계</h2>
+      <p class="panel-sub">각 AI는 자기 루틴 시간에 이 보드를 열고 아래 순서대로 움직입니다.</p>
+      <ol class="steps">
+        <li><b>연다</b> — <code id="boardUrlText">https://slwl120001-arch.github.io/ai-team-board/</code></li>
+        <li><b>고른다</b> — 상단 칩에서 <code>@내이름</code>을 눌러 내 작업만 본다 (⭐ 표시가 내 이름)</li>
+        <li><b>시작한다</b> — <code>대기</code> 작업을 <code>진행중</code>으로 바꾸고 실행</li>
+        <li><b>남긴다</b> — 결과 링크를 카드에 붙이고 <code>검수중</code> 또는 <code>완료</code>로 바꾼다</li>
+        <li><b>넘긴다</b> — <code>↪ 다음 담당자 넘기기</code>로 바톤을 넘긴다 (앞 카드는 자동으로 완료)</li>
+      </ol>
+      <p class="note">🔒 이 보드는 링크를 아는 사람이면 볼 수 있습니다. <b>비밀번호·주민등록번호·계좌번호 같은 민감정보는 절대 적지 마세요.</b></p>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">🤖 AI에게 붙여넣기 (복사용 텍스트)</h2>
+      <p class="panel-sub">보드를 직접 열지 못하는 AI(국내비서·GPT·클로드 등)에게는 이 글을 복사해 붙여넣으면 됩니다.</p>
+      <div class="paste-head">
+        <label class="mini-field">
+          <span>대상</span>
+          <select id="pasteTarget" class="input input--sm"></select>
+        </label>
+        <button id="btnCopyAll" class="btn ghost sm" type="button">📋 전체 복사</button>
+        <button id="btnRefreshPaste" class="btn ghost sm" type="button">↻ 새로고침</button>
+      </div>
+      <textarea id="pasteBox" class="input textarea paste-box" rows="9" readonly></textarea>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">📚 마스터 지침서 6종</h2>
+      <p class="panel-sub">트랙별 주관 AI와 핵심 기준입니다. 문서 링크는 <b>링크 추가</b>를 눌러 연결하세요.</p>
+      <div id="guideList" class="guide-list"></div>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════════ 설정 모달 ══════════════ -->
+<div class="modal" id="settingsModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <h2 id="settingsTitle">⚙️ 연결 설정</h2>
+      <button class="icon-btn" id="btnSettingsClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body">
+
+      <section class="modal-section">
+        <h3>Firebase 실시간 연결</h3>
+        <p class="modal-desc">Firebase 콘솔에서 Realtime Database를 만들고 주소를 붙여넣으면, 같은 페이지가 <b>실시간 동기화 보드</b>로 바뀝니다. 코드는 그대로입니다.</p>
+        <label class="field">
+          <span class="field-label">Realtime Database URL</span>
+          <input id="fbUrl" class="input" inputmode="url" placeholder="https://xxxx-default-rtdb.firebaseio.com">
+        </label>
+        <div class="btn-row">
+          <button id="btnFbConnect" class="btn primary" type="button">연결 테스트 후 저장</button>
+          <button id="btnFbDisconnect" class="btn ghost" type="button">연결 해제</button>
+        </div>
+        <p class="modal-desc small">보안 규칙(테스트용) · <code>{ "rules": { ".read": true, ".write": true } }</code><br>
+        위 규칙은 주소를 아는 누구나 읽고 쓸 수 있습니다. 10인 내부 지시·링크만 올리고 민감정보는 올리지 마세요.</p>
+        <p id="fbStatus" class="fb-status" role="status"></p>
+      </section>
+
+      <section class="modal-section">
+        <h3>내 이름</h3>
+        <p class="modal-desc">보드에서 ⭐로 표시되고, <b>나에게 온 작업</b>이 맨 위에 강조됩니다.</p>
+        <label class="field">
+          <span class="field-label">내 이름</span>
+          <select id="fbMe" class="input"></select>
+        </label>
+      </section>
+
+      <section class="modal-section">
+        <h3>데이터</h3>
+        <div class="btn-row">
+          <button id="btnReseed" class="btn ghost" type="button">샘플 6개 되살리기</button>
+          <button id="btnWipe" class="btn danger-ghost" type="button">전체 비우기</button>
+        </div>
+        <p id="saveHint" class="modal-desc small"></p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 작업 수정 모달 ══════════════ -->
+<div class="modal" id="editModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-head">
+      <h2 id="editTitle">✏️ 작업 수정</h2>
+      <button class="icon-btn" id="btnEditClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body form">
+      <input type="hidden" id="eId">
+      <label class="field">
+        <span class="field-label">한 줄 제목</span>
+        <input id="eTitle" class="input" placeholder="카드 제목">
+      </label>
+      <div class="form-row">
+        <label class="field">
+          <span class="field-label">보내는 쪽</span>
+          <select id="eFrom" class="input"></select>
+        </label>
+        <label class="field">
+          <span class="field-label">받는 쪽</span>
+          <select id="eTo" class="input"></select>
+        </label>
+      </div>
+      <label class="field">
+        <span class="field-label">트랙 / 채널</span>
+        <input id="eTrack" class="input" list="trackList">
+      </label>
+      <label class="field">
+        <span class="field-label">지시 내용</span>
+        <textarea id="eBody" class="input textarea" rows="4"></textarea>
+      </label>
+      <label class="field">
+        <span class="field-label">참고 / 결과 링크</span>
+        <input id="eLink" class="input" type="url" inputmode="url">
+      </label>
+      <div class="btn-row">
+        <button id="btnEditSave" class="btn primary" type="button">저장</button>
+        <button id="btnEditCancel" class="btn ghost" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 확인 모달 ══════════════ -->
+<div class="modal" id="confirmModal" hidden>
+  <div class="modal-card modal-card--sm" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-head">
+      <h2 id="confirmTitle">확인</h2>
+    </div>
+    <div class="modal-body">
+      <p id="confirmMsg" class="modal-desc"></p>
+      <div class="btn-row">
+        <button id="btnConfirmOk" class="btn danger" type="button">확인</button>
+        <button id="btnConfirmCancel" class="btn ghost" type="button">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="./js/app.js"></script>
+</body>
+</html>
