@@ -74,6 +74,24 @@
   <!-- ══════════════ 작업보드 ══════════════ -->
   <section id="tab-board" class="tab-panel">
 
+    <!-- ══════════════ 🔋 AI 사용량 · 잔여량 현황판 (Muse 3계정 우선) ══════════════ -->
+    <section class="usage-panel" id="usagePanel" aria-labelledby="usageTitle">
+      <div class="usage-head">
+        <h2 class="panel-title" id="usageTitle">🔋 AI 사용량 · 잔여량</h2>
+        <span class="usage-sum" id="usageSum">불러오는 중…</span>
+        <span class="usage-updated" id="usageUpdated"></span>
+      </div>
+      <p class="panel-sub">Meta Muse 3계정(국내비서·국내비서2·국내비서3)의 <b>일일 한도 · 잔여 · 429 여부 · 초기화 시각</b>입니다. <b>✏️ 갱신</b>을 누르면 보드에서 바로 고치고 Firebase에 저장됩니다.</p>
+      <div class="usage-grid" id="usageGrid" aria-live="polite"></div>
+      <details class="usage-memo" id="usageMemoBox">
+        <summary>
+          <span>🖊 다른 AI 메모</span>
+          <span class="usage-memo-hint">클로드 · GPT · 제미나이 · 키링 · 부이 · 하리보 · 비서 — 실시간 사용량 API 없음 · 수동 메모</span>
+        </summary>
+        <div class="usage-memo-list" id="usageMemoList"></div>
+      </details>
+    </section>
+
     <div class="stats" id="stats" aria-label="상태별 작업 수"></div>
 
     <div class="filter-block">
@@ -142,6 +160,7 @@
         <li><b>넘긴다</b> — <code>↪ 다음 담당자 넘기기</code>로 바톤을 넘긴다 (앞 카드는 자동으로 완료)</li>
       </ol>
       <p class="note">🔒 이 보드는 <b>팀 전용 PIN을 아는 사람만</b> 볼 수 있고 고칠 수 있습니다. PIN을 외부에 공유하지 말고, 비밀번호·주민등록번호·계좌번호 같은 민감정보는 절대 적지 마세요.</p>
+      <p class="note">🔋 <b>429·한도</b>가 뜨면 작업보드 상단 <b>🔋 AI 사용량</b>에서 그 계정을 <b>429 한도</b>로 바꾸고 초기화·재개 예정 시각을 적습니다. 한도가 풀리면 <b>↻ 정상</b> 한 번으로 되돌립니다.</p>
     </div>
 
     <div class="panel">
@@ -305,6 +324,61 @@
         <button id="btnEditSave" class="btn primary" type="button">저장</button>
         <button id="btnEditCancel" class="btn ghost" type="button">취소</button>
       </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 사용량 갱신 모달 ══════════════ -->
+<div class="modal" id="usageModal" hidden>
+  <div class="modal-card modal-card--sm" role="dialog" aria-modal="true" aria-labelledby="usageModalTitle">
+    <div class="modal-head">
+      <h2 id="usageModalTitle">🔋 사용량 갱신</h2>
+      <button class="icon-btn" id="btnUsageClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body form">
+      <input type="hidden" id="uId">
+      <p class="modal-desc" id="uWho"></p>
+      <div class="field">
+        <span class="field-label">상태</span>
+        <div class="status-pick" id="uStatus" role="group" aria-label="사용 상태">
+          <button class="stpick" data-status="ok" type="button">● 정상 가동</button>
+          <button class="stpick" data-status="warn" type="button">⚠️ 주의</button>
+          <button class="stpick" data-status="limit" type="button">⛔ 429 한도</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">잔여율 <span class="opt">(비우면 ‘미입력’으로 표시)</span></span>
+        <div class="pct-row">
+          <input id="uRemaining" class="input" type="number" min="0" max="100" step="5" inputmode="numeric" placeholder="—">
+          <span class="range-unit">%</span>
+          <span class="pct-hint" id="uPctHint">0~100</span>
+        </div>
+        <div class="pct-chips" id="uPctChips">
+          <button class="pct-chip" data-pct="100" type="button">100</button>
+          <button class="pct-chip" data-pct="75" type="button">75</button>
+          <button class="pct-chip" data-pct="50" type="button">50</button>
+          <button class="pct-chip" data-pct="25" type="button">25</button>
+          <button class="pct-chip" data-pct="0" type="button">0</button>
+          <button class="pct-chip" data-pct="" type="button">미입력</button>
+        </div>
+      </div>
+      <label class="field">
+        <span class="field-label">일일 한도 · 사용 메모</span>
+        <input id="uQuota" class="input" maxlength="60" placeholder="예) I2V 4컷/일 · 오늘 3컷 사용">
+      </label>
+      <label class="field">
+        <span class="field-label">초기화 시각 <span class="opt">(Muse 일일 한도는 보통 09:00 KST)</span></span>
+        <input id="uReset" class="input" type="datetime-local">
+      </label>
+      <label class="field">
+        <span class="field-label">비고 <span class="opt">(선택)</span></span>
+        <input id="uNote" class="input" maxlength="120" placeholder="예) 20:45 1차 확인 미회복 · 21:55 재확인">
+      </label>
+      <div class="btn-row">
+        <button id="btnUsageSave" class="btn primary" type="button">저장</button>
+        <button id="btnUsageCancel" class="btn ghost" type="button">취소</button>
+      </div>
+      <p class="modal-desc small" id="uHint"></p>
     </div>
   </div>
 </div>

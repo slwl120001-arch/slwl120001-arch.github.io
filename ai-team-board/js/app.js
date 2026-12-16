@@ -97,6 +97,48 @@
     gemini:  { text: '수시 — 트렌드 · 자료 수집', no: false }
   };
 
+  /* ─────────── 🔋 AI 사용량 현황판 기본값 (2026-12-16 21:5x KST) ───────────
+     · 우선 적용 대상은 Meta Muse 3계정 — 일일 한도 · 잔여 · 429 여부 · 초기화 시각
+     · 실시간 사용량 API가 없으므로 값은 보드에서 담당자가 갱신하고 Firebase에 저장한다.
+     · 초기화 시각은 실측 기준(00:00 UTC = 09:00 KST)을 기본값으로 넣는다. */
+
+  function nextResetAt(hour, minute) {
+    var d = new Date();
+    var t = new Date(d.getFullYear(), d.getMonth(), d.getDate(), hour, minute || 0, 0, 0);
+    if (t.getTime() <= Date.now()) t.setDate(t.getDate() + 1);
+    return t.getTime();
+  }
+
+  var USAGE_ACCOUNTS = [
+    {
+      id: 'guknae1', name: '국내비서', role: '영상 제작 · ajk15·클립·인스타',
+      status: 'ok', remaining: null, quota: 'I2V 4컷/일 (실측)',
+      resetAt: nextResetAt(9, 0),
+      note: '오늘 「멍냥이의 하루」 EP.04·05 제작 완료 · 정상 가동'
+    },
+    {
+      id: 'guknae2', name: '국내비서2', role: '밑줄쫙 · 클립·인스타 · PC 크롬',
+      status: 'limit', remaining: 0, quota: '일일 한도 소진 (429)',
+      resetAt: nextResetAt(9, 0),
+      note: '20:45 1차 확인 미회복 · 21:55 재확인 · 내일 10:15 재개'
+    },
+    {
+      id: 'guknae3', name: '국내비서3', role: '「통역관」 유튜브 (정규 님 직접)',
+      status: 'ok', remaining: null, quota: 'Muse 일일 한도',
+      resetAt: nextResetAt(9, 0),
+      note: '「통역관」 09:00 / 13:00 / 19:00 루틴 정상 가동'
+    }
+  ];
+
+  var USAGE_STATUS = {
+    ok:    { label: '정상 가동', mark: '●' },
+    warn:  { label: '주의', mark: '⚠️' },
+    limit: { label: '429 한도', mark: '⛔' }
+  };
+
+  // 실시간 사용량 API가 없는 외부 앱 — 비고(메모)만 수동으로 남긴다
+  var USAGE_MEMO_IDS = ['claude', 'gpt', 'gemini', 'kiring', 'bui', 'haribo', 'biseo'];
+
   var PEOPLE = {};
   [USER].concat(MEMBERS).forEach(function (p) { PEOPLE[p.id] = p; });
 
@@ -123,6 +165,8 @@
   var state = {
     tasks: {},        // id -> task
     guides: {},       // id -> guide
+    usage: {},        // id -> Muse 계정 사용량 (없으면 기본값 표시)
+    notes: {},        // id -> 외부 AI 비고 메모
     filterMember: 'all',
     filterStatus: 'all',
     me: 'haribo',
@@ -466,12 +510,16 @@
       if (comp) comp.open = false;
     }
     render();
+    startUsageClock();
   }
 
   function teardownBoard() {
     if (boardRef) { try { boardRef.off(); } catch (e) {} boardRef = null; }
+    if (usageTimer) { clearInterval(usageTimer); usageTimer = null; }
     state.tasks = {};
     state.guides = {};
+    state.usage = {};
+    state.notes = {};
     state.remoteLoaded = false;
     state.lastSync = null;
     state.openHandoff = null;
@@ -506,8 +554,12 @@
   function handleRemote(root) {
     var remoteTasks = (root.tasks && typeof root.tasks === 'object') ? root.tasks : {};
     var remoteGuides = (root.guides && typeof root.guides === 'object') ? root.guides : {};
+    var remoteUsage = (root.usage && typeof root.usage === 'object') ? root.usage : {};
+    var remoteNotes = (root.notes && typeof root.notes === 'object') ? root.notes : {};
     state.tasks = remoteTasks;
     state.guides = remoteGuides;
+    state.usage = remoteUsage;
+    state.notes = remoteNotes;
     state.remoteLoaded = true;
     state.lastSync = Date.now();
     render();
@@ -904,7 +956,260 @@
     }
   }
 
+  /* ─────────────── 🔋 사용량 현황판 — 렌더 · 갱신 ─────────────── */
+
+  var usageEditing = null;   // { id, status }
+  var usageTimer = null;
+
+  // 기본값 위에 Firebase 저장값을 덮어쓴다(저장 안 한 계정은 기본값 그대로)
+  function usageList() {
+    return USAGE_ACCOUNTS.map(function (def) {
+      var remote = state.usage[def.id] || {};
+      var u = {};
+      Object.keys(def).forEach(function (k) { u[k] = def[k]; });
+      Object.keys(remote).forEach(function (k) {
+        if (k === 'id' || k === 'name' || k === 'role') return;
+        if (remote[k] !== undefined) u[k] = remote[k];
+      });
+      u.id = def.id;
+      u.name = def.name;
+      u.role = def.role;
+      return u;
+    });
+  }
+
+  function hasPct(u) {
+    return u.remaining !== null && u.remaining !== undefined && u.remaining !== '' && isFinite(Number(u.remaining));
+  }
+
+  function dayTimeLabel(d) {
+    var now = new Date();
+    var hh = pad(d.getHours()) + ':' + pad(d.getMinutes());
+    if (d.toDateString() === now.toDateString()) return '오늘 ' + hh;
+    var tom = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    if (d.toDateString() === tom.toDateString()) return '내일 ' + hh;
+    return (d.getMonth() + 1) + '-' + d.getDate() + ' ' + hh;
+  }
+
+  function resetInfo(ts) {
+    if (!ts) return { text: '초기화 시각 미입력', past: false };
+    var d = new Date(Number(ts));
+    if (isNaN(d.getTime())) return { text: '초기화 시각 미입력', past: false };
+    var diff = d.getTime() - Date.now();
+    var at = dayTimeLabel(d);
+    if (diff <= 0) return { text: at + ' 초기화 지남 · 갱신 필요', past: true };
+    var mins = Math.floor(diff / 60000);
+    var h = Math.floor(mins / 60);
+    var m = mins % 60;
+    var left = h >= 24 ? (Math.floor(h / 24) + '일 ' + (h % 24) + '시간')
+                       : (h ? (h + '시간 ' + m + '분') : m + '분');
+    return { text: at + ' 초기화 · ' + left + ' 뒤', past: false };
+  }
+
+  function usageStatusKey(u) {
+    return USAGE_STATUS[u.status] ? u.status : 'ok';
+  }
+
+  function usageCardHTML(u) {
+    var key = usageStatusKey(u);
+    var st = USAGE_STATUS[key];
+    var pct = hasPct(u) ? Math.max(0, Math.min(100, Math.round(Number(u.remaining)))) : null;
+    var ri = resetInfo(u.resetAt);
+    var toggle = key === 'limit'
+      ? '<button class="btn ghost sm" data-act="usage-ok" type="button">↻ 정상</button>'
+      : '<button class="btn ghost sm" data-act="usage-limit" type="button">⛔ 429</button>';
+    var note = u.note
+      ? '<p class="usage-note">' + esc(u.note) + '</p>'
+      : '<p class="usage-note is-empty">비고 없음</p>';
+
+    return '' +
+      '<article class="usage-card is-' + key + '" data-uid="' + esc(u.id) + '">' +
+        '<div class="usage-top">' +
+          '<div class="usage-who"><b>' + esc(u.name) + '</b><span>' + esc(u.role || '') + '</span></div>' +
+          '<span class="usage-badge is-' + key + '">' + st.mark + ' ' + esc(st.label) + '</span>' +
+        '</div>' +
+        '<div class="usage-gauge' + (pct === null ? ' is-empty' : '') + '">' +
+          '<div class="usage-bar"><i style="width:' + (pct === null ? 0 : pct) + '%"></i></div>' +
+          '<span class="usage-pct">' + (pct === null ? '잔여 미입력' : pct + '%') + '</span>' +
+        '</div>' +
+        '<div class="usage-rows">' +
+          (u.quota ? '<span class="usage-quota">' + esc(u.quota) + '</span>' : '') +
+          '<span class="usage-reset' + (ri.past ? ' is-past' : '') + '">' + esc(ri.text) + '</span>' +
+        '</div>' +
+        note +
+        '<div class="usage-foot">' +
+          '<span class="usage-time">' + (u.updatedAt ? fmtTime(u.updatedAt) + ' 갱신' : '기본값') + '</span>' +
+          toggle +
+          '<button class="btn ghost sm" data-act="usage-edit" type="button">✏️ 갱신</button>' +
+        '</div>' +
+      '</article>';
+  }
+
+  function renderUsage() {
+    var grid = document.getElementById('usageGrid');
+    if (!grid) return;
+    var list = usageList();
+    grid.innerHTML = list.map(usageCardHTML).join('');
+
+    var cnt = { ok: 0, warn: 0, limit: 0 };
+    list.forEach(function (u) {
+      var k = usageStatusKey(u);
+      if (cnt[k] !== undefined) cnt[k]++;
+    });
+    var sum = document.getElementById('usageSum');
+    if (sum) {
+      sum.textContent = '정상 ' + cnt.ok + ' · 주의 ' + cnt.warn + ' · 한도 ' + cnt.limit;
+      sum.className = 'usage-sum' + (cnt.limit ? ' has-limit' : '');
+    }
+
+    var last = 0;
+    list.forEach(function (u) { if (u.updatedAt && u.updatedAt > last) last = u.updatedAt; });
+    var upd = document.getElementById('usageUpdated');
+    if (upd) upd.textContent = last ? '최근 갱신 ' + fmtTime(last) : '기본값 · 갱신 전';
+  }
+
+  function renderUsageMemos() {
+    var box = document.getElementById('usageMemoList');
+    if (!box) return;
+    box.innerHTML = USAGE_MEMO_IDS.map(function (id) {
+      var n = state.notes[id] || {};
+      return '<label class="usage-memo-row">' +
+        '<span class="usage-memo-name">@' + esc(person(id).name) + '</span>' +
+        '<input class="input input--sm" data-memo="' + esc(id) + '" maxlength="120" value="' + esc(n.text || '') + '" placeholder="메모 없음 · 눌러서 입력">' +
+        '</label>';
+    }).join('');
+  }
+
+  function saveMemo(id, text) {
+    text = String(text || '').trim();
+    if (text) {
+      var obj = { text: text, updatedAt: Date.now() };
+      state.notes[id] = obj;
+      dbSet('notes/' + id, obj);
+      toast('@' + person(id).name + ' 메모를 저장했습니다');
+    } else {
+      delete state.notes[id];
+      dbRemove('notes/' + id);
+      toast('@' + person(id).name + ' 메모를 지웠습니다');
+    }
+  }
+
+  function paintUsageStatusPick() {
+    var box = document.getElementById('uStatus');
+    if (!box || !usageEditing) return;
+    box.querySelectorAll('.stpick').forEach(function (b) {
+      b.classList.toggle('on', b.getAttribute('data-status') === usageEditing.status);
+    });
+  }
+
+  function paintPctChips() {
+    var inp = document.getElementById('uRemaining');
+    if (!inp) return;
+    var v = String(inp.value).trim();
+    document.querySelectorAll('#uPctChips .pct-chip').forEach(function (c) {
+      c.classList.toggle('on', c.getAttribute('data-pct') === v);
+    });
+  }
+
+  function toLocalInput(ts) {
+    if (!ts) return '';
+    var d = new Date(Number(ts));
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) +
+      'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function openUsage(id) {
+    var u = usageList().filter(function (x) { return x.id === id; })[0];
+    if (!u) return;
+    usageEditing = { id: id, status: usageStatusKey(u) };
+    $('uId').value = id;
+    $('uWho').textContent = u.name + ' · ' + (u.role || '') + ' — 고치고 저장하면 모든 기기에 바로 반영됩니다.';
+    $('uRemaining').value = hasPct(u) ? String(Math.round(Number(u.remaining))) : '';
+    $('uQuota').value = u.quota || '';
+    $('uReset').value = toLocalInput(u.resetAt);
+    $('uNote').value = u.note || '';
+    $('uHint').textContent = u.updatedAt
+      ? '마지막 갱신 ' + fmtFull(u.updatedAt)
+      : '아직 보드에서 저장한 적이 없는 기본값입니다.';
+    paintUsageStatusPick();
+    paintPctChips();
+    $('usageModal').hidden = false;
+  }
+
+  function saveUsage() {
+    if (!usageEditing) return;
+    var id = usageEditing.id;
+    var def = null;
+    USAGE_ACCOUNTS.forEach(function (d) { if (d.id === id) def = d; });
+    if (!def) return;
+
+    var raw = String($('uRemaining').value).trim();
+    var pct = null;
+    if (raw !== '') {
+      var n = Number(raw);
+      if (!isFinite(n) || n < 0 || n > 100) { toast('잔여율은 0~100 사이 숫자로 넣어 주세요'); return; }
+      pct = Math.round(n);
+    }
+    if (usageEditing.status === 'limit' && pct === null) pct = 0;
+
+    var resetRaw = $('uReset').value;
+    var resetAt = resetRaw ? new Date(resetRaw).getTime() : null;
+    if (resetRaw && isNaN(resetAt)) { toast('초기화 시각을 다시 확인해 주세요'); return; }
+
+    var obj = {
+      id: id,
+      status: usageEditing.status,
+      remaining: pct,
+      quota: String($('uQuota').value).trim(),
+      resetAt: resetAt,
+      note: String($('uNote').value).trim(),
+      updatedAt: Date.now()
+    };
+    state.usage[id] = obj;
+    dbSet('usage/' + id, obj);
+    $('usageModal').hidden = true;
+    usageEditing = null;
+    renderUsage();
+    toast(def.name + ' 사용량을 저장했습니다');
+  }
+
+  // 카드의 한 번 탭 — 429 표시 / 정상 복구
+  function quickUsageStatus(id, status) {
+    var u = usageList().filter(function (x) { return x.id === id; })[0];
+    if (!u) return;
+    var pct = hasPct(u) ? Math.round(Number(u.remaining)) : null;
+    if (status === 'limit') pct = 0;
+    else if (pct === 0) pct = null;
+    var obj = {
+      id: id,
+      status: status,
+      remaining: pct,
+      quota: u.quota || '',
+      resetAt: u.resetAt || nextResetAt(9, 0),
+      note: u.note || '',
+      updatedAt: Date.now()
+    };
+    state.usage[id] = obj;
+    dbSet('usage/' + id, obj);
+    renderUsage();
+    toast(u.name + ' · ' + USAGE_STATUS[status].label + '로 표시했습니다');
+  }
+
+  // 초기화까지 남은 시간은 30초마다 다시 계산(모달이 열려 있으면 건너뜀)
+  function startUsageClock() {
+    if (usageTimer) clearInterval(usageTimer);
+    usageTimer = setInterval(function () {
+      if (!boardMounted) return;
+      var m = document.getElementById('usageModal');
+      if (m && !m.hidden) return;
+      renderUsage();
+    }, 30000);
+  }
+
   function render() {
+    renderUsage();
+    renderUsageMemos();
     renderStats();
     renderChips();
     renderTasks();
@@ -1139,6 +1444,41 @@
     $('btnRefreshPaste').addEventListener('click', function () { updatePasteBox(); toast('새로 고쳤습니다'); });
     $('btnCopyAll').addEventListener('click', function () { copyText($('pasteBox').value, 'AI에게 붙여넣을 글을 복사했습니다'); });
 
+    // 🔋 사용량 현황판
+    $('usageGrid').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-act]');
+      var card = e.target.closest('.usage-card');
+      if (!btn || !card) return;
+      var id = card.getAttribute('data-uid');
+      var act = btn.getAttribute('data-act');
+      if (act === 'usage-edit') openUsage(id);
+      else if (act === 'usage-ok') quickUsageStatus(id, 'ok');
+      else if (act === 'usage-limit') quickUsageStatus(id, 'limit');
+    });
+    $('usageMemoList').addEventListener('change', function (e) {
+      var inp = e.target.closest('[data-memo]');
+      if (!inp) return;
+      saveMemo(inp.getAttribute('data-memo'), inp.value);
+    });
+
+    // 사용량 갱신 모달
+    $('btnUsageClose').addEventListener('click', function () { $('usageModal').hidden = true; usageEditing = null; });
+    $('btnUsageCancel').addEventListener('click', function () { $('usageModal').hidden = true; usageEditing = null; });
+    $('btnUsageSave').addEventListener('click', saveUsage);
+    $('uStatus').addEventListener('click', function (e) {
+      var b = e.target.closest('.stpick');
+      if (!b || !usageEditing) return;
+      usageEditing.status = b.getAttribute('data-status');
+      paintUsageStatusPick();
+    });
+    $('uPctChips').addEventListener('click', function (e) {
+      var c = e.target.closest('.pct-chip');
+      if (!c) return;
+      $('uRemaining').value = c.getAttribute('data-pct');
+      paintPctChips();
+    });
+    $('uRemaining').addEventListener('input', paintPctChips);
+
     // 계정 · 설정 모달
     var openSettings = function () {
       $('fbMe').value = state.me;
@@ -1195,9 +1535,9 @@
     $('btnConfirmCancel').addEventListener('click', function () { closeConfirm(false); });
 
     // 모달 바깥 클릭
-    ['settingsModal', 'editModal'].forEach(function (id) {
+    ['settingsModal', 'editModal', 'usageModal'].forEach(function (id) {
       $(id).addEventListener('click', function (e) {
-        if (e.target === $(id)) $(id).hidden = true;
+        if (e.target === $(id)) { $(id).hidden = true; if (id === 'usageModal') usageEditing = null; }
       });
     });
   }
@@ -1211,9 +1551,11 @@
       var cm = document.getElementById('confirmModal');
       var sm = document.getElementById('settingsModal');
       var em = document.getElementById('editModal');
+      var um = document.getElementById('usageModal');
       if (cm && !cm.hidden) { closeConfirm(false); return; }
       if (sm && !sm.hidden) { sm.hidden = true; return; }
-      if (em && !em.hidden) { em.hidden = true; }
+      if (em && !em.hidden) { em.hidden = true; return; }
+      if (um && !um.hidden) { um.hidden = true; usageEditing = null; }
     });
   }
 
@@ -1299,6 +1641,7 @@
   window.__board = {
     counts: counts,
     tasks: function () { return taskListArray(); },
+    usage: usageList,
     state: state
   };
 })();

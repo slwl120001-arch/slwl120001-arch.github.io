@@ -44,6 +44,10 @@
 - 한 번 맞는 PIN을 넣으면 그 해시를 `localStorage`(`atb.v2.unlock`)에 저장해, 같은 기기(휴대폰 포함)는 다음부터 PIN 없이 바로 열립니다.
 
 ### 📋 작업보드 (잠금 해제 후)
+- **🔋 AI 사용량 · 잔여량 현황판** — 보드 맨 위에 **Meta Muse 3계정**(`국내비서`·`국내비서2`·`국내비서3`)의 **상태(정상 / 주의 / 429 한도)** · **잔여율** · **일일 한도 메모** · **초기화 시각과 남은 시간** · **비고**를 보여 줍니다. `✏️ 갱신`으로 보드에서 바로 고치면 Firebase에 저장되고 다른 기기에도 즉시 반영됩니다. 카드의 `⛔ 429` / `↻ 정상` 버튼은 한 번에 상태를 바꾸는 단축 버튼입니다.
+  - Muse에는 실시간 사용량 API가 없어 **값은 담당자가 갱신**합니다(마지막 갱신 시각 표시). 초기화까지 남은 시간은 30초마다 자동 계산하고, 초기화 시각이 지나면 빨간색으로 `초기화 지남 · 갱신 필요`를 표시합니다.
+  - 기본값: `국내비서` 정상(오늘 멍냥이의 하루 EP.04·05 제작 완료) · `국내비서2` 429 한도(20:45 1차 미회복 · 21:55 재확인 · 내일 10:15 재개) · `국내비서3` 정상(통역관 09:00/13:00/19:00). 초기화 시각 기본값은 실측 기준 `09:00 KST`입니다.
+  - **🖊 다른 AI 메모** — 실시간 사용량이 없는 `클로드`·`GPT`·`제미나이`·`키링`·`부이`·`하리보`·`비서`는 한 줄 비고만 수동으로 남깁니다(칸을 고치고 포커스를 빼면 저장).
 - **상태 요약** — 대기 · 진행중 · 검수중 · 완료 건수
 - **담당 칩** — `전체` + 10명. 칩마다 **남은(완료 전) 작업 수**가 표시되고, 누르면 그 AI에게 온 작업만 보입니다.
 - **새 지시 · 바톤 넘기기** — 보내는 쪽 / 호출할 `@이름` / 트랙·채널 / 지시 내용 / 참고·결과 링크 → 바로 카드 생성
@@ -121,6 +125,11 @@ vault/{secretKey}/board/
     createdAt, updatedAt, doneAt?, prevId?, prevLabel?
   guides/{guideId}
     id, name, owner, rules[], url, updatedAt
+  usage/{guknae1|guknae2|guknae3}
+    id, status: ok|warn|limit, remaining: 0~100|null,
+    quota, resetAt(ms), note, updatedAt
+  notes/{사람 id}
+    text, updatedAt
 ```
 
 사람 id: `user`(정규 님), `haribo`, `biseo`, `guknae1`, `guknae2`, `guknae3`, `kiring`, `bui`, `gpt`, `claude`, `gemini`
@@ -132,8 +141,8 @@ vault/{secretKey}/board/
 | 경로 | 설명 |
 |---|---|
 | `index.html` | 팀 PIN 입력 게이트 + 보드 템플릿(`<template>`) + Firebase Database SDK 로드 |
-| `css/style.css` | 스타일 (모바일 390px 기준 · PC 반응형 · PIN 게이트) |
-| `js/app.js` | PIN 해시 경로 계산·잠금 해제/잠금·Realtime Database 동기화·렌더링 |
+| `css/style.css` | 스타일 (모바일 390px 기준 · PC 반응형 · PIN 게이트 · 사용량 현황판) |
+| `js/app.js` | PIN 해시 경로 계산·잠금 해제/잠금·Realtime Database 동기화·렌더링 · 사용량 현황판 |
 | `manifest.json` | PWA 매니페스트 (`AI 팀 작업보드` / `AI 작업보드`, standalone) |
 | `icons/icon.svg` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` | 앱 아이콘 |
 | `README.md` | 이 문서 |

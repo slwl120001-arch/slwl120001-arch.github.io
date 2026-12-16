@@ -1031,3 +1031,255 @@ select.input {
 }
 .pin-input:disabled { opacity: .6; }
 .pin-form .auth-btn { margin-top: 0; }
+
+/* ═══════════════════════════════════════════════════════════
+   🔋 AI 사용량 · 잔여량 현황판 (Muse 3계정 우선 · 수동 갱신)
+   ═══════════════════════════════════════════════════════════ */
+.usage-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 13px 14px 12px;
+  min-width: 0;
+}
+
+.usage-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.usage-head .panel-title { font-size: 15px; }
+.usage-sum {
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink-2);
+  background: #f2f4f8;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+.usage-sum.has-limit { color: #a32a2a; background: #fdecec; }
+.usage-updated { margin-left: auto; font-size: 10.5px; color: var(--muted); white-space: nowrap; }
+
+.usage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.usage-card {
+  border: 1px solid var(--line);
+  border-top: 3px solid #c9ced9;
+  border-radius: 12px;
+  background: #fff;
+  padding: 9px 10px 8px;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.usage-card.is-ok { border-top-color: #46b06a; }
+.usage-card.is-warn { border-top-color: #e2ac2a; }
+.usage-card.is-limit { border-top-color: #d6403a; background: #fffbfb; }
+
+.usage-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; min-width: 0; }
+.usage-who { min-width: 0; display: grid; }
+.usage-who b { font-size: 13.5px; font-weight: 800; line-height: 1.3; }
+.usage-who span {
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.usage-badge {
+  flex: 0 0 auto;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1.6;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  background: #f7f8fa;
+  white-space: nowrap;
+}
+.usage-badge.is-ok { color: #1b6b34; background: var(--done-bg); border-color: var(--done-line); }
+.usage-badge.is-warn { color: #8a5a00; background: var(--wait-bg); border-color: var(--wait-line); }
+.usage-badge.is-limit { color: #a32a2a; background: #fdecec; border-color: #f0c4c1; }
+
+.usage-gauge { display: flex; align-items: center; gap: 8px; }
+.usage-bar {
+  flex: 1 1 auto;
+  height: 8px;
+  border-radius: 999px;
+  background: #eef0f5;
+  overflow: hidden;
+  min-width: 0;
+}
+.usage-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #5b95ec, #1f5fd0); }
+.is-warn .usage-bar i { background: linear-gradient(90deg, #f2cd6b, #dd9a10); }
+.is-limit .usage-bar i { background: #d6403a; }
+.usage-gauge.is-empty .usage-bar {
+  background: repeating-linear-gradient(90deg, #eef0f5 0 6px, #e2e6ee 6px 12px);
+}
+.usage-pct { font-size: 12.5px; font-weight: 800; min-width: 42px; text-align: right; white-space: nowrap; }
+.usage-gauge.is-empty .usage-pct { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+.usage-rows { display: grid; gap: 1px; font-size: 11px; line-height: 1.4; }
+.usage-quota { font-weight: 700; color: var(--ink-2); overflow-wrap: anywhere; }
+.usage-reset { color: var(--muted); overflow-wrap: anywhere; }
+.usage-reset.is-past { color: #a32a2a; font-weight: 700; }
+
+.usage-note {
+  font-size: 11.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.usage-note.is-empty { color: #a3a9b6; }
+
+.usage-foot {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line-2);
+  flex-wrap: wrap;
+}
+.usage-time { margin-right: auto; font-size: 10px; color: var(--muted); white-space: nowrap; }
+.usage-foot .btn { height: 26px; font-size: 11px; padding: 0 8px; border-radius: 7px; font-weight: 700; }
+
+/* 다른 AI 메모 (수동) */
+.usage-memo { margin-top: 9px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.usage-memo summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+.usage-memo summary::-webkit-details-marker { display: none; }
+.usage-memo summary::before { content: '▸'; color: var(--muted); font-size: 11px; }
+.usage-memo[open] summary::before { content: '▾'; }
+.usage-memo-hint {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.usage-memo-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  margin-top: 8px;
+}
+.usage-memo-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.usage-memo-name {
+  flex: 0 0 62px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.usage-memo-row .input { flex: 1 1 auto; min-width: 0; }
+
+/* 사용량 갱신 모달 */
+.status-pick { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.stpick {
+  height: 36px;
+  border: 1px solid var(--line);
+  background: #fbfcfe;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+.stpick:active { transform: translateY(1px); }
+.stpick.on[data-status="ok"] { background: var(--done-bg); border-color: #8fd0a3; color: #1b6b34; }
+.stpick.on[data-status="warn"] { background: var(--wait-bg); border-color: #e9cf94; color: #8a5a00; }
+.stpick.on[data-status="limit"] { background: #fdecec; border-color: #f0b3b0; color: #a32a2a; }
+
+.pct-row { display: flex; align-items: center; gap: 6px; }
+.pct-row .input { width: 88px; text-align: center; font-weight: 800; }
+.range-unit { font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+.pct-hint { font-size: 11px; color: var(--muted); }
+.pct-chips { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 6px; }
+.pct-chip {
+  height: 28px;
+  padding: 0 9px;
+  border: 1px solid var(--line);
+  background: #fbfcfe;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-2);
+  cursor: pointer;
+}
+.pct-chip.on { background: var(--accent-weak); border-color: #bcd3f8; color: var(--accent); }
+
+/* 폼 모달 본문 — 여백·가로 넘침 보정 (작업 수정 ↔ 사용량 갱신 공통) */
+.modal-body.form {
+  padding: 14px 16px 20px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.modal-body.form > * { min-width: 0; }
+.modal-body.form .modal-desc { overflow-wrap: anywhere; }
+.modal-body.form .btn-row .btn { min-width: 0; }
+
+/* 좁은 화면 — 사용량 카드를 한 줄짜리 컴팩트 행으로 */@media (max-width: 700px) {
+  .usage-panel { padding: 11px 12px 10px; }
+  .usage-panel .panel-sub { display: none; }
+  .usage-head { gap: 6px; }
+  .usage-head .panel-title { font-size: 14px; }
+  .usage-updated { font-size: 10px; }
+
+  .usage-grid { grid-template-columns: 1fr; gap: 5px; margin-top: 8px; }
+  .usage-card {
+    padding: 7px 9px 8px;
+    gap: 4px 8px;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "who badge edit"
+      "gauge gauge gauge"
+      "rows rows rows";
+    align-items: center;
+  }
+  .usage-top { display: contents; }
+  .usage-who { grid-area: who; display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+  .usage-who b { font-size: 13px; }
+  .usage-who span { display: none; }
+  .usage-badge { grid-area: badge; font-size: 10px; }
+  .usage-gauge { grid-area: gauge; gap: 6px; }
+  .usage-bar { height: 7px; }
+  .usage-pct { min-width: 0; font-size: 11.5px; }
+  .usage-gauge.is-empty .usage-pct { font-size: 10.5px; }
+  .usage-rows { grid-area: rows; display: flex; flex-wrap: wrap; gap: 1px 8px; font-size: 10.5px; }
+  .usage-quota { display: none; }
+  .usage-note { display: none; }
+  .usage-foot { grid-area: edit; padding: 0; border: 0; gap: 4px; flex-wrap: nowrap; }
+  .usage-foot .usage-time { display: none; }
+  .usage-foot .btn { height: 24px; font-size: 10.5px; padding: 0 6px; border-radius: 6px; }
+
+  .usage-memo-list { grid-template-columns: 1fr; gap: 6px; }
+  .usage-memo-hint { display: none; }
+}
+@media (max-width: 420px) {
+  .usage-panel { padding: 10px 10px 9px; }
+  .usage-card { padding: 7px 8px; }
+  .usage-who b { font-size: 12.5px; }
+  .stpick { height: 34px; font-size: 11px; padding: 0 2px; }
+}
