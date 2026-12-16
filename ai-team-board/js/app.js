@@ -605,6 +605,7 @@
     var mine = (t.to === state.me);
     var title = t.title || (t.body || '').split('\n')[0].slice(0, 46);
     var body = t.body || '';
+    var redundantBody = body.indexOf('\n') === -1 && body.length <= 46;
     var open = !!state.openBody[t.id];
     var chain = t.prevId ? '<span class="chain">↳ 앞 작업: ' + esc(t.prevLabel || '이전 담당자') + '</span>' : '';
 
@@ -634,7 +635,7 @@
           '<button class="card-x" data-act="delete" type="button" aria-label="이 작업 삭제">✕</button>' +
         '</div>' +
         '<h3 class="card-title">' + esc(title) + '</h3>' +
-        (body ? '<p class="card-body' + (open ? ' open' : '') + '">' + esc(body) + '</p><button class="more-btn" data-act="more" type="button" hidden>' + (open ? '접기' : '더 보기') + '</button>' : '') +
+        (body && !redundantBody ? '<p class="card-body' + (open ? ' open' : '') + '">' + esc(body) + '</p><button class="more-btn" data-act="more" type="button" hidden>' + (open ? '접기' : '더 보기') + '</button>' : '') +
         chain +
         '<div class="card-meta">' +
           (t.track ? '<span class="track" title="' + esc(t.track) + '">' + esc(t.track) + '</span>' : '') +
