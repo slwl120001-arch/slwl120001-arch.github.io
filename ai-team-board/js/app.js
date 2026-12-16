@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════
    AI 팀 공통 작업보드 — app.js
-   Firebase Google 로그인(허용된 관리자 전용) + Realtime Database 실시간 동기화
+   팀 전용 PIN 잠금(SHA-256 비밀 경로) + Firebase Realtime Database 실시간 동기화
    ═══════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -8,9 +8,9 @@
   /* ─────────────── 기본 정의 ─────────────── */
 
   var BOARD_URL = 'https://slwl120001-arch.github.io/ai-team-board/';
-  var DB_ROOT = 'board';
-
-  var ALLOWED_EMAIL = 'slwl120001@gmail.com';
+  var VAULT_ROOT = 'vault';
+  var BOARD_NODE = 'board';
+  var PIN_SALT = ':atb-live-2026';
 
   // Firebase 프로젝트 설정 (프로젝트 ai-team-board-live · Realtime DB asia-southeast1)
   var FIREBASE_CONFIG = {
@@ -23,7 +23,8 @@
     appId: '1:678385608916:web:ad00c6f069141b4a683341'
   };
 
-  var LS = { me: 'atb.v1.me' };
+  // PIN도 비밀 경로 키도 코드에 넣지 않는다. PIN 입력값의 SHA-256 해시만 경로 키로 쓴다.
+  var LS = { me: 'atb.v1.me', unlock: 'atb.v2.unlock' };
 
   var USER = { id: 'user', name: '정규 님', role: '대표', detail: '직접 지시 · 최종 결정', color: '#15171c' };
 
@@ -98,7 +99,6 @@
     sync: 'connecting',    // connecting | live | error
     lastSync: null,
     remoteLoaded: false,
-    seedAttempted: false,
     openHandoff: null,
     openBody: {},
     editingGuide: null
@@ -245,18 +245,31 @@
     ];
   }
 
-  /* ─────────────── Firebase 인증 · 동기화 ─────────────── */
+  /* ─────────────── 팀 PIN 잠금 · Firebase 동기화 ─────────────── */
 
-  var fbApp = null, fbAuth = null, fbDb = null;
+  var fbApp = null, fbDb = null;
   var boardRef = null;
-  var authResolved = false;
-  var loginBusy = false;
-  var gateError = '';
+  var currentVaultKey = null;   // SHA-256(pin + PIN_SALT) — 화면·DOM·window에 노출하지 않음
+  var currentDbRoot = null;     // vault/<key>/board
   var boardMounted = false;
   var globalBound = false;
+  var gateBusy = false;
+  var gateError = '';
+  var unlockSeq = 0;
 
-  function isAllowedEmail(email) {
-    return String(email || '').trim().toLowerCase() === ALLOWED_EMAIL;
+  function bytesToHex(buf) {
+    var a = new Uint8Array(buf), out = '';
+    for (var i = 0; i < a.length; i++) out += ('0' + a[i].toString(16)).slice(-2);
+    return out;
+  }
+
+  // 팀 PIN → SHA-256(PIN + ":atb-live-2026") = 64자 hex 비밀 경로 키
+  function deriveVaultKey(pin) {
+    if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) {
+      return Promise.reject(new Error('crypto-unavailable'));
+    }
+    var bytes = new TextEncoder().encode(String(pin) + PIN_SALT);
+    return window.crypto.subtle.digest('SHA-256', bytes).then(bytesToHex);
   }
 
   function renderGate() {
@@ -264,77 +277,123 @@
     if (!gate) return;
     if (boardMounted) { gate.hidden = true; return; }
     gate.hidden = false;
-    var err = document.getElementById('authError');
+    var err = document.getElementById('pinError');
     if (gateError) { err.textContent = gateError; err.hidden = false; }
     else { err.textContent = ''; err.hidden = true; }
-    var st = document.getElementById('authStatus');
-    if (!authResolved) st.textContent = '로그인 상태를 확인하는 중…';
-    else if (loginBusy) st.textContent = 'Google 로그인으로 이동하는 중…';
-    else st.textContent = '허용된 관리자 Google 계정으로 로그인해 주세요.';
-    var btn = document.getElementById('btnGoogleLogin');
-    btn.disabled = !authResolved || loginBusy;
-    btn.textContent = loginBusy ? '로그인 중…' : 'Google 계정으로 로그인';
+    var st = document.getElementById('pinStatus');
+    st.textContent = gateBusy ? '확인 중…' : '팀 PIN을 입력해 주세요.';
+    var btn = document.getElementById('btnPinUnlock');
+    btn.disabled = gateBusy;
+    btn.textContent = gateBusy ? '확인 중…' : '잠금 해제';
+    var inp = document.getElementById('pinInput');
+    if (inp) inp.disabled = gateBusy;
   }
 
-  function authErrorMessage(err) {
-    var code = (err && err.code) || '';
-    if (code === 'auth/unauthorized-domain') return '이 도메인이 Firebase 승인 도메인에 없습니다.';
-    if (code === 'auth/operation-not-allowed') return 'Google 로그인이 사용 설정되지 않았습니다.';
-    if (code === 'auth/network-request-failed') return '네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
-    if (code === 'auth/popup-blocked') return '팝업이 차단되었습니다. 다시 눌러 주세요.';
-    if (code === 'auth/cancelled-popup-request' || code === 'auth/popup-closed-by-user' || code === 'auth/user-cancelled') return '';
-    return '로그인에 실패했습니다' + (code ? ' (' + code + ')' : '') + '. 다시 시도해 주세요.';
+  // 비밀 경로에 meta.ok === true 이거나 작업이 있을 때만 '맞는 PIN'으로 인정한다.
+  function hasVaultData(data) {
+    if (!data || typeof data !== 'object') return false;
+    if (data.meta && data.meta.ok === true) return true;
+    return !!(data.tasks && typeof data.tasks === 'object' && Object.keys(data.tasks).length > 0);
   }
 
-  function isMobileDevice() {
-    if (/Android|iPhone|iPad|iPod|Windows Phone|Mobile/i.test(navigator.userAgent)) return true;
-    try {
-      return window.matchMedia('(pointer: coarse)').matches && window.innerWidth < 900;
-    } catch (e) { return false; }
+  function verifyVaultKey(key) {
+    return fbDb.ref(VAULT_ROOT + '/' + key + '/' + BOARD_NODE).once('value').then(function (snap) {
+      return hasVaultData(snap.val());
+    });
   }
 
-  function loginWithGoogle() {
-    if (!fbAuth || loginBusy) return;
+  function tryUnlock(pin) {
+    if (gateBusy || !fbDb) return;
+    pin = String(pin || '').trim();
     gateError = '';
-    loginBusy = true;
-    renderGate();
-    var provider = new firebase.auth.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
-    // 휴대폰에서는 팝업 대신 리다이렉트 로그인
-    if (isMobileDevice()) {
-      fbAuth.signInWithRedirect(provider).catch(function (err) {
-        loginBusy = false;
-        gateError = authErrorMessage(err);
-        renderGate();
-      });
+    if (!pin) {
+      gateError = '팀 PIN을 입력해 주세요.';
+      renderGate();
+      var empty = document.getElementById('pinInput');
+      if (empty) empty.focus();
       return;
     }
-    fbAuth.signInWithPopup(provider).then(function () {
-      loginBusy = false;
-      renderGate();
-    }).catch(function (err) {
-      var code = (err && err.code) || '';
-      if (code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment' || code === 'auth/web-storage-unsupported') {
-        // 팝업이 막힌 환경 → 리다이렉트로 자동 전환
-        fbAuth.signInWithRedirect(provider).catch(function (err2) {
-          loginBusy = false;
-          gateError = authErrorMessage(err2);
+    gateBusy = true;
+    renderGate();
+    var seq = ++unlockSeq;
+    deriveVaultKey(pin).then(function (key) {
+      if (seq !== unlockSeq) return null;
+      return verifyVaultKey(key).then(function (ok) {
+        if (seq !== unlockSeq) return;
+        gateBusy = false;
+        if (!ok) {
+          gateError = '잘못된 팀 PIN입니다';
           renderGate();
-        });
-        return;
-      }
-      loginBusy = false;
-      gateError = authErrorMessage(err);
+          var inp = document.getElementById('pinInput');
+          if (inp) { inp.value = ''; inp.focus(); }
+          return;
+        }
+        gateError = '';
+        try { localStorage.setItem(LS.unlock, key); } catch (e) { /* 저장 실패해도 이번 세션은 열림 */ }
+        unlockBoard(key);
+      });
+    }).catch(function (err) {
+      if (seq !== unlockSeq) return;
+      gateBusy = false;
+      if (err && err.message === 'crypto-unavailable') gateError = '보안 연결(HTTPS)에서만 잠금 해제할 수 있습니다.';
+      else if (err && (err.code === 'PERMISSION_DENIED' || err.code === 'permission_denied')) gateError = '데이터베이스 권한 오류입니다. 잠시 후 다시 시도해 주세요.';
+      else gateError = '연결에 실패했습니다. 네트워크를 확인하고 다시 시도해 주세요.';
       renderGate();
     });
   }
 
-  function logout() {
+  function tryStoredUnlock(key) {
+    if (!/^[a-f0-9]{64}$/.test(String(key || ''))) {
+      try { localStorage.removeItem(LS.unlock); } catch (e) {}
+      renderGate();
+      return;
+    }
+    gateBusy = true;
     gateError = '';
-    loginBusy = false;
-    teardownBoard();
     renderGate();
-    if (fbAuth) fbAuth.signOut().catch(function () { /* 무시 */ });
+    var seq = ++unlockSeq;
+    verifyVaultKey(key).then(function (ok) {
+      if (seq !== unlockSeq) return;
+      gateBusy = false;
+      if (ok) unlockBoard(key);
+      else {
+        try { localStorage.removeItem(LS.unlock); } catch (e) {}
+        gateError = '';
+        renderGate();
+      }
+    }).catch(function () {
+      if (seq !== unlockSeq) return;
+      gateBusy = false;
+      gateError = '';
+      renderGate();
+    });
+  }
+
+  function unlockBoard(key) {
+    currentVaultKey = key;
+    currentDbRoot = VAULT_ROOT + '/' + key + '/' + BOARD_NODE;
+    gateBusy = false;
+    gateError = '';
+    var gate = document.getElementById('authGate');
+    if (gate) gate.hidden = true;
+    document.title = '🤖 AI 팀 공통 작업보드';
+    mountBoard();
+    render();
+    connectBoard();
+  }
+
+  function lockBoard() {
+    unlockSeq++;
+    gateBusy = false;
+    gateError = '';
+    currentVaultKey = null;
+    currentDbRoot = null;
+    try { localStorage.removeItem(LS.unlock); } catch (e) {}
+    teardownBoard();
+    var inp = document.getElementById('pinInput');
+    if (inp) inp.value = '';
+    document.title = '🔒 팀 전용 PIN 입력 · AI 팀 작업보드';
+    renderGate();
   }
 
   function mountBoard() {
@@ -367,7 +426,6 @@
     state.tasks = {};
     state.guides = {};
     state.remoteLoaded = false;
-    state.seedAttempted = false;
     state.lastSync = null;
     state.openHandoff = null;
     state.openBody = {};
@@ -378,47 +436,17 @@
     boardMounted = false;
   }
 
-  function enterBoard(user) {
-    gateError = '';
-    loginBusy = false;
-    authResolved = true;
-    var gate = document.getElementById('authGate');
-    if (gate) gate.hidden = true;
-
-    mountBoard();
-
-    var email = user.email || '';
-    var who = document.getElementById('whoami');
-    if (who) who.textContent = email;
-    var sem = document.getElementById('settingsEmail');
-    if (sem) sem.textContent = email;
-
-    var savedMe = lsGet(LS.me);
-    if (savedMe && (PEOPLE[savedMe] || savedMe === 'user')) {
-      state.me = savedMe;
-      var meSel = document.getElementById('fbMe');
-      if (meSel) meSel.value = state.me;
-      var nameLabel = document.getElementById('myNameLabel');
-      if (nameLabel) nameLabel.textContent = '@' + person(state.me).name;
-    }
-    render();
-
-    connectBoard();
-  }
-
   function connectBoard() {
-    if (!fbDb) return;
+    if (!fbDb || !currentDbRoot) return;
     detachDb();
     setSync('connecting');
     state.remoteLoaded = false;
-    state.seedAttempted = false;
-    boardRef = fbDb.ref(DB_ROOT);
+    boardRef = fbDb.ref(currentDbRoot);
     boardRef.on('value', function (snap) {
       var root = snap.val();
       handleRemote(root && typeof root === 'object' ? root : {});
       setSync('live');
-    }, function (err) {
-      state.lastError = (err && (err.code || err.message)) || '';
+    }, function () {
       setSync('error');
       render();
     });
@@ -431,16 +459,6 @@
   function handleRemote(root) {
     var remoteTasks = (root.tasks && typeof root.tasks === 'object') ? root.tasks : {};
     var remoteGuides = (root.guides && typeof root.guides === 'object') ? root.guides : {};
-    var remoteEmpty = Object.keys(remoteTasks).length === 0;
-
-    // /board/tasks 가 비어 있을 때만(로그인 후 최초 스냅샷) 기본 6작업·6지침을 시드한다.
-    if (remoteEmpty && !state.seedAttempted) {
-      state.seedAttempted = true;
-      seedRemote(remoteGuides);
-      state.lastSync = Date.now();
-      return;
-    }
-
     state.tasks = remoteTasks;
     state.guides = remoteGuides;
     state.remoteLoaded = true;
@@ -448,34 +466,16 @@
     render();
   }
 
-  function seedRemote(remoteGuides) {
-    if (!fbDb) return;
-    var tObj = {};
-    seedTasks().forEach(function (t) { tObj[t.id] = t; });
-    var gAdd = {};
-    seedGuides().forEach(function (g) { if (!remoteGuides || !remoteGuides[g.id]) gAdd[g.id] = g; });
-    var ref = fbDb.ref(DB_ROOT);
-    var p = ref.child('tasks').set(tObj);
-    if (Object.keys(gAdd).length) p = p.then(function () { return ref.child('guides').update(gAdd); });
-    p.catch(function (err) {
-      state.tasks = {};
-      state.guides = {};
-      state.remoteLoaded = true;
-      toast('초기 시드 저장 실패 — ' + (((err && err.code) === 'PERMISSION_DENIED') ? '권한이 없습니다' : '연결을 확인해 주세요'));
-      render();
-    });
-  }
-
   function dbSet(path, value) {
-    if (!fbDb) return;
-    fbDb.ref(DB_ROOT + '/' + path).set(value).catch(function (err) {
+    if (!fbDb || !currentDbRoot) return;
+    fbDb.ref(currentDbRoot + '/' + path).set(value).catch(function (err) {
       toast('저장 실패 — ' + (((err && err.code) === 'PERMISSION_DENIED') ? '권한이 없습니다' : '연결을 확인해 주세요'));
     });
   }
 
   function dbRemove(path) {
-    if (!fbDb) return;
-    fbDb.ref(DB_ROOT + '/' + path).remove().catch(function (err) {
+    if (!fbDb || !currentDbRoot) return;
+    fbDb.ref(currentDbRoot + '/' + path).remove().catch(function (err) {
       toast('삭제 실패 — ' + (((err && err.code) === 'PERMISSION_DENIED') ? '권한이 없습니다' : '연결을 확인해 주세요'));
     });
   }
@@ -506,11 +506,11 @@
     var hint = document.getElementById('saveHint');
     if (!hint) return;
     if (state.sync === 'live') {
-      hint.innerHTML = '실시간 연결됨 · 마지막 수신 <b>' + fmtTime(state.lastSync || Date.now()) + '</b><br>허용된 관리자 계정으로 동기화 중입니다.';
+      hint.innerHTML = '실시간 연결됨 · 마지막 수신 <b>' + fmtTime(state.lastSync || Date.now()) + '</b><br>팀 전용 PIN으로 잠금 해제된 기기와 동기화 중입니다.';
     } else if (state.sync === 'connecting') {
       hint.textContent = '보드 데이터를 불러오는 중…';
     } else {
-      hint.textContent = '데이터를 불러오지 못했습니다. 로그인 상태와 보안 규칙을 확인해 주세요.';
+      hint.textContent = '데이터를 불러오지 못했습니다. 네트워크 상태를 확인해 주세요.';
     }
   }
 
@@ -1076,8 +1076,8 @@
     $('syncBadge').addEventListener('click', openSettings);
     $('btnSettings').addEventListener('click', openSettings);
     $('btnSettingsClose').addEventListener('click', function () { $('settingsModal').hidden = true; });
-    $('btnLogout').addEventListener('click', logout);
-    $('btnLogout2').addEventListener('click', logout);
+    $('btnLogout').addEventListener('click', lockBoard);
+    $('btnLogout2').addEventListener('click', lockBoard);
     $('fbMe').addEventListener('change', function () {
       state.me = $('fbMe').value;
       try { localStorage.setItem(LS.me, state.me); } catch (e) {}
@@ -1181,18 +1181,15 @@
 
   function initFirebase() {
     if (!window.firebase || !firebase.initializeApp) {
-      authResolved = true;
       gateError = 'Firebase SDK를 불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.';
       renderGate();
       return false;
     }
     try {
       fbApp = firebase.initializeApp(FIREBASE_CONFIG);
-      fbAuth = firebase.auth();
       fbDb = firebase.database();
       return true;
     } catch (e) {
-      authResolved = true;
       gateError = 'Firebase 초기화에 실패했습니다. 새로고침해 주세요.';
       renderGate();
       return false;
@@ -1205,39 +1202,19 @@
 
     renderGate();
 
-    var loginBtn = document.getElementById('btnGoogleLogin');
-    if (loginBtn) loginBtn.addEventListener('click', loginWithGoogle);
+    var form = document.getElementById('pinForm');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var inp = document.getElementById('pinInput');
+      tryUnlock(inp ? inp.value : '');
+    });
 
     if (!initFirebase()) return;
 
-    // 휴대폰 리다이렉트 로그인 후 돌아온 경우의 오류 처리
-    try {
-      fbAuth.getRedirectResult().catch(function (err) {
-        authResolved = true;
-        gateError = authErrorMessage(err);
-        renderGate();
-      });
-    } catch (e) { /* 무시 */ }
-
-    fbAuth.onAuthStateChanged(function (user) {
-      authResolved = true;
-      if (!user) {
-        loginBusy = false;
-        teardownBoard();
-        renderGate();
-        return;
-      }
-      if (!isAllowedEmail(user.email)) {
-        // 허용되지 않은 계정 → 안내 문구를 보여 주고 즉시 로그아웃
-        gateError = '접근 권한이 없는 계정입니다 (허용된 관리자 계정으로 로그인해 주세요)';
-        loginBusy = false;
-        teardownBoard();
-        renderGate();
-        fbAuth.signOut().catch(function () {});
-        return;
-      }
-      enterBoard(user);
-    });
+    // 한 번 잠금 해제한 기기(PIN 해시가 저장됨)는 PIN 입력 없이 바로 연다.
+    var stored = lsGet(LS.unlock);
+    if (stored) tryStoredUnlock(stored);
+    else renderGate();
   }
 
   if (document.readyState === 'loading') {
@@ -1250,7 +1227,6 @@
   window.__board = {
     counts: counts,
     tasks: function () { return taskListArray(); },
-    state: state,
-    allowedEmail: ALLOWED_EMAIL
+    state: state
   };
 })();
