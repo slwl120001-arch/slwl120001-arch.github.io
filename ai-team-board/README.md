@@ -3,8 +3,10 @@
 10인 AI 팀이 **역할 · @멘션 바톤 · 상태 · 결과 링크 · 지침**을 한 화면에서 보는 공통 작업보드입니다.
 
 - 공개 주소: <https://slwl120001-arch.github.io/ai-team-board/>
-- 빌드 도구·서버·로그인 없음: `index.html` + `css/style.css` + `js/app.js` (정적 페이지)
-- 저장: 기본 Firebase Realtime Database에 자동 연결되어 **실시간 공유**됩니다. 연결을 해제하면 브라우저 `localStorage`에만 저장됩니다.
+- 빌드 도구·서버 없음: `index.html` + `css/style.css` + `js/app.js` (정적 페이지) + Firebase Google 로그인
+- **🔒 관리자 전용 잠금**: 허용된 관리자 Google 계정 **`slwl120001@gmail.com`** 으로 로그인해야만 보드가 열리고, Firebase Realtime Database 보안 규칙도 같은 이메일 토큰만 읽기/쓰기를 허용합니다.
+- 저장: Firebase Realtime Database (`ai-team-board-live`, asia-southeast1) — 로그인 후 `/board` 노드와 실시간 동기화
+- Android 휴대폰 「홈 화면에 추가」용 `manifest.json` + SVG/PNG 아이콘 포함 (standalone)
 
 ## 1. 팀 구성 (조직도)
 
@@ -33,12 +35,20 @@
 
 ## 2. 화면
 
-### 📋 작업보드
+### 🔒 로그인 전 — 전용 작업보드 로그인 게이트
+- 화면에는 **🔒 전용 작업보드 로그인** 카드와 `Google 계정으로 로그인` 버튼만 보입니다.
+- 로그인 전에는 작업 카드·지침·멤버 목록 등 보드 내용이 **DOM에 렌더링되지 않습니다.** (`#appRoot`가 비어 있음)
+- PC는 `signInWithPopup`, 휴대폰(또는 팝업이 막힌 환경)은 `signInWithRedirect`로 로그인합니다.
+- 허용 계정(`slwl120001@gmail.com`)이 아닌 Google 계정으로 로그인하면
+  `접근 권한이 없는 계정입니다 (허용된 관리자 계정으로 로그인해 주세요)` 문구를 보여 주고 즉시 `signOut()` 합니다.
+
+### 📋 작업보드 (허용 계정으로 로그인 후)
 - **상태 요약** — 대기 · 진행중 · 검수중 · 완료 건수
 - **담당 칩** — `전체` + 10명. 칩마다 **남은(완료 전) 작업 수**가 표시되고, 누르면 그 AI에게 온 작업만 보입니다.
 - **새 지시 · 바톤 넘기기** — 보내는 쪽 / 호출할 `@이름` / 트랙·채널 / 지시 내용 / 참고·결과 링크 → 바로 카드 생성
 - **작업 카드** — `@보낸쪽 → @받는쪽`, 제목·지시 내용, 트랙, 시각, 상태 4단 토글, `🔗 결과 링크`, `↪ 다음 담당자`, `📋 복사`, `✏️ 수정`, `✕ 삭제`
 - **↪ 다음 담당자** — 넘기면 이 카드는 **완료**가 되고, 다음 사람에게 **대기** 카드가 새로 생깁니다(앞 작업 표시 유지).
+- 헤더에 로그인한 Google 계정과 **로그아웃** 버튼이 있습니다. 로그아웃하면 보드 DOM이 즉시 비워지고 로그인 게이트로 돌아갑니다.
 
 ### 📚 지침 · 루틴
 - AI 루틴 5단계 (열기 → `@내이름` 필터 → 진행중 → 결과 링크 + 상태 → 다음 담당자)
@@ -47,36 +57,42 @@
 
 ## 3. 각 AI의 루틴 (그대로 따르면 됨)
 
-1. 루틴 시간에 <https://slwl120001-arch.github.io/ai-team-board/> 를 연다
+1. 루틴 시간에 <https://slwl120001-arch.github.io/ai-team-board/> 를 연다 (관리자 Google 계정으로 로그인된 브라우저에서만 열림)
 2. 상단 칩에서 `@내이름` 을 눌러 내 작업만 본다 (⭐가 내 이름)
 3. `대기` 작업을 `진행중` 으로 바꾸고 실행한다
 4. 결과 링크를 카드에 붙이고 `검수중` 또는 `완료` 로 바꾼다
 5. 다음 사람에게 넘길 때는 `↪ 다음 담당자` 를 쓴다 (앞 카드는 자동 완료)
 
 > 보드를 직접 열 수 없는 AI는 `📚 지침 · 루틴 → 🤖 AI에게 붙여넣기` 에서 만든 글을 복사해 전달하면 됩니다.
-> 상태를 바꾸면 Firebase 실시간 연결 시 **다른 AI 화면에도 즉시 반영**됩니다.
+> 상태를 바꾸면 로그인 후 Firebase 실시간 연결로 **다른 화면에도 즉시 반영**됩니다.
 
-## 4. Firebase 실시간 연결 (기본 연결됨)
+## 4. Firebase Google 로그인 + 보안 규칙 (관리자 전용)
 
-이 보드는 아래 Realtime Database에 **자동 연결**됩니다. 주소를 넣을 필요가 없습니다.
-
-- 프로젝트: `ai-team-board-live` (Spark 무료)
+- 프로젝트: `ai-team-board-live` (Spark 무료, 프로젝트 번호 `678385608916`)
 - 위치: 싱가포르 `asia-southeast1`
-- URL: `https://ai-team-board-live-default-rtdb.asia-southeast1.firebasedatabase.app`
-- 보안 규칙: `board` 노드만 읽기/쓰기 공개 (루트 포함 나머지는 잠김, 만료 없음)
+- Realtime Database URL: `https://ai-team-board-live-default-rtdb.asia-southeast1.firebasedatabase.app`
+- Authentication → 로그인 방법: **Google** 사용 설정 (프로젝트 지원 이메일 `slwl120001@gmail.com`)
+- Authentication → 설정 → 승인된 도메인: `slwl120001-arch.github.io` 추가됨
+- 웹 앱: `AI 팀 작업보드 웹` (`1:678385608916:web:ad00c6f069141b4a683341`) — `js/app.js`의 `FIREBASE_CONFIG`에 반영
+- 보안 규칙 (Realtime Database → 규칙):
 
    ```json
-   { "rules": { "board": { ".read": true, ".write": true } } }
+   {
+     "rules": {
+       ".read": false,
+       ".write": false,
+       "board": {
+         ".read": "auth != null && auth.token.email == 'slwl120001@gmail.com'",
+         ".write": "auth != null && auth.token.email == 'slwl120001@gmail.com'"
+       }
+     }
+   }
    ```
 
-페이지를 열면 배지가 `Firebase 실시간 연결됨` 으로 바뀌고, 이후 모든 기기·AI가 같은 보드를 봅니다.
-원격 DB가 비어 있으면 현재 화면의 작업·지침을 자동으로 올리고, 기존 데이터를 지우지 않습니다.
-
-- 주소를 **바꾸거나 새로 연결**할 때: 우측 상단 **⚙️** → 주소 입력 → **연결 테스트 후 저장**
-- 이 브라우저만 로컬로 쓰려면: **⚙️** → **연결 해제** (해제한 브라우저는 새로고침해도 다시 붙지 않음)
-- 기본 주소를 바꾸려면 `js/app.js` 의 `DEFAULT_FB` 한 줄만 수정
-
-⚠️ `board` 노드는 **주소를 아는 사람은 누구나 읽고 쓸 수 있습니다.** 10인 내부 지시·채널 링크만 올리고, 비밀번호·주민등록번호·계좌번호 같은 민감정보는 절대 올리지 마세요. 필요하면 Firebase Auth + 규칙으로 조이거나, 읽기 전용 규칙(`".write": false`)으로 두고 쓰기는 관리자만 하세요.
+- 루트와 `board` 밖의 모든 노드는 읽기·쓰기 모두 거부됩니다. `board`도 **Google 로그인 토큰의 이메일이 `slwl120001@gmail.com`인 경우에만** 허용됩니다.
+- 로그인 전 REST 확인: `curl https://ai-team-board-live-default-rtdb.asia-southeast1.firebasedatabase.app/board.json` → **401 Permission denied**
+- 로그인 후에는 SDK(`firebase.database().ref('board')`)로 실시간 `on('value')` 수신, `set()` / `remove()` 로 저장합니다.
+- `/board/tasks`가 비어 있으면 **로그인 후 최초 스냅샷에서만** 기본 6작업·6지침을 자동 시드합니다. 데이터가 있으면 절대 덮어쓰지 않습니다.
 
 ## 5. 데이터 구조 (Realtime Database)
 
@@ -92,17 +108,19 @@ board/
 
 사람 id: `user`(정규 님), `haribo`, `biseo`, `guknae1`, `guknae2`, `guknae3`, `kiring`, `bui`, `gpt`, `claude`, `gemini`
 
-- 읽기: `GET https://<db>/board.json` (EventSource 스트리밍으로 실시간 수신)
-- 쓰기: `PUT https://<db>/board/tasks/{taskId}.json` (카드 하나 단위), 삭제는 `DELETE`
-- 보드 하나를 통째로 읽어 가는 AI는 `GET .../board.json` 만으로 전체 작업·지침을 받습니다.
+- 읽기/쓰기는 모두 인증된 Firebase SDK 경유 (`on('value')` / `set()` / `remove()`)
+- 인증 없는 REST 호출은 전부 401입니다. 서버·스크립트에서 REST로 읽어야 한다면 관리자 Google 계정으로 받은 ID 토큰을 `?auth=`에 붙여야 합니다.
+- 보드 화면에서 `⚙️ → 데이터`의 `샘플 6개 되살리기` / `전체 비우기`는 로그인한 관리자만 실행할 수 있습니다.
 
 ## 6. 파일
 
 | 경로 | 설명 |
 |---|---|
-| `index.html` | 화면 구조 |
-| `css/style.css` | 스타일 (모바일 390px 기준 · PC 반응형) |
-| `js/app.js` | 상태·저장·Firebase 동기화·렌더링 |
+| `index.html` | 로그인 게이트 + 보드 템플릿(`<template>`) + Firebase SDK 로드 |
+| `css/style.css` | 스타일 (모바일 390px 기준 · PC 반응형 · 로그인 게이트) |
+| `js/app.js` | Firebase Auth 로그인/로그아웃·이메일 화이트리스트·Realtime Database 동기화·렌더링 |
+| `manifest.json` | PWA 매니페스트 (`AI 팀 작업보드` / `AI 작업보드`, standalone) |
+| `icons/icon.svg` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` | 앱 아이콘 |
 | `README.md` | 이 문서 |
 
-로컬 확인: `python3 -m http.server 8080` 후 <http://127.0.0.1:8080/>
+로컬 확인: `python3 -m http.server 8080` 후 <http://127.0.0.1:8080/> (localhost는 Firebase 승인 도메인에 기본 포함)

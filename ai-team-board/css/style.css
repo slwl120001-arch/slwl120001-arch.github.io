@@ -772,3 +772,111 @@ select.input {
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+/* ─────────── 로그인 게이트 (로그인 전 전용 화면) ─────────── */
+.auth-gate {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px calc(32px + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(900px 460px at 50% -8%, #e8efff 0%, rgba(232, 239, 255, 0) 62%),
+    var(--bg);
+}
+.auth-gate[hidden] { display: none; }
+
+.auth-card {
+  width: 100%;
+  max-width: 404px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(18, 22, 34, .05), 0 26px 60px -30px rgba(18, 22, 34, .38);
+  padding: 32px 24px 22px;
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+  text-align: center;
+}
+.auth-lock {
+  width: 64px; height: 64px;
+  display: grid; place-items: center;
+  border-radius: 20px;
+  background: var(--accent-weak);
+  font-size: 30px;
+  line-height: 1;
+}
+.auth-title {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  word-break: keep-all;
+}
+.auth-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.62;
+  word-break: keep-all;
+}
+.auth-error {
+  width: 100%;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #f3cfcf;
+  background: #fdf1f1;
+  color: #a32a2a;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+.auth-error[hidden] { display: none; }
+.auth-btn {
+  width: 100%;
+  height: 48px;
+  font-size: 14.5px;
+  border-radius: 12px;
+  margin-top: 2px;
+}
+.auth-btn:disabled { opacity: .55; cursor: progress; transform: none; }
+.auth-status {
+  font-size: 12px;
+  color: var(--muted);
+  min-height: 18px;
+}
+.auth-foot {
+  width: 100%;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-2);
+  font-size: 11.5px;
+  color: var(--muted);
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+/* ─────────── 로그인 후 헤더 계정 표시 ─────────── */
+.whoami {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  max-width: 170px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#syncText { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logout-btn { color: var(--ink-2); }
+
+@media (max-width: 760px) {
+  .whoami { display: none; }
+  .badge { max-width: 34vw; }
+  .logout-btn { padding: 0 8px; }
+}
+@media (max-width: 420px) {
+  .auth-card { padding: 26px 18px 18px; border-radius: 18px; }
+  .auth-lock { width: 56px; height: 56px; font-size: 26px; border-radius: 17px; }
+  .auth-title { font-size: 18px; }
+  .badge { max-width: 30vw; }
+}
