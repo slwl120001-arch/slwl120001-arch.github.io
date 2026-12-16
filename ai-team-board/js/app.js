@@ -1071,6 +1071,9 @@
   function renderUsageMemos() {
     var box = document.getElementById('usageMemoList');
     if (!box) return;
+    // 메모를 입력하는 중이면 다시 그리지 않는다(다른 기기 갱신이 입력을 지우지 않게)
+    var active = document.activeElement;
+    if (active && active.getAttribute && active.getAttribute('data-memo')) return;
     box.innerHTML = USAGE_MEMO_IDS.map(function (id) {
       var n = state.notes[id] || {};
       return '<label class="usage-memo-row">' +
