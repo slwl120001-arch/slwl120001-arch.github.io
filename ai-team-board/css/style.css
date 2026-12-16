@@ -51,8 +51,10 @@ code {
   background: #f1f3f7;
   border-radius: 5px;
   padding: 1px 5px;
-  overflow-wrap: anywhere;
+  word-break: keep-all;
+  overflow-wrap: normal;
 }
+code.wrap { overflow-wrap: anywhere; word-break: normal; }
 
 /* ─────────── 상단 바 ─────────── */
 .topbar {
