@@ -240,9 +240,10 @@ code.wrap {
 }
 .chips::-webkit-scrollbar { display: none; }
 
-/* PC에서는 잘림 없이 두 줄로 감싸 보여 준다 (모바일은 가로 스크롤 유지) */
+/* PC에서는 잘림 없이 한 줄로 보여 준다 (모바일은 가로 스크롤 유지) */
 @media (min-width: 900px) {
-  .chips { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0; }
+  .chips { flex-wrap: wrap; overflow-x: visible; padding-bottom: 0; gap: 4px; }
+  #memberChips .chip { height: 32px; padding: 0 8px; font-size: 11.5px; }
 }
 
 .chip {
