@@ -146,7 +146,7 @@
 
       <section class="modal-section">
         <h3>Firebase 실시간 연결</h3>
-        <p class="modal-desc">Firebase 콘솔에서 Realtime Database를 만들고 주소를 붙여넣으면, 같은 페이지가 <b>실시간 동기화 보드</b>로 바뀝니다. 코드는 그대로입니다.</p>
+        <p class="modal-desc">이 보드는 <b>기본 Realtime Database에 자동 연결</b>됩니다. 주소를 직접 바꿀 때만 아래에 넣으세요. 연결되면 같은 페이지가 <b>실시간 동기화 보드</b>가 됩니다.</p>
         <label class="field">
           <span class="field-label">Realtime Database URL</span>
           <input id="fbUrl" class="input" inputmode="url" placeholder="https://xxxx-default-rtdb.firebaseio.com">
@@ -155,8 +155,8 @@
           <button id="btnFbConnect" class="btn primary" type="button">연결 테스트 후 저장</button>
           <button id="btnFbDisconnect" class="btn ghost" type="button">연결 해제</button>
         </div>
-        <p class="modal-desc small">보안 규칙(테스트용) · <code class="wrap">{ "rules": { ".read": true, ".write": true } }</code><br>
-        위 규칙은 주소를 아는 누구나 읽고 쓸 수 있습니다. 10인 내부 지시·링크만 올리고 민감정보는 올리지 마세요.</p>
+        <p class="modal-desc small">현재 보안 규칙 · <code class="wrap">{ "rules": { "board": { ".read": true, ".write": true } } }</code><br>
+        <b>board</b> 노드만 열려 있고 나머지는 잠겨 있습니다. 주소를 아는 사람은 누구나 읽고 쓸 수 있으니 10인 내부 지시·링크만 올리고 민감정보는 올리지 마세요.</p>
         <p id="fbStatus" class="fb-status" role="status"></p>
       </section>
 

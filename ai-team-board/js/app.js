@@ -10,10 +10,15 @@
   var BOARD_URL = 'https://slwl120001-arch.github.io/ai-team-board/';
   var DB_ROOT = 'board';
 
+  // 기본 Realtime Database — 이 주소가 있으면 방문자는 아무것도 넣지 않아도 자동으로 실시간 연결됩니다.
+  // (설정에서 '연결 해제'를 누르면 이 브라우저는 로컬 모드로 남습니다.)
+  var DEFAULT_FB = 'https://ai-team-board-live-default-rtdb.asia-southeast1.firebasedatabase.app';
+
   var LS = {
     tasks: 'atb.v1.tasks',
     guides: 'atb.v1.guides',
     fb: 'atb.v1.fbUrl',
+    fbOff: 'atb.v1.fbOff',
     me: 'atb.v1.me',
     seeded: 'atb.v1.seeded'
   };
@@ -430,7 +435,7 @@
       if (!res.ok) throw new Error('응답 오류(' + res.status + ')');
       return res.json();
     }).then(function (data) {
-      try { localStorage.setItem(LS.fb, url); } catch (e) {}
+      try { localStorage.setItem(LS.fb, url); localStorage.removeItem(LS.fbOff); } catch (e) {}
       state.pushedOnce = false;
       handleRemote(data);
       st.className = 'fb-status ok';
@@ -448,7 +453,7 @@
   function disconnect() {
     if (es) { try { es.close(); } catch (e) {} es = null; }
     state.fb = null;
-    try { localStorage.removeItem(LS.fb); } catch (e) {}
+    try { localStorage.removeItem(LS.fb); localStorage.setItem(LS.fbOff, '1'); } catch (e) {}
     $('fbUrl').value = '';
     $('fbStatus').className = 'fb-status';
     $('fbStatus').textContent = '연결을 해제했습니다. 지금부터는 이 브라우저에만 저장됩니다.';
@@ -1131,7 +1136,7 @@
 
     var me = null, fb = null;
     me = lsGet(LS.me);
-    fb = lsGet(LS.fb);
+    fb = lsGet(LS.fb) || (lsGet(LS.fbOff) ? null : DEFAULT_FB);
 
     if (me && (PEOPLE[me] || me === 'user')) state.me = me;
     fillSelects();

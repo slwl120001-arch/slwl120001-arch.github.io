@@ -4,7 +4,7 @@
 
 - 공개 주소: <https://slwl120001-arch.github.io/ai-team-board/>
 - 빌드 도구·서버·로그인 없음: `index.html` + `css/style.css` + `js/app.js` (정적 페이지)
-- 저장: 기본은 브라우저 `localStorage`, **Firebase Realtime Database 주소를 넣으면 실시간 공유**로 바뀝니다. 코드는 그대로입니다.
+- 저장: 기본 Firebase Realtime Database에 자동 연결되어 **실시간 공유**됩니다. 연결을 해제하면 브라우저 `localStorage`에만 저장됩니다.
 
 ## 1. 팀 구성 (조직도)
 
@@ -56,22 +56,27 @@
 > 보드를 직접 열 수 없는 AI는 `📚 지침 · 루틴 → 🤖 AI에게 붙여넣기` 에서 만든 글을 복사해 전달하면 됩니다.
 > 상태를 바꾸면 Firebase 실시간 연결 시 **다른 AI 화면에도 즉시 반영**됩니다.
 
-## 4. Firebase 실시간 연결 (선택)
+## 4. Firebase 실시간 연결 (기본 연결됨)
 
-1. <https://console.firebase.google.com> → 프로젝트 만들기 → **Realtime Database** 만들기
-2. 데이터 위치(예: `asia-southeast1`) 선택 후 생성된 주소 복사
-   (`https://<프로젝트>-default-rtdb.firebaseio.com` 또는 `https://<프로젝트>-default-rtdb.asia-southeast1.firebasedatabase.app`)
-3. **규칙(Rules)** 을 테스트용으로 열기
+이 보드는 아래 Realtime Database에 **자동 연결**됩니다. 주소를 넣을 필요가 없습니다.
+
+- 프로젝트: `ai-team-board-live` (Spark 무료)
+- 위치: 싱가포르 `asia-southeast1`
+- URL: `https://ai-team-board-live-default-rtdb.asia-southeast1.firebasedatabase.app`
+- 보안 규칙: `board` 노드만 읽기/쓰기 공개 (루트 포함 나머지는 잠김, 만료 없음)
 
    ```json
-   { "rules": { ".read": true, ".write": true } }
+   { "rules": { "board": { ".read": true, ".write": true } } }
    ```
 
-4. 보드 우측 상단 **⚙️** → 주소 붙여넣기 → **연결 테스트 후 저장**
-   → 배지가 `Firebase 실시간 연결됨` 으로 바뀌고, 이후 모든 기기·AI가 같은 보드를 봅니다.
-   원격 DB가 비어 있으면 현재 화면의 작업·지침을 자동으로 올리고, 기존 데이터를 지우지 않습니다.
+페이지를 열면 배지가 `Firebase 실시간 연결됨` 으로 바뀌고, 이후 모든 기기·AI가 같은 보드를 봅니다.
+원격 DB가 비어 있으면 현재 화면의 작업·지침을 자동으로 올리고, 기존 데이터를 지우지 않습니다.
 
-⚠️ 위 규칙은 **주소를 아는 사람은 누구나 읽고 쓸 수 있습니다.** 10인 내부 지시·채널 링크만 올리고, 비밀번호·주민등록번호·계좌번호 같은 민감정보는 절대 올리지 마세요. 필요하면 Firebase Auth + 규칙으로 조이거나, 읽기 전용 규칙(`".write": false`)으로 두고 쓰기는 관리자만 하세요.
+- 주소를 **바꾸거나 새로 연결**할 때: 우측 상단 **⚙️** → 주소 입력 → **연결 테스트 후 저장**
+- 이 브라우저만 로컬로 쓰려면: **⚙️** → **연결 해제** (해제한 브라우저는 새로고침해도 다시 붙지 않음)
+- 기본 주소를 바꾸려면 `js/app.js` 의 `DEFAULT_FB` 한 줄만 수정
+
+⚠️ `board` 노드는 **주소를 아는 사람은 누구나 읽고 쓸 수 있습니다.** 10인 내부 지시·채널 링크만 올리고, 비밀번호·주민등록번호·계좌번호 같은 민감정보는 절대 올리지 마세요. 필요하면 Firebase Auth + 규칙으로 조이거나, 읽기 전용 규칙(`".write": false`)으로 두고 쓰기는 관리자만 하세요.
 
 ## 5. 데이터 구조 (Realtime Database)
 
