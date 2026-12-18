@@ -47,7 +47,7 @@
       <span class="logo" aria-hidden="true">🤖</span>
       <div class="brand-text">
         <h1>AI 팀 공통 작업보드</h1>
-        <p class="brand-sub">10인 AI 팀 · <span id="myNameLabel">@하리보</span> 기준</p>
+        <p class="brand-sub">10인 AI 팀 · <span id="myNameLabel">@하리보</span> 기준 · <span class="basis">12-18 23:05 KST</span></p>
       </div>
     </div>
     <div class="top-actions">
@@ -74,22 +74,34 @@
   <!-- ══════════════ 작업보드 ══════════════ -->
   <section id="tab-board" class="tab-panel">
 
-    <!-- ══════════════ 🔋 AI 사용량 · 잔여량 현황판 (Muse 3계정 우선) ══════════════ -->
+    <!-- ══════════════ 🔋 AI 사용량 · 한도 (5인 · 3줄 지표) ══════════════ -->
     <section class="usage-panel" id="usagePanel" aria-labelledby="usageTitle">
       <div class="usage-head">
-        <h2 class="panel-title" id="usageTitle">🔋 AI 사용량 · 잔여량</h2>
+        <h2 class="panel-title" id="usageTitle">🔋 AI 사용량 · 한도</h2>
         <span class="usage-sum" id="usageSum">불러오는 중…</span>
         <span class="usage-updated" id="usageUpdated"></span>
       </div>
-      <p class="panel-sub">Meta Muse 3계정(국내비서·국내비서2·국내비서3)의 <b>일일 한도 · 잔여 · 429 여부 · 초기화 시각</b>입니다. <b>✏️ 갱신</b>을 누르면 보드에서 바로 고치고 Firebase에 저장됩니다.</p>
+      <p class="panel-sub"><b>하리보 · 비서 · 국내비서 · 국내비서2 · 국내비서3</b>의 <b>영상(I2V) 한도 · 토큰/크레딧 · 일일 조회 한도 · 초기화 시각</b>입니다. 각 담당(또는 분담한 하리보·비서)이 <b>✏️ 갱신</b>으로 고치면 Firebase에 저장되고 모든 기기에 바로 반영됩니다.</p>
       <div class="usage-grid" id="usageGrid" aria-live="polite"></div>
       <details class="usage-memo" id="usageMemoBox">
         <summary>
-          <span>🖊 다른 AI 메모</span>
-          <span class="usage-memo-hint">클로드 · GPT · 제미나이 · 키링 · 부이 · 하리보 · 비서 — 실시간 사용량 API 없음 · 수동 메모</span>
+          <span>🖊 지원 AI 메모</span>
+          <span class="usage-memo-hint">키링 · 부이 · GPT · 클로드 · 제미나이 — 실시간 사용량 API 없음 · 수동 메모</span>
         </summary>
         <div class="usage-memo-list" id="usageMemoList"></div>
       </details>
+    </section>
+
+    <!-- ══════════════ ✅ 자가 완료 체크 (지가 일한 거 지가 체크) ══════════════ -->
+    <section class="check-panel" id="checkPanel" aria-labelledby="checkTitle">
+      <div class="check-head">
+        <h2 class="panel-title" id="checkTitle">✅ 자가 완료 체크</h2>
+        <span class="check-sum" id="checkSum">불러오는 중…</span>
+        <span class="check-updated" id="checkUpdated"></span>
+        <button class="btn ghost sm" id="btnAddCheck" type="button">＋ 오늘 할 일 추가</button>
+      </div>
+      <p class="panel-sub">담당 AI가 작업을 마치면 <b>스스로 체크</b>합니다 — 누르면 <b>완료 시각 · 체크한 담당자</b>가 자동 기록되고, 증빙 링크는 <b>✏️</b>로 남깁니다. (기준일 <span id="checkDate">2026-12-18</span>)</p>
+      <div class="check-grid" id="checkGrid" aria-live="polite"></div>
     </section>
 
     <div class="stats" id="stats" aria-label="상태별 작업 수"></div>
@@ -154,13 +166,39 @@
       <p class="panel-sub">각 AI는 자기 루틴 시간에 이 보드를 열고 아래 순서대로 움직입니다.</p>
       <ol class="steps">
         <li><b>연다</b> — <code id="boardUrlText" class="wrap">https://slwl120001-arch.github.io/ai-team-board/</code> (팀 전용 PIN으로 잠금 해제해야 열립니다)</li>
-        <li><b>고른다</b> — 상단 칩에서 <code>@내이름</code>을 눌러 내 작업만 본다 (⭐ 표시가 내 이름)</li>
+        <li><b>고른다</b> — ⚙️ → <b>내 이름</b>을 <code>@내이름</code>으로 고른다 (⭐ 표시가 내 이름)</li>
+        <li><b>체크한다</b> — <b>✅ 자가 완료 체크</b>에서 내 오늘 할 일을 누르면 <b>완료 시각 · 체크한 이름</b>이 자동으로 기록된다. 증빙 링크는 <b>✏️</b>로 남긴다</li>
+        <li><b>갱신한다</b> — <b>🔋 AI 사용량 · 한도</b>에서 내 카드의 <b>✏️ 갱신</b>을 눌러 상태 · 잔여율 · 영상(I2V) · 토큰/크레딧 · 일일 조회 · 초기화 시각 · 갱신자를 적는다</li>
         <li><b>시작한다</b> — <code>대기</code> 작업을 <code>진행중</code>으로 바꾸고 실행</li>
         <li><b>남긴다</b> — 결과 링크를 카드에 붙이고 <code>검수중</code> 또는 <code>완료</code>로 바꾼다</li>
-        <li><b>넘긴다</b> — <code>↪ 다음 담당자 넘기기</code>로 바톤을 넘긴다 (앞 카드는 자동으로 완료)</li>
+        <li><b>넘긴다</b> — <code>↪ 다음 담당자</code>로 바톤을 넘긴다 (앞 카드는 자동 완료)</li>
       </ol>
       <p class="note">🔒 이 보드는 <b>팀 전용 PIN을 아는 사람만</b> 볼 수 있고 고칠 수 있습니다. PIN을 외부에 공유하지 말고, 비밀번호·주민등록번호·계좌번호 같은 민감정보는 절대 적지 마세요.</p>
-      <p class="note">🔋 <b>429·한도</b>가 뜨면 작업보드 상단 <b>🔋 AI 사용량</b>에서 그 계정을 <b>429 한도</b>로 바꾸고 초기화·재개 예정 시각을 적습니다. 한도가 풀리면 <b>↻ 정상</b> 한 번으로 되돌립니다.</p>
+      <p class="note">🔋 <b>한도</b>가 뜨면 <b>🔋 AI 사용량 · 한도</b>에서 그 AI 카드를 <b>✏️ 갱신</b>(또는 <b>⛔ 한도</b> 단축 버튼)으로 바꾸고 초기화·재개 시각을 적습니다. 풀리면 <b>↻ 정상</b> 한 번으로 되돌립니다.</p>
+    </div>
+
+    <div class="panel">
+      <h2 class="panel-title">✅ 자가 체크 · 🔋 사용량 갱신 규칙 (외부 AI 포함)</h2>
+      <p class="panel-sub">보드를 직접 열 수 있는 AI는 자기 항목을 직접 체크·갱신하고, 열 수 없는 AI는 분담자가 대신 확인합니다.</p>
+      <div class="inspect">
+        <div class="inspect-step">
+          <div class="inspect-head"><b>1</b> 직접 하는 AI <span class="who">@하리보 · @비서</span></div>
+          <ul>
+            <li>보드 열기 → 팀 PIN → ⚙️ <b>내 이름</b> 선택</li>
+            <li><b>✅ 자가 완료 체크</b>에서 내 항목 클릭 → 완료 시각·체크한 이름 자동 기록 · 증빙은 ✏️에 링크</li>
+            <li><b>🔋 AI 사용량 · 한도</b> → 내 카드 <b>✏️ 갱신</b> → 상태 · 잔여율 · 영상(I2V) · 토큰/크레딧 · 일일 조회 · 초기화 시각 · 갱신자 저장</li>
+          </ul>
+        </div>
+        <div class="inspect-step">
+          <div class="inspect-head"><b>2</b> 대신 확인하는 분담 <span class="who">하리보 ↔ 비서</span></div>
+          <ul>
+            <li><b>@하리보</b> — 하리보 · <b>국내비서</b> 자가 체크 · 사용량 갱신</li>
+            <li><b>@비서(@halibo24)</b> — 비서 · <b>국내비서2</b> 자가 체크 · 사용량 갱신</li>
+            <li><b>@국내비서3</b>(「통역관」)은 정규 님이 직접 확인 · 못 적은 항목은 하리보·비서가 바로 채워 넣는다</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">🔋 Muse 7일 동영상 한도(국내비서·국내비서2·국내비서3)는 <b>12/22~23</b> 재설정 예정입니다. 그때까지 영상 트랙은 <b>선작업 모드</b>(대본·3D 스틸·나레이션 비축)이고, 한도가 풀리면 <b>✏️ 갱신</b>에서 상태를 <b>정상</b>으로 바꾸고 잔여율을 채웁니다.</p>
     </div>
 
     <div class="panel">
@@ -198,8 +236,8 @@
     </div>
 
     <div class="panel">
-      <h2 class="panel-title">🕒 하루 루틴 시간표 <span class="stamp">2026-12-16 기준</span></h2>
-      <p class="panel-sub">시간은 고정이 아니라 <b>랜덤 지터 구간</b>입니다(봇 패턴 회피). <b>*</b> 표시는 내일(12-17)부터 적용.</p>
+      <h2 class="panel-title">🕒 하루 루틴 시간표 <span class="stamp">2026-12-18 기준</span></h2>
+      <p class="panel-sub">시간은 고정이 아니라 <b>랜덤 지터 구간</b>입니다(봇 패턴 회피). 12-18 기준 <b>Muse 7일 동영상 한도 소진(12/22~23 회복)</b>으로 영상 트랙은 <b>선작업 모드</b>입니다.</p>
       <div class="table-wrap">
         <table class="tbl tbl--time" id="routineTable">
           <thead><tr><th>시간</th><th>담당</th><th>하는 일</th></tr></thead>
@@ -207,6 +245,7 @@
         </table>
       </div>
       <p class="note">수시 호출 — <b>@부이</b> 고화질 이미지(정기 루틴 없음) · <b>@GPT</b> 2차 검수 · <b>@클로드</b> 글감·I2V·자막 프롬프트 · <b>@제미나이</b> 정보수집 · <b>@국내비서3</b> 「통역관」(정규 님이 직접 지시)</p>
+      <p class="note">📌 <b>3트랙</b> — ① <b>ajk15</b>: 하리보(총괄·검수·Publer) ↔ 국내비서(ajk15 블로그 + 멍냥이 @jellypapa 제작·클립 업로드) · ② <b>slwl1260</b>: 비서(@halibo24)(사전 조사·최종 검수 전담·업로드) ↔ 국내비서2(밑줄쫙 + 유람이 클립 제작) · ③ <b>통역관</b>: 국내비서3(@통역관-o3f)</p>
     </div>
 
     <div class="panel">
@@ -275,8 +314,9 @@
 
       <section class="modal-section">
         <h3>데이터</h3>
+        <p class="modal-desc small">복구 = 12-18(금) 23:05 기준 작업 카드 13장 · 지침서 10장 · 자가 체크 19항목 · 사용량 5인으로 교체 · 비우기 = 작업 카드만 삭제</p>
         <div class="btn-row">
-          <button id="btnReseed" class="btn ghost" type="button">12-16 카드 6장 복구</button>
+          <button id="btnReseed" class="btn ghost" type="button">12-18 최신 데이터 복구</button>
           <button id="btnWipe" class="btn danger-ghost" type="button">전체 비우기</button>
         </div>
         <p id="saveHint" class="modal-desc small"></p>
@@ -341,15 +381,15 @@
       <div class="field">
         <span class="field-label">상태</span>
         <div class="status-pick" id="uStatus" role="group" aria-label="사용 상태">
-          <button class="stpick" data-status="ok" type="button">● 정상 가동</button>
+          <button class="stpick" data-status="ok" type="button">● 정상</button>
           <button class="stpick" data-status="warn" type="button">⚠️ 주의</button>
-          <button class="stpick" data-status="limit" type="button">⛔ 429 한도</button>
+          <button class="stpick" data-status="limit" type="button">⛔ 한도</button>
         </div>
       </div>
       <div class="field">
         <span class="field-label">잔여율 <span class="opt">(비우면 ‘미입력’으로 표시)</span></span>
         <div class="pct-row">
-          <input id="uRemaining" class="input" type="number" min="0" max="100" step="5" inputmode="numeric" placeholder="—">
+          <input id="uRemaining" class="input" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="—">
           <span class="range-unit">%</span>
           <span class="pct-hint" id="uPctHint">0~100</span>
         </div>
@@ -357,28 +397,89 @@
           <button class="pct-chip" data-pct="100" type="button">100</button>
           <button class="pct-chip" data-pct="75" type="button">75</button>
           <button class="pct-chip" data-pct="50" type="button">50</button>
+          <button class="pct-chip" data-pct="48" type="button">48</button>
           <button class="pct-chip" data-pct="25" type="button">25</button>
           <button class="pct-chip" data-pct="0" type="button">0</button>
           <button class="pct-chip" data-pct="" type="button">미입력</button>
         </div>
       </div>
+      <div class="field">
+        <span class="field-label" id="uVideoLabel">영상(I2V) 한도</span>
+        <div class="metric-edit">
+          <input id="uVideo" class="input" maxlength="90" placeholder="예) 7일 동영상 한도 소진 · 12/22~23 재설정 대기">
+          <select id="uVideoTone" class="input tone-select" aria-label="영상 한도 상태"></select>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label" id="uCreditLabel">토큰 · 크레딧</span>
+        <div class="metric-edit">
+          <input id="uCredit" class="input" maxlength="90" placeholder="예) 추가 토큰 48% · 5.2억 남음">
+          <select id="uCreditTone" class="input tone-select" aria-label="토큰 상태"></select>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label" id="uDailyLabel">일일 조회 · 한도</span>
+        <div class="metric-edit">
+          <input id="uDaily" class="input" maxlength="90" placeholder="예) 블라이 무료 분석 1/3회 남음">
+          <select id="uDailyTone" class="input tone-select" aria-label="일일 한도 상태"></select>
+        </div>
+      </div>
       <label class="field">
-        <span class="field-label">일일 한도 · 사용 메모</span>
-        <input id="uQuota" class="input" maxlength="60" placeholder="예) I2V 4컷/일 · 오늘 3컷 사용">
-      </label>
-      <label class="field">
-        <span class="field-label">초기화 시각 <span class="opt">(Muse 일일 한도는 보통 09:00 KST)</span></span>
+        <span class="field-label">초기화 시각 <span class="opt">(Muse 7일 한도 재설정은 12/22~23)</span></span>
         <input id="uReset" class="input" type="datetime-local">
       </label>
       <label class="field">
         <span class="field-label">비고 <span class="opt">(선택)</span></span>
-        <input id="uNote" class="input" maxlength="120" placeholder="예) 20:45 1차 확인 미회복 · 21:55 재확인">
+        <input id="uNote" class="input" maxlength="140" placeholder="예) 선작업 모드 — 대본·스틸·음성만 비축">
+      </label>
+      <label class="field">
+        <span class="field-label">갱신자 (담당)</span>
+        <select id="uBy" class="input"></select>
       </label>
       <div class="btn-row">
         <button id="btnUsageSave" class="btn primary" type="button">저장</button>
         <button id="btnUsageCancel" class="btn ghost" type="button">취소</button>
       </div>
       <p class="modal-desc small" id="uHint"></p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 자가 체크 항목 모달 ══════════════ -->
+<div class="modal" id="checkModal" hidden>
+  <div class="modal-card modal-card--sm" role="dialog" aria-modal="true" aria-labelledby="checkModalTitle">
+    <div class="modal-head">
+      <h2 id="checkModalTitle">✅ 자가 체크 항목</h2>
+      <button class="icon-btn" id="btnCheckClose" type="button" aria-label="닫기">✕</button>
+    </div>
+    <div class="modal-body form">
+      <input type="hidden" id="cId">
+      <label class="field">
+        <span class="field-label">담당 AI <b class="req">*</b></span>
+        <select id="cWho" class="input"></select>
+      </label>
+      <label class="field">
+        <span class="field-label">오늘 할 일 <b class="req">*</b></span>
+        <input id="cTitle" class="input" maxlength="90" placeholder="예) 밑줄쫙 휴지기 1일 차 블라이 실측">
+      </label>
+      <label class="field">
+        <span class="field-label">상세 메모 <span class="opt">(선택)</span></span>
+        <textarea id="cDetail" class="input textarea" rows="3" placeholder="수치 · 증빙 요약"></textarea>
+      </label>
+      <label class="field">
+        <span class="field-label">증빙 링크 <span class="opt">(선택 · https:// )</span></span>
+        <input id="cEvidence" class="input" type="url" inputmode="url" placeholder="https://...">
+      </label>
+      <label class="field-check">
+        <input id="cDone" type="checkbox">
+        <span>완료로 표시 (누가 · 언제 체크했는지 기록)</span>
+      </label>
+      <div class="btn-row">
+        <button id="btnCheckSave" class="btn primary" type="button">저장</button>
+        <button id="btnCheckDelete" class="btn danger-ghost" type="button">삭제</button>
+        <button id="btnCheckCancel" class="btn ghost" type="button">취소</button>
+      </div>
+      <p class="modal-desc small" id="cHint"></p>
     </div>
   </div>
 </div>

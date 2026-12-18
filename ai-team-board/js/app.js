@@ -29,11 +29,11 @@
   var USER = { id: 'user', name: '정규 님', role: '대표', detail: '직접 지시 · 최종 결정', color: '#15171c' };
 
   var MEMBERS = [
-    { id: 'haribo',  name: '하리보',   role: '총괄',                 detail: '전체 방향 · 지시 · 최종 확인', color: '#E8590C' },
-    { id: 'biseo',   name: '비서',     role: '일 분배 · 보조 총괄',  detail: '하리보 지시 분배 · 보고 취합',  color: '#7048E8' },
-    { id: 'guknae1', name: '국내비서', role: '블로그 ajk15 · 클립 · 인스타 · 유튜브', detail: '제작 · 발행', color: '#1C7ED6' },
-    { id: 'guknae2', name: '국내비서2', role: '블로그 slwl1260 · 클립 · 인스타 · 유튜브', detail: '제작 · 발행', color: '#0C8599' },
-    { id: 'guknae3', name: '국내비서3', role: '유튜브 (통역관 등)', detail: '영상 제작 · 게시', color: '#1098AD' },
+    { id: 'haribo',  name: '하리보',   role: '총괄 · 검수 · Publer',              detail: 'ajk15 트랙 메인(하리보 ↔ 국내비서) · @jellypapa Publer 발행', color: '#E8590C' },
+    { id: 'biseo',   name: '비서',     role: 'slwl1260 최종 검수 전담 · 업로드',  detail: '@halibo24 피클 · 사전 조사 → 검수 → 업로드', color: '#7048E8' },
+    { id: 'guknae1', name: '국내비서', role: 'PC 크롬 · ajk15 블로그 + 멍냥이 제작·클립', detail: 'ajk15 트랙 — @jellypapa 릴스 제작 · ajk15 클립 업로드', color: '#1C7ED6' },
+    { id: 'guknae2', name: '국내비서2', role: 'PC 크롬 · 밑줄쫙 블로그 + 유람이 클립', detail: 'slwl1260 트랙 — 밑줄쫙 · 유람이 제작', color: '#0C8599' },
+    { id: 'guknae3', name: '국내비서3', role: '유튜브 「통역관」 전담',           detail: '@통역관-o3f 그리스·로마 신화 · 정규 님 직접 지시', color: '#1098AD' },
     { id: 'kiring',  name: '키링',     role: '블로그 · 스레드 루틴 · 서이추', detail: '루틴 수행', color: '#C2255C' },
     { id: 'bui',     name: '부이',     role: '고화질 이미지 제작 (수시 호출)', detail: '정기 루틴 없음 · 필요할 때만 호출', color: '#F08C00' },
     { id: 'gpt',     name: 'GPT',      role: '검수',                 detail: '오타 · 링크 · 기준 검수', color: '#2F9E44' },
@@ -48,48 +48,44 @@
     { id: 'done',   label: '완료' }
   ];
 
+  // 2026-12-18 23:05 KST 기준 — 3트랙(ajk15 · slwl1260 · 통역관) + 공통/보류
   var TRACKS = [
-    '트랙① 키링 루틴 (블로그 · 스레드 · 서이추)',
-    '트랙② 클로드 → 국내비서3 (영상 제작·게시)',
-    '트랙③ 하리보 → 국내비서 (ajk15 · 클립 · 인스타 · 유튜브)',
-    '트랙④ 하리보 → 비서 → 국내비서2 (slwl1260 · 클립 · 인스타 · 유튜브)',
-    '공통 · 정보수집',
-    '공통 · 이미지 제작',
-    '공통 · 검수',
+    '트랙① ajk15 — 하리보(총괄·검수·Publer) ↔ 국내비서(ajk15 블로그 + 멍냥이 @jellypapa)',
+    '트랙② slwl1260 — 비서(@halibo24)(사전 조사·최종 검수·업로드) ↔ 국내비서2(밑줄쫙 + 유람이 클립)',
+    '트랙③ 통역관 — 국내비서3(@통역관-o3f 그리스·로마 신화 유튜브)',
+    '공통 · 보류 (조선 야담 · 분쟁파일 · Seoul Pick Lab)',
     'ajk15 블로그',
     'slwl1260 블로그 (밑줄쫙)',
     '인스타 @jellypapa (멍냥이의 하루)',
-    '유튜브 조선 야담',
+    '밑줄쫙 친 하루 (유람이 클립)',
     '유튜브 통역관',
-    '틱톡 @dispute_file',
-    '네이버 클립',
+    '유튜브 조선 야담',
     '웹앱 식단연구소 (meal-lab)',
-    '스레드',
-    '드라이브 · 자료실',
-    '운영 · 공통'
+    '수익 · 디자인허브 · 크몽',
+    '운영 · 공통',
+    '드라이브 · 자료실'
   ];
 
-  // 2026-12-16 기준 실제 루틴 — 시간은 랜덤 지터 구간, '*' 는 12-17부터 적용
+  // 2026-12-18 기준 루틴 — Muse 7일 동영상 한도 소진(12/22~23 회복)으로 영상 트랙은 '선작업 모드'
   var ROUTINES = [
-    { time: '08:30~09:20', who: 'guknae2', work: '「밑줄쫙」 아침 — 비교·트렌드 수다형 1,200~1,500자' },
-    { time: '10:15 *', who: 'guknae2', work: '「멍냥이의 하루」 1편 — 인스타 @jellypapa + ajk15 클립' },
-    { time: '11:00', who: 'guknae1', work: '「멍냥이의 하루」 1편 (12-16까지 · 내일부터 10:15)' },
-    { time: '11:30 *', who: 'guknae2', work: '「밑줄쫙 친 하루」 클립 1편' },
-    { time: '13:10~14:40', who: 'guknae2', work: '「밑줄쫙」 낮 — 단일 제품 1등 정밀 공략형 1,600~2,000자' },
-    { time: '16:15 *', who: 'guknae2', work: '「멍냥이의 하루」 1편 — 인스타 + 클립' },
-    { time: '17:00', who: 'guknae1', work: '「멍냥이의 하루」 1편 (12-16까지 · 내일부터 16:15)' },
-    { time: '19:00 · 19:05', who: 'haribo', work: '「조선 야담」 공개 + 첫 댓글 (EP.06~08 · EP.09부터 일시정지)' },
-    { time: '20:10~21:30', who: 'guknae2', work: '「밑줄쫙」 밤 — 루틴·조합 꿀팁형 1,400~1,800자' },
-    { time: '21:45 *', who: 'guknae2', work: '「밑줄쫙 친 하루」 클립 1편' }
+    { time: '09:30', who: 'biseo', work: '「밑줄쫙」 휴지기 블라이 추적 — 12/18~20 3일 휴지기(발행·예약·수정 0건)' },
+    { time: '10:15 · 16:15', who: 'guknae1', work: '「멍냥이의 하루」 선작업 비축 — 한도 회복 후 11:00·17:00 Publer 발행' },
+    { time: '11:30 · 21:45', who: 'guknae2', work: '유람이 「밑줄쫙 친 하루」 선작업 — 비서 4항목 사전 조사 → 국내비서2 대본·3D 스틸·나레이션 비축' },
+    { time: '13:30', who: 'haribo', work: '「식단연구소」 신규 레시피 2~3종 추가·배포 (12-18 v5.18.0 · 154종)' },
+    { time: '16:30', who: 'biseo', work: '매일 수익·심사 리포트 — 쿠팡·OGQ·크티·디자인허브·애드포스트 (Rakuten 제외)' },
+    { time: '19:00 · 19:05', who: 'haribo', work: '「조선 야담」 — EP.08 공개 완료(12-18) · EP.09~ 일시정지 · 12/20(일) 분석 후 일괄 정리' },
+    { time: '09:00 · 13:00 · 19:00', who: 'guknae3', work: '「통역관」 — 정규 님 직접 · Muse 한도 대기 (12/22~23 회복 후 재개)' },
+    { time: '08:30~09:20 · 13:10~14:40 · 20:10~21:30', who: 'guknae2', work: '「밑줄쫙」 발행 3편 — 12/18~20 휴지기로 중단 · 12/21 테스트 1편 예정' },
+    { time: '12/20 (일)', who: 'haribo', work: '「조선 야담」 성과 분석 후 채널 일괄 정리 + 분쟁파일·Seoul Pick Lab 동결 정리' }
   ];
 
   // 역할표의 '루틴' 칸 — 정기 루틴이 없는 AI는 수시 호출로 명시
   var ROLE_ROUTINE = {
-    haribo:  { text: '상시 — 19:00 야담 공개 · 19:05 첫 댓글, 1차 검수', no: false },
-    biseo:   { text: '상시 — 일 분배 · slwl1260 발행 지휘 · 1차 검수', no: false },
-    guknae1: { text: '11:00 · 17:00 (12-16까지) · 요청 시', no: false },
-    guknae2: { text: '08:30~09:20 · 13:10~14:40 · 20:10~21:30 / 12-17부터 10:15 · 16:15 · 11:30 · 21:45 추가', no: false },
-    guknae3: { text: '수시 — 정규 님이 직접 지시 (「통역관」)', no: false },
+    haribo:  { text: '상시 — 총괄·1차 검수·Publer 발행 · 12/20(일) 야담 분석 후 채널 정리', no: false },
+    biseo:   { text: '상시 — slwl1260 최종 검수 전담·업로드 · 유람이 사전 조사 · 16:30 수익·심사 리포트', no: false },
+    guknae1: { text: 'ajk15 블로그 + 멍냥이(@jellypapa) 제작·클립 업로드 (PC 크롬) — 한도 회복 후', no: false },
+    guknae2: { text: '밑줄쫙(휴지기 12/18~20) · 유람이 11:30·21:45 선작업 (PC 크롬) — 한도 회복 후 I2V', no: false },
+    guknae3: { text: '수시 — 정규 님이 직접 지시 (「통역관」 유튜브 전담 · 한도 대기)', no: false },
     kiring:  { text: '수시 — 블로그 · 스레드 · 서이추', no: false },
     bui:     { text: '수시 호출 — 정기 루틴 없음', no: true },
     gpt:     { text: '수시 — 2차 대본·자막·훅 텍스트 검수', no: false },
@@ -97,10 +93,11 @@
     gemini:  { text: '수시 — 트렌드 · 자료 수집', no: false }
   };
 
-  /* ─────────── 🔋 AI 사용량 현황판 기본값 (2026-12-16 21:5x KST) ───────────
-     · 우선 적용 대상은 Meta Muse 3계정 — 일일 한도 · 잔여 · 429 여부 · 초기화 시각
-     · 실시간 사용량 API가 없으므로 값은 보드에서 담당자가 갱신하고 Firebase에 저장한다.
-     · 초기화 시각은 실측 기준(00:00 UTC = 09:00 KST)을 기본값으로 넣는다. */
+  /* ─────────── 🔋 AI 사용량 · 한도 현황판 기본값 (2026-12-18 23:05 KST) ───────────
+     · 대상 5인 — 하리보 · 비서 · 국내비서 · 국내비서2 · 국내비서3
+     · 각 AI마다 영상(I2V) 한도 / 토큰·크레딧 / 일일 조회·한도 3줄 + 상태 · 잔여율 · 초기화 시각 · 담당자
+     · 실시간 사용량 API가 없으므로 값은 보드에서 담당자(또는 분담한 하리보·비서)가 갱신해 Firebase에 저장한다.
+     · 2026-12-18: Muse 3계정(국내비서·국내비서2·국내비서3) 7일 동영상 한도 소진 → 재설정 12/22~23. */
 
   function nextResetAt(hour, minute) {
     var d = new Date();
@@ -109,35 +106,73 @@
     return t.getTime();
   }
 
+  // Muse 7일 동영상 한도 재설정 예정 시각 (2026-12-22 09:00 KST = 00:00 UTC)
+  var MUSE_RESET_AT = Date.UTC(2026, 11, 22, 0, 0, 0);
+  // 2026-12-18 h:m KST 타임스탬프
+  function kstTs(y, mo, d, h, mi) { return Date.UTC(y, mo - 1, d, h - 9, mi || 0, 0); }
+
   var USAGE_ACCOUNTS = [
     {
-      id: 'guknae1', name: '국내비서', role: '영상 제작 · ajk15·클립·인스타',
-      status: 'ok', remaining: null, quota: 'I2V 4컷/일 (실측)',
-      resetAt: nextResetAt(9, 0),
-      note: '오늘 「멍냥이의 하루」 EP.04·05 제작 완료 · 정상 가동'
+      id: 'haribo', name: '하리보', role: '총괄 · 검수 · Publer · ajk15 트랙',
+      status: 'ok', remaining: -1, resetAt: 0,
+      video: '직접 생성 없음 (검수·Publer 발행 담당)', videoTone: 'none',
+      credit: '일일 크레딧 충전 완료 · 정상 (16:08 확인)', creditTone: 'ok',
+      daily: '블라이 무료 분석 1/3회 남음', dailyTone: 'warn',
+      labels: { video: '영상(I2V) 한도', credit: '일일 크레딧', daily: '블라이 일일 조회' },
+      note: '하리보·국내비서 자가 체크·사용량 갱신 담당',
+      updatedBy: 'haribo'
     },
     {
-      id: 'guknae2', name: '국내비서2', role: '밑줄쫙 · 클립·인스타 · PC 크롬',
-      status: 'limit', remaining: 0, quota: '일일 한도 소진 (429)',
-      resetAt: nextResetAt(9, 0),
-      note: '20:45 1차 확인 미회복 · 21:55 재확인 · 내일 10:15 재개'
+      id: 'biseo', name: '비서', role: '@halibo24 · slwl1260 최종 검수 전담 · 업로드',
+      status: 'ok', remaining: -1, resetAt: 0,
+      video: '자체 I2V 유료(초당 과금) 미사용 · 무료 선작업만', videoTone: 'warn',
+      credit: '크레딧 정상 (유료 I2V 미진행)', creditTone: 'ok',
+      daily: '크몽 일일 심사 제출 5/5 소진 · 누적 15/100종 대기', dailyTone: 'warn',
+      labels: { video: '영상(I2V) 한도', credit: '크레딧', daily: '일일 한도' },
+      note: '비서·국내비서2 자가 체크·사용량 갱신 담당 (@halibo24)',
+      updatedBy: 'biseo'
     },
     {
-      id: 'guknae3', name: '국내비서3', role: '「통역관」 유튜브 (정규 님 직접)',
-      status: 'ok', remaining: null, quota: 'Muse 일일 한도',
-      resetAt: nextResetAt(9, 0),
-      note: '「통역관」 09:00 / 13:00 / 19:00 루틴 정상 가동'
+      id: 'guknae1', name: '국내비서', role: 'PC 크롬 · ajk15 블로그 + 멍냥이 제작·클립',
+      status: 'limit', remaining: 0, resetAt: MUSE_RESET_AT,
+      video: '7일 동영상 한도 소진 · 12/22~23 재설정 대기', videoTone: 'limit',
+      credit: '블로그·텍스트 작업 정상 (오늘 독감 글 발행)', creditTone: 'ok',
+      daily: '선작업 모드 — 멍냥이 EP.08 기제작분 보관', dailyTone: 'ok',
+      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '작업 모드' },
+      note: 'Your video limit for the last 7 days has been reached. — 한도 회복까지 대본·스틸·음성만 비축',
+      updatedBy: 'haribo'
+    },
+    {
+      id: 'guknae2', name: '국내비서2', role: 'PC 크롬 · 밑줄쫙 블로그 + 유람이 클립',
+      status: 'limit', remaining: 0, resetAt: MUSE_RESET_AT,
+      video: '7일 동영상 한도 소진 · 12/22~23 재설정 대기', videoTone: 'limit',
+      credit: '추가 토큰 48% · 5.2억 남음', creditTone: 'ok',
+      daily: '주간 무료 한도 100% 소진 · 리셋 12/22~23', dailyTone: 'limit',
+      labels: { video: '영상(I2V) 한도', credit: '추가 토큰', daily: '주간 무료 한도' },
+      note: '선작업 모드 — 대본·3D 스틸·나레이션 비축만 · 유람이 21:45 독도 토너 v4 수정 중',
+      updatedBy: 'biseo'
+    },
+    {
+      id: 'guknae3', name: '국내비서3', role: '유튜브 「통역관」 전담 (@통역관-o3f)',
+      status: 'limit', remaining: 0, resetAt: MUSE_RESET_AT,
+      video: '7일 동영상 한도 소진 · 12/22~23 재설정 대기', videoTone: 'limit',
+      credit: '추가 토큰 확인 전 (정규 님 직접 계정)', creditTone: 'warn',
+      daily: '한도 대기 — 「통역관」 티탄전쟁 4편', dailyTone: 'warn',
+      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '작업 모드' },
+      note: '08_유튜브_통역관 폴더 + 추가사항*.md 전부 열람 완료 · 12/22~23 회복 후 재개',
+      updatedBy: 'user'
     }
   ];
 
   var USAGE_STATUS = {
-    ok:    { label: '정상 가동', mark: '●' },
+    ok:    { label: '정상', mark: '●' },
     warn:  { label: '주의', mark: '⚠️' },
-    limit: { label: '429 한도', mark: '⛔' }
+    limit: { label: '한도', mark: '⛔' }
   };
+  var TONE_LABEL = { ok: '정상', warn: '주의', limit: '한도', none: '해당 없음' };
 
-  // 실시간 사용량 API가 없는 외부 앱 — 비고(메모)만 수동으로 남긴다
-  var USAGE_MEMO_IDS = ['claude', 'gpt', 'gemini', 'kiring', 'bui', 'haribo', 'biseo'];
+  // 실시간 사용량 API가 없는 지원 AI — 비고(메모)만 수동으로 남긴다
+  var USAGE_MEMO_IDS = ['kiring', 'bui', 'gpt', 'claude', 'gemini'];
 
   var PEOPLE = {};
   [USER].concat(MEMBERS).forEach(function (p) { PEOPLE[p.id] = p; });
@@ -165,8 +200,10 @@
   var state = {
     tasks: {},        // id -> task
     guides: {},       // id -> guide
-    usage: {},        // id -> Muse 계정 사용량 (없으면 기본값 표시)
-    notes: {},        // id -> 외부 AI 비고 메모
+    usage: {},        // id -> AI별 사용량·한도 (5인: haribo·biseo·guknae1·guknae2·guknae3)
+    checks: {},       // id -> 자가 완료 체크 항목
+    notes: {},        // id -> 지원 AI 비고 메모
+    meta: {},         // 보드 기준 시각 등
     filterMember: 'all',
     filterStatus: 'all',
     me: 'haribo',
@@ -203,63 +240,121 @@
   /* ─────────────── 기준 데이터 (2026-12-16 15:25 KST 실전 카드) ───────────────
      '샘플'이 아니라 실제 운영 카드입니다. 복구 버튼을 눌러도 이 6장이 돌아옵니다. */
 
+  /* ─────────────── 기준 데이터 (2026-12-18 23:05 KST 최신 현황) ───────────────
+     3트랙(ajk15 · slwl1260 · 통역관) + 공통/보류 + 자가 체크 19항목 + 사용량 5인.
+     '샘플'이 아니라 실제 운영 카드입니다. 복구 버튼을 누르면 이 기준 데이터로 교체됩니다. */
+
   function seedTasks() {
-    var now = Date.now();
-    var M = 60000;
     return [
       {
-        id: 'live-1216-slwl-biseo', from: 'haribo', to: 'biseo',
-        track: 'slwl1260 블로그 (밑줄쫙)',
-        title: '「밑줄쫙」 밀린 비플레인 글 + 밤 회차(20:10~21:30) 발행',
-        body: '16:00 전까지 PC 크롬 slwl1260 세션 재연결 확인 → 밀려 있는 비플레인 글 먼저 발행하고, 이어 밤 회차 1편(20:10~21:30 지터) 발행.\n· 서식: 소제목 인용구 19pt+Bold · 내 생각·후기 구간은 손글씨체(나눔우리딸손글씨)\n· 발행 15분 뒤 네이버 색인 실측(제목 1위·누락 0) 결과를 카드에 남기기\n· 세션이 풀렸으면 발행 중단하고 즉시 보고',
-        link: 'https://blog.naver.com/slwl1260', status: 'wait',
-        createdAt: now - 28 * M, updatedAt: now - 24 * M
+        id: 'live-1218-ajk15-flu', from: 'haribo', to: 'guknae1',
+        track: 'ajk15 블로그',
+        title: '「어린이 독감 예방접종, 12월 지금 맞아도 늦지 않을까」 발행·노출 실측',
+        body: '18:19 1회 공개 발행 (224521936611) → 검색 노출 실측 완료.\n· 블로그탭 3위 · 통합검색 블로그뷰 4번째\n· 블라이 155,956위(상위 8%) · 준최5급 · 노출 키워드 8개\n· 최근 30건 정상 3건 회복 (독감 글 · 국밥 후기 · 대구박물관) · 붉은 누락 27건은 12-15 이전 글 유지',
+        link: 'https://blog.naver.com/ajk15/224521936611', status: 'done',
+        createdAt: kstTs(2026, 12, 18, 15, 30), updatedAt: kstTs(2026, 12, 18, 19, 46), doneAt: kstTs(2026, 12, 18, 19, 46)
       },
       {
-        id: 'live-1216-meongnyang-guknae1', from: 'haribo', to: 'guknae1',
+        id: 'live-1218-img5', from: 'haribo', to: 'guknae1',
+        track: 'ajk15 블로그',
+        title: 'ajk15 정보성 글 — 이미지 최소 5장 이상 기준 고정',
+        body: '02_블로그_데이터연구소_ajk15.md ②-4 갱신.\n· 공식 1차 자료 실사 + 자체 제작 요약 카드·비교표 + 네이버 지도 캡처를 합쳐 최소 5장 이상 (검색 결과 가로 5칸 멀티 썸네일 기준)\n· 억지 잡이미지 금지 · 카드 하단 출처 여백 확보 · 임시저장 검수 때 원본 100% 풀샷 첨부',
+        link: 'https://drive.google.com/file/d/1Wrhx3ErLhaybx8dLvz5l47GDiJfZ_3gy/view', status: 'done',
+        createdAt: kstTs(2026, 12, 18, 20, 40), updatedAt: kstTs(2026, 12, 18, 21, 46), doneAt: kstTs(2026, 12, 18, 21, 46)
+      },
+      {
+        id: 'live-1218-ep08-handover', from: 'biseo', to: 'guknae1',
         track: '인스타 @jellypapa (멍냥이의 하루)',
-        title: '「멍냥이의 하루」 EP.05 제작·검수·17:00 발행 + 인수인계',
-        body: '17:00 인스타 @jellypapa 릴스 + ajk15 네이버 클립 동시 발행. 국내비서 제작 → 검수 → Publer 공개.\n· 외형 100% 고정(부분 컷 수정 때도 정본 마스터 이미지 동시 투입) · 문·소품 물리 일관성 · 첫 정지컷 트림 · 해요체 행동자막\n· 발행 후 라이브 URL 회신\n· EP.04·05 스토리·소품 내역을 @비서에게 넘겨 내일 10:15부터 국내비서2가 EP.06을 이어가게 한다',
-        link: 'https://www.instagram.com/jellypapa/', status: 'wait',
-        createdAt: now - 22 * M, updatedAt: now - 18 * M
+        title: '멍냥이 EP.08 「치즈의 크리스마스 양말」 기제작분 인계 수령',
+        body: '국내비서2가 오늘 오전 만들어 둔 기제작분을 국내비서 방에 인계 — 보관 완료(중복 제작 금지).\n· 구성: 3D 스틸 cut1~3 + Aria 나레이션 line1~3 + CUT_TABLE.md · subs.ass · assemble.sh (I2V 미생성)\n· 링크: https://gofile.io/d/zmAKmObq (meongnyangi-ep08-20261218-partial.zip, 4.6MB)\n· 12/22~23 한도 회복 후 국내비서가 I2V·조립 → 완성 영상 먼저 정규 님 보고 후 발행',
+        link: 'https://gofile.io/d/zmAKmObq', status: 'done',
+        createdAt: kstTs(2026, 12, 18, 21, 30), updatedAt: kstTs(2026, 12, 18, 22, 23), doneAt: kstTs(2026, 12, 18, 22, 23)
       },
       {
-        id: 'live-1216-yadam-haribo', from: 'user', to: 'haribo',
-        track: '유튜브 조선 야담',
-        title: '「조선 야담」 EP.06 19:00 공개 + 19:05 첫 댓글',
-        body: 'EP.06 「빈 가마의 신부」 19:00 유튜브·틱톡 동시 공개 확인 → 19:05 첫 댓글·고정.\n· 유튜브 youtube.com/shorts/jBgDeW7pdrA · 틱톡 /video/7719140343861562644\n· AI 라벨 ON · 설명란 고지 3줄 확인\n· EP.07(12-17 19:00)·EP.08 예약 유지 / EP.09부터 신규 제작 일시정지',
-        link: 'https://youtube.com/shorts/jBgDeW7pdrA', status: 'wait',
-        createdAt: now - 16 * M, updatedAt: now - 14 * M
+        id: 'live-1218-slwl-rest', from: 'biseo', to: 'guknae2',
+        track: 'slwl1260 블로그 (밑줄쫙)',
+        title: '「밑줄쫙」 휴지기 1일 차 — 발행 0건 · 블라이 30/30 정상',
+        body: '12/18~20 3일 휴지기 1일 차 (발행·수정·예약 0건).\n· 제목 검색 노출 30/30 정상 · 누락 0건 (비공개 2건 제외)\n· 블라이 33,896위(상위 2%) · 준최2급 · 노출 키워드 23개 · 균형 점수 72점\n· 2일 차 09:30 점검 예정 · 12/20 21:00 분석 후 12/21 테스트 1편',
+        link: 'https://blog.naver.com/slwl1260', status: 'done',
+        createdAt: kstTs(2026, 12, 18, 9, 20), updatedAt: kstTs(2026, 12, 18, 9, 36), doneAt: kstTs(2026, 12, 18, 9, 36)
       },
       {
-        id: 'live-1216-challenge-biseo', from: 'biseo', to: 'haribo',
-        track: '운영 · 공통',
-        title: '72시간 무개입 수익 챌린지 (12/16 01:55 ~ 12/19 01:55)',
-        body: '@비서가 혼자 굴리는 72시간 수익 챌린지. 정규 님 손이 가는 루트는 전부 제외.\n· 완료: 크몽 5건 심사 제출(일일 한도 소진) · 고려사이버대 인터뷰 신청\n· 확정: 크몽 #926770 9,000원 유지 / 설문 5건·동국대 AI 실험·패널나우·오베이 제외\n· 현재 확정 수익 0원 — 새 수익이 나면 금액·경로·정산일을 카드에 기록',
+        id: 'live-1218-yuram-guide', from: 'biseo', to: 'guknae2',
+        track: '밑줄쫙 친 하루 (유람이 클립)',
+        title: '유람이 03 정본 대대적 고정 — 6컷 유동 · 4항목 사전 조사 · 실제 크기 고지',
+        body: '03_클립_밑줄쫙친하루_slwl1260.md 정본 고정.\n· 6컷 유동 · 4항목 사전 조사(비서) → 제작(국내비서2) · 전체 제품(화장품 외 생활용품·가전·잡화 포함)\n· 실제 크기 고지 문구 · 3D 화풍 고정 · 화장대 맞은편 침대 구조 · EP.01 v5 나레이션/자막 절대 불변\n· 한도 회복 후 I2V 조립 → 완성 영상 먼저 정규 님 보고 후 업로드',
+        link: 'https://drive.google.com/file/d/1NvGVyPZeXlxY6rtWeAmLdWsEv_yxEPdb/view', status: 'done',
+        createdAt: kstTs(2026, 12, 18, 22, 40), updatedAt: kstTs(2026, 12, 18, 23, 0), doneAt: kstTs(2026, 12, 18, 23, 0)
+      },
+      {
+        id: 'live-1218-yuram-camou', from: 'biseo', to: 'guknae2',
+        track: '밑줄쫙 친 하루 (유람이 클립)',
+        title: '유람이 11:30 탬버린즈 카모 6컷 v3 최종 통과 · 비축 확정',
+        body: 'cut2·3 어두운 돔형 버튼 · 가운데 토출구 · 2단 계단형 뚜껑 · 흰색 크림 · 유람이 얼굴/핑크 핀 일관성 최종 통과.\n· v3 13개 파일 비축 확정 → 12/22~23 한도 회복 후 I2V 조립',
+        link: '', status: 'done',
+        createdAt: kstTs(2026, 12, 18, 13, 50), updatedAt: kstTs(2026, 12, 18, 14, 12), doneAt: kstTs(2026, 12, 18, 14, 12)
+      },
+      {
+        id: 'live-1218-yuram-dokdo', from: 'biseo', to: 'guknae2',
+        track: '밑줄쫙 친 하루 (유람이 클립)',
+        title: '유람이 21:45 라운드랩 1025 독도 토너 200ml — v4 수정 진행 중',
+        body: 'v4 수정 중 — 화풍 고정 · 화장대 맞은편 침대 구조 · 눈매/시선 지시 반영.\n· 6컷 · 하단 실제 크기 고지 문구\n· EP.01 v5 나레이션/자막 절대 불변\n· 12/22~23 한도 회복 후 I2V 조립 → 완성 영상 먼저 정규 님 보고 후 업로드',
         link: '', status: 'doing',
-        createdAt: now - 810 * M, updatedAt: now - 135 * M
+        createdAt: kstTs(2026, 12, 18, 22, 30), updatedAt: kstTs(2026, 12, 18, 23, 1)
       },
       {
-        id: 'live-1216-drive-done', from: 'user', to: 'haribo',
-        track: '드라이브 · 자료실',
-        title: "구글 드라이브 'AI 팀' 13개 폴더 + 마스터 지침서 01~07 구축",
-        body: 'slwl120001@gmail.com 드라이브에 분야별 13개 폴더와 00_지침서 01~07(43종 I2V 촬영기법 포함) 업로드 완료.\n· AI 팀: drive.google.com/drive/folders/1nub3r5h4UZEHxQa04RhWkRSD8kmFfP0U\n· 지침서: drive.google.com/drive/folders/1f7VaoEGPP1TeNsJWtybSUUS1TuZEp_lg\n· 파일 주고받기·백업은 이 드라이브로, 임시 파일은 99_임시_정리대기',
-        link: 'https://drive.google.com/drive/folders/1nub3r5h4UZEHxQa04RhWkRSD8kmFfP0U', status: 'done',
-        createdAt: now - 150 * M, updatedAt: now - 8 * M, doneAt: now - 8 * M
+        id: 'live-1218-designhub', from: 'biseo', to: 'haribo',
+        track: '수익 · 디자인허브 · 크몽',
+        title: '디자인허브 12칸 단일 3D 투명 PNG 제출 — 심사 대기 20/20',
+        body: '오전 거부 12건(세트형 · 객체 미분리)으로 빈 슬롯 12칸에 1파일 1요소 단일 3D 투명 PNG 12종 제출.\n· 신년·설날 6 + 졸업·발렌타인 6\n· 심사 대기 20/20 · 제출 후 최대 10일',
+        link: 'https://designhub.miricanvas.com', status: 'done',
+        createdAt: kstTs(2026, 12, 18, 22, 40), updatedAt: kstTs(2026, 12, 18, 23, 1), doneAt: kstTs(2026, 12, 18, 23, 1)
       },
       {
-        id: 'live-1216-meallab-done', from: 'user', to: 'haribo',
+        id: 'live-1218-meallab', from: 'biseo', to: 'haribo',
         track: '웹앱 식단연구소 (meal-lab)',
-        title: '「식단연구소」 v5.16.0(148종) 배포 + 검색 재제출·모바일 1탭 바',
-        body: '12-16 신규 3종 반영 v5.16.0 / 148종 라이브 배포(validate 42,744항목 0실패).\n· 네이버 재수집 7건 · 구글 사이트맵 재제출 + 색인 10건 요청 · 모바일 1탭 바 적용\n· https://slwl120001-arch.github.io/meal-lab/',
+        title: '식단연구소 154종(v5.18.0) 배포 · 서치콘솔 확인',
+        body: '신규 3종(바지락 콩나물국 · 아욱 수제비 · 전자레인지 어묵탕) 반영 → v5.18.0 · 154종 라이브 배포.\n· validate 0실패 · 사이트맵 재제출 · 레시피 URL 유효성 확인\n· https://slwl120001-arch.github.io/meal-lab/',
         link: 'https://slwl120001-arch.github.io/meal-lab/', status: 'done',
-        createdAt: now - 200 * M, updatedAt: now - 95 * M, doneAt: now - 95 * M
+        createdAt: kstTs(2026, 12, 18, 13, 30), updatedAt: kstTs(2026, 12, 18, 19, 8), doneAt: kstTs(2026, 12, 18, 19, 8)
+      },
+      {
+        id: 'live-1218-yadam-ep08', from: 'user', to: 'haribo',
+        track: '유튜브 조선 야담',
+        title: '「조선 야담」 @neoneun_eottae 채널명 변경 · EP.08 「장독대 밑의 열쇠」 공개 + 첫 댓글 고정',
+        body: '오전 채널명 변경 완료 → 19:00 유튜브·틱톡 동시 공개 · 19:05 첫 댓글 고정.\n· 유튜브 youtube.com/shorts/P_DUqSO1Rns · 틱톡 /video/7719535177554251028\n· EP.09~ 신규 제작 일시정지 · 12/20(일) 성과 분석 후 채널 일괄 정리',
+        link: 'https://youtube.com/shorts/P_DUqSO1Rns', status: 'done',
+        createdAt: kstTs(2026, 12, 18, 9, 0), updatedAt: kstTs(2026, 12, 18, 19, 12), doneAt: kstTs(2026, 12, 18, 19, 12)
+      },
+      {
+        id: 'live-1218-muse-limit', from: 'user', to: 'haribo',
+        track: '운영 · 공통',
+        title: 'Muse 3계정 7일 동영상 한도 소진 — 12/22~23 회복까지 선작업 모드',
+        body: '국내비서 · 국내비서2 · 국내비서3 모두 `Your video limit for the last 7 days has been reached.`\n· 무료 주간 한도 100% 소진 · 재설정 12/22~23 · 국내비서2 추가 토큰 48%(5.2억) 남음\n· 유료 I2V 미진행 — 대본 · 3D 스틸 · 나레이션만 무료 비축\n· 한도 회복 후 완성 영상은 정규 님 먼저 보고 후 업로드',
+        link: '', status: 'doing',
+        createdAt: kstTs(2026, 12, 18, 1, 40), updatedAt: kstTs(2026, 12, 18, 22, 50)
+      },
+      {
+        id: 'live-1218-tongyeok-4', from: 'user', to: 'guknae3',
+        track: '유튜브 통역관',
+        title: '「통역관」 티탄전쟁 4편 「하늘이 뒤집힌 날, 티탄들이 무너졌다」 제작',
+        body: '08_유튜브_통역관 폴더 + 추가사항*.md 전부 열람 완료 · MEMORY.md 반영.\n· @통역관-o3f 그리스·로마 신화 전담\n· Muse 7일 동영상 한도로 대기 → 12/22~23 회복 후 재개',
+        link: '', status: 'doing',
+        createdAt: kstTs(2026, 12, 18, 8, 0), updatedAt: kstTs(2026, 12, 18, 22, 45)
+      },
+      {
+        id: 'live-1218-channels-cleanup', from: 'user', to: 'haribo',
+        track: '공통 · 보류 (조선 야담 · 분쟁파일 · Seoul Pick Lab)',
+        title: '유튜브 채널 정리 — 조선 야담·통역관만 유지 · 12/20(일) 일괄 정리',
+        body: '살아 있는 유튜브는 2개: 「통역관」(@통역관-o3f) · 「조선 야담」(@neoneun_eottae).\n· 분쟁파일(@dispute_file) · Seoul Pick Lab → 동결 (12/20 정리 예정)\n· 완전 삭제보다 동결 유지(채널 연식 보존 · 전화번호 인증 한도 보호)\n· 12/20(일) 조선 야담 성과 분석 후 최종 방향 결정',
+        link: '', status: 'doing',
+        createdAt: kstTs(2026, 12, 18, 14, 45), updatedAt: kstTs(2026, 12, 18, 14, 55)
       }
     ];
   }
 
   function seedGuides() {
-    var now = Date.now();
+    var now = kstTs(2026, 12, 18, 23, 5);
     return [
       {
         id: 'g-00-review', name: '공통 검수 — 2단계', owner: '@하리보 · @비서 → @GPT',
@@ -267,73 +362,225 @@
         rules: [
           '1차 기계·프레임 검수(@하리보·@비서): ffmpeg로 길이·해상도·fps·오디오 실측, 첫 정지컷·관통·문 방향·외형 고정 프레임 확인',
           '2차 대본·자막·훅 텍스트 검수(@GPT): 원본 MP4 통째 업로드 금지, 텍스트만 전달',
-          '기준 미달이면 발행 금지 · 결함은 카드에 한 줄씩'  
+          '기준 미달이면 발행 금지 · 결함은 카드에 한 줄씩 · 한도 회복 후 완성 영상은 정규 님 먼저 보고 후 업로드'
         ], updatedAt: now
       },
       {
-        id: 'g-01-slwl', name: '「밑줄쫙」 블로그 slwl1260', owner: '@국내비서2',
+        id: 'g-01-slwl', name: '「밑줄쫙」 블로그 slwl1260', owner: '@비서 → @국내비서2',
         url: 'https://drive.google.com/file/d/1KBCkCAuciXOdTA96KkKPb3F3FTsq2uvw/view',
         rules: [
-          '하루 3편 + 지터: 08:30~09:20 / 13:10~14:40 / 20:10~21:30',
-          '소제목 인용구 19pt+Bold · 팩트=고딕 / 내 생각=손글씨체 · 1~2문장마다 빈 줄',
-          '단일 제품명 1등 고정 + 대표 카테고리 1페이지 · 발행 15분 뒤 색인 실측'
+          '12/18~20 3일 휴지기 — 발행·예약·수정·삭제 0건 (예약 6건 OFF)',
+          '12/20 21:00 분석 후 12/21 테스트 1편 → 재개 기준: 소제목 인용구 19pt+Bold · 팩트 고딕 / 내 생각 손글씨체 · 1~2문장마다 빈 줄',
+          '최종 검수까지 비서 전담 — 하리보는 보고만 받고 판단'
         ], updatedAt: now
       },
       {
-        id: 'g-02-ajk15', name: '「먹고 노는 데이터연구소」 블로그 ajk15', owner: '@국내비서',
+        id: 'g-02-ajk15', name: '「먹고 노는 데이터연구소」 블로그 ajk15', owner: '@하리보 ↔ @국내비서',
         url: 'https://drive.google.com/file/d/1Wrhx3ErLhaybx8dLvz5l47GDiJfZ_3gy/view',
         rules: [
-          'ajk15 휴지기 중 — 12-17 색인 회복 테스트 후 재개 판단',
-          '구어체 · 짧은 줄바꿈 · 손글씨체 · 가운데 정렬',
-          'AI 생성 이미지·외국인 인물 사진 금지 · 출처 표기, 팩트 위주'
+          '12-18 독감 글(224521936611) 발행·정상 3건 회복 — 블라이 155,956위(상위 8%) · 블로그탭 3위',
+          '정보성 글 이미지 최소 5장 이상 — 공식 실사 + 요약 카드·비교표 + 지도 캡처 · 카드 하단 출처 여백 · 원본 풀샷 검수',
+          '구어체 · 짧은 줄바꿈 · 손글씨체 · 가운데 정렬 · AI 생성 이미지·외국인 인물 사진 금지'
         ], updatedAt: now
       },
       {
-        id: 'g-03-clip', name: '네이버 클립 — 멍냥이의 하루 · 밑줄쫙 친 하루', owner: '@국내비서 · @국내비서2',
-        url: 'https://drive.google.com/file/d/1rVo1RjYl34iTyhB7LxYbCq7no3AobRWe/view',
+        id: 'g-03-yuram', name: '「밑줄쫙 친 하루」 유람이 클립 slwl1260', owner: '@비서 → @국내비서2',
+        url: 'https://drive.google.com/file/d/1NvGVyPZeXlxY6rtWeAmLdWsEv_yxEPdb/view',
         rules: [
-          '인스타와 같은 영상을 ajk15 클립에 동시 게시 · AI 활용·광고 배지 ON',
-          '쇼핑커넥트 상품 태그 + 크리에이터 PICK 고정 댓글',
-          '9:16 · 첫 정지컷 삭제 · 상품 모양 변경 금지'
+          '실제 제품 모티브 — 4항목 사전 조사(비서) → 제작(국내비서2) · 화장품뿐 아니라 전체 제품 적용',
+          '6컷 유동 · 실제 크기 고지 문구 · 3D 화풍 고정 · 화장대 맞은편 침대 구조 · EP.01 v5 나레이션/자막 절대 불변',
+          '한도 회복 후 I2V 조립 → 완성 영상 먼저 정규 님 보고 → 업로드 (임의 업로드 금지)'
         ], updatedAt: now
       },
       {
-        id: 'g-04-yadam', name: '「조선 야담」 유튜브 @neoneun_eottae · 틱톡 @dispute_file', owner: '@하리보 · @비서',
+        id: 'g-08-meongnyang', name: '「멍냥이의 하루」 인스타 @jellypapa + ajk15 클립', owner: '@하리보 ↔ @국내비서',
+        url: 'https://drive.google.com/file/d/19WVFKa5W8rTSV8wTTo2a2smVKN7Cx8hm/view',
+        rules: [
+          '국내비서 제작·클립 업로드(PC 크롬) · 하리보 검수·Publer 인스타 발행',
+          '외형 고정 · 해요체 행동자막 · 문·소품 물리 일관성 · 첫 정지컷 트림',
+          '쇼핑커넥트 주 2회 · 하루 1~2편 유동 축소 · 한도 회복까지 대본·3D 스틸·나레이션 선작업 비축'
+        ], updatedAt: now
+      },
+      {
+        id: 'g-05-meallab', name: '「식단연구소」 웹앱 (meal-lab)', owner: '@하리보 · @비서',
+        url: 'https://drive.google.com/file/d/1q4ygq9WUHgTDIHe5UeYYBHZ8RUAi9zRH/view',
+        rules: [
+          '12-18 v5.18.0 · 154종 라이브 배포 — 신규 3종(바지락 콩나물국·아욱 수제비·전자레인지 어묵탕)',
+          '매일 13:30 건강식·다이어트식 2~3종 추가 → validate 0실패 → 라이브 배포',
+          '서치콘솔 사이트맵 재제출·레시피 유효성 확인'
+        ], updatedAt: now
+      },
+      {
+        id: 'g-04-yadam', name: '「조선 야담」 유튜브 @neoneun_eottae · 틱톡 @dispute_file', owner: '@하리보',
         url: 'https://drive.google.com/file/d/1h-3tx9NZ1PbPTnKqw5anhfM20wVfEAS6/view',
         rules: [
-          'EP.06~08만 19:00 유튜브·틱톡 동시 공개 — EP.09부터 신규 제작 일시정지',
-          '내레이션 컷 자막 O / 배역 대사 컷 자막 X · 첫 1~2초 반전 훅, 19:05 첫 댓글·고정',
-          'I2V 촬영기법 43종(한 컷 무빙 1개) · 첫 정지컷 트림 · 파일 24MB 이하'
+          '채널명 변경 완료 · EP.08 「장독대 밑의 열쇠」 공개 완료(12-18) · EP.09~ 신규 제작 일시정지',
+          '12/20(일) 성과 분석 후 채널 일괄 정리 (분쟁파일·Seoul Pick Lab 동결 포함)',
+          '내레이션 컷 자막 O / 배역 대사 컷 자막 X · 19:05 첫 댓글·고정'
         ], updatedAt: now
       },
       {
-        id: 'g-05-meongnyang', name: '「멍냥이의 하루」 인스타 @jellypapa + 식단연구소 웹앱', owner: '@국내비서 → @국내비서2',
-        url: 'https://drive.google.com/file/d/1a8jritS7Lav4DomfSerwGBwTqtnq_L60/view',
-        rules: [
-          '매일 2편: 11:00·17:00(12-16까지) → 10:15·16:15(12-17부터 국내비서2)',
-          '외형 고정(부분 컷 수정 때도 정본 마스터 동시 투입) · 해요체 행동자막 · 문·소품 물리 일관성',
-          '일상 3~4편 : 상품 1편 · 소품은 펫용품에 걸지지 않고 생활용품·가전·특가 과자까지'
-        ], updatedAt: now
-      },
-      {
-        id: 'g-06-money', name: '수익화 — 체험단 · 디자인허브 · OGQ · 크몽', owner: '@비서',
-        url: 'https://drive.google.com/file/d/1lP033SXd85RCqPiQkjt4FJvIL_gCzIo9/view',
-        rules: [
-          '72시간 무개입 챌린지(12/16~12/19) — 정규 님 손이 가는 루트는 제외',
-          '크몽·디자인허브·OGQ·체험단 진행은 매일 16:30 수익·심사 리포트로 확인',
-          '응꾸(응원봉 꾸미기) 트렌드 반영 — 특정 아이돌 로고·이름은 쓰지 않는다'
-        ], updatedAt: now
-      },
-      {
-        id: 'g-07-tongyeok', name: '「통역관」 유튜브 (그리스·로마 신화)', owner: '@국내비서3 (+정규 님 직접)',
+        id: 'g-07-tongyeok', name: '「통역관」 유튜브 @통역관-o3f (그리스·로마 신화)', owner: '@국내비서3 (+정규 님 직접)',
         url: 'https://drive.google.com/file/d/1ltoIOFVINAlkjovg5X3RsgomQBhGIFHs/view',
         rules: [
-          '기획·제작·업로드는 정규 님이 국내비서3으로 직접 — 우리는 검수·피드백만',
-          '제목·자막·성과 피드백은 하리보가 카드로 건넸다',
-          '영문판 전환은 보류'
+          '기획·제작·업로드는 정규 님이 국내비서3으로 직접 — 국내비서3 트랙 전담',
+          '08_유튜브_통역관 폴더 + 추가사항*.md 전부 열람(캐릭터 계속 추가)',
+          '티탄전쟁 4편 제작 중 — Muse 7일 동영상 한도로 대기 (12/22~23 회복 후 재개)'
+        ], updatedAt: now
+      },
+      {
+        id: 'g-06-money', name: '수익화 — 디자인허브 · 크몽 · OGQ · 체험단', owner: '@비서',
+        url: 'https://drive.google.com/file/d/1lP033SXd85RCqPiQkjt4FJvIL_gCzIo9/view',
+        rules: [
+          '디자인허브 — 12-18 단일 3D 투명 PNG 12종 재제출 · 심사 대기 20/20',
+          '크몽 — 12-18 신규 5종 제출(누적 15/100종 심사 대기) · 일일 한도 5/5 소진',
+          '매일 16:30 수익·심사 리포트 · Rakuten Advertising(Olive Young US) 제외'
+        ], updatedAt: now
+      },
+      {
+        id: 'g-09-dispute', name: '「분쟁파일」 틱톡 @dispute_file — 동결', owner: '@하리보',
+        url: '',
+        rules: [
+          '동결 — 12/20(일) 정리 예정',
+          '채널 삭제 대신 동결 유지(연식 보존 · 전화번호 인증 한도 아낌)',
+          'Seoul Pick Lab(해외 K-뷰티)도 같이 동결 · 12/20 정리'
         ], updatedAt: now
       }
     ];
+  }
+
+  /* ─────────────── ✅ 자가 완료 체크 기본값 (2026-12-18) ─────────────── */
+
+  function seedChecks() {
+    var base = kstTs(2026, 12, 18, 0, 0);
+    var seq = 0;
+    function item(id, who, title, detail, done, atKst, by, evidence) {
+      var c = {
+        id: id, date: '2026-12-18', who: who, title: title, detail: detail || '',
+        evidence: evidence || '', done: !!done, createdAt: base + (seq++),
+        updatedAt: done ? atKst : base
+      };
+      if (done) { c.doneAt = atKst; c.doneBy = by || who; }
+      return c;
+    }
+    return [
+      // ── @하리보 — ajk15 트랙 메인 (총괄·검수·Publer)
+      item('chk-1218-haribo-flu', 'haribo', 'ajk15 독감 예방접종 글(224521936611) 발행·노출 실측',
+        '블로그탭 3위 · 통합검색 블로그뷰 4번째 · 블라이 155,956위(상위 8%) · 정상 3건 회복',
+        true, kstTs(2026, 12, 18, 19, 46), 'haribo', 'https://blog.naver.com/ajk15/224521936611'),
+      item('chk-1218-haribo-img5', 'haribo', '이미지 최소 5장 이상 기준 고정',
+        '공식 실사 + 요약 카드·비교표 + 지도 캡처 · 카드 하단 출처 여백 · 원본 풀샷 검수 유지',
+        true, kstTs(2026, 12, 18, 21, 46), 'haribo', 'https://drive.google.com/file/d/1Wrhx3ErLhaybx8dLvz5l47GDiJfZ_3gy/view'),
+      item('chk-1218-haribo-ep08', 'haribo', '멍냥이 EP.08 「치즈의 크리스마스 양말」 기제작분 인계 수령',
+        '스틸 3 + Aria 나레이션 3 (I2V 미생성) · 국내비서 보관 · 한도 회복 후 이어서 I2V',
+        true, kstTs(2026, 12, 18, 22, 23), 'haribo', 'https://gofile.io/d/zmAKmObq'),
+      item('chk-1218-haribo-yadam', 'haribo', '「조선 야담」 채널명 변경 · EP.08 「장독대 밑의 열쇠」 공개 + 첫 댓글 고정',
+        '19:00 유튜브·틱톡 동시 공개 · 19:05 첫 댓글 고정 · EP.09~ 일시정지',
+        true, kstTs(2026, 12, 18, 19, 12), 'haribo', 'https://youtube.com/shorts/P_DUqSO1Rns'),
+      item('chk-1218-haribo-channels', 'haribo', '유튜브 채널 정리 기준 확정',
+        '조선 야담·통역관만 유지 / 분쟁파일·Seoul Pick Lab 동결 → 12/20(일) 분석 후 일괄 정리',
+        true, kstTs(2026, 12, 18, 22, 45), 'haribo', ''),
+      // ── @비서 — slwl1260 최종 검수 전담 · 업로드
+      item('chk-1218-biseo-blai', 'biseo', '밑줄쫙 휴지기 1일 차 블라이 실측',
+        '30/30 정상 · 누락 0건(비공개 2건 제외) · 33,896위(상위 2%) · 준최2급 · 노출 키워드 23개 · 무단 발행 0건',
+        true, kstTs(2026, 12, 18, 9, 36), 'biseo', 'https://blog.naver.com/slwl1260'),
+      item('chk-1218-biseo-yuram03', 'biseo', '유람이 03 정본 대대적 고정',
+        '6컷 유동 · 4항목 사전 조사 · 전체 제품 · 실제 크기 고지 · 3D 화풍 고정 · 화장대 맞은편 침대 구조 · EP.01 v5 나레이션/자막 절대 불변',
+        true, kstTs(2026, 12, 18, 23, 0), 'biseo', 'https://drive.google.com/file/d/1NvGVyPZeXlxY6rtWeAmLdWsEv_yxEPdb/view'),
+      item('chk-1218-biseo-designhub', 'biseo', '디자인허브 12칸 단일 3D 투명 PNG 제출',
+        '1파일 1요소 단일 3D 투명 PNG 12종(신년·설날 6 + 졸업·발렌타인 6) → 심사 대기 20/20',
+        true, kstTs(2026, 12, 18, 23, 1), 'biseo', 'https://designhub.miricanvas.com'),
+      item('chk-1218-biseo-meallab', 'biseo', '식단연구소 154종(v5.18.0) 배포 · 서치콘솔 확인',
+        '신규 3종(바지락 콩나물국·아욱 수제비·전자레인지 어묵탕) 반영 · 사이트맵 재제출 · 레시피 유효성 확인',
+        true, kstTs(2026, 12, 18, 19, 8), 'biseo', 'https://slwl120001-arch.github.io/meal-lab/'),
+      item('chk-1218-biseo-dokdo', 'biseo', '유람이 21:45 독도 토너 v4 수정 검수 대기',
+        '라운드랩 1025 독도 토너 200ml · 국내비서2 v4 수정 중 → 회신 시 검수',
+        false, 0, '', ''),
+      // ── @국내비서 — PC 크롬 · ajk15 블로그 + 멍냥이 제작·클립
+      item('chk-1218-g1-flu', 'guknae1', '「어린이 독감 예방접종, 12월 지금 맞아도 늦지 않을까」 발행 (18:19 공개)',
+        'blog.naver.com/ajk15/224521936611 · 검색 노출 실측 완료',
+        true, kstTs(2026, 12, 18, 18, 24), 'guknae1', 'https://blog.naver.com/ajk15/224521936611'),
+      item('chk-1218-g1-img5', 'guknae1', '이미지 최소 5장 이상 기준 적용',
+        '정보성 글 공식 실사 + 요약 카드·비교표 + 지도 캡처 · 카드 하단 출처 여백 · 임시저장 검수 때 원본 풀샷',
+        true, kstTs(2026, 12, 18, 21, 50), 'guknae1', ''),
+      item('chk-1218-g1-ep08', 'guknae1', '멍냥이 EP.08 기제작분 인계 수령·보관',
+        'meongnyangi-ep08-20261218-partial.zip (4.6MB) · MEMORY.md 반영 · 중복 제작 금지',
+        true, kstTs(2026, 12, 18, 22, 35), 'guknae1', 'https://gofile.io/d/zmAKmObq'),
+      // ── @국내비서2 — PC 크롬 · 밑줄쫙 블로그 + 유람이 클립
+      item('chk-1218-g2-yuram03', 'guknae2', '유람이 03 정본 기준 반영',
+        '6컷 유동 · 4항목 사전 조사 · 전체 제품 · 크기 고지 · 3D 화풍 고정 · 화장대 맞은편 침대 구조 · EP.01 v5 나레이션/자막 절대 불변',
+        true, kstTs(2026, 12, 18, 23, 0), 'guknae2', 'https://drive.google.com/file/d/1NvGVyPZeXlxY6rtWeAmLdWsEv_yxEPdb/view'),
+      item('chk-1218-g2-camou', 'guknae2', '유람이 11:30 탬버린즈 카모 6컷 v3 비축 확정',
+        '돔형 버튼·가운데 토출구·2단 계단형 뚜껑·흰색 크림·얼굴/핑크 핀 일관성 최종 통과',
+        true, kstTs(2026, 12, 18, 14, 12), 'haribo', ''),
+      item('chk-1218-g2-ep08', 'guknae2', '멍냥이 EP.08 「치즈의 크리스마스 양말」 기제작분 제작·인계',
+        '3D 스틸 cut1~3 + Aria 나레이션 line1~3 + CUT_TABLE·subs.ass·assemble.sh (I2V 미생성)',
+        true, kstTs(2026, 12, 18, 22, 20), 'biseo', 'https://gofile.io/d/zmAKmObq'),
+      item('chk-1218-g2-dokdo', 'guknae2', '유람이 21:45 독도 토너 v4 수정 진행 중',
+        '라운드랩 1025 독도 토너 200ml · 6컷 · 한도 회복 후 I2V 조립 → 완성 영상 먼저 보고 후 업로드',
+        false, 0, '', ''),
+      // ── @국내비서3 — 통역관 유튜브 전담
+      item('chk-1218-g3-read', 'guknae3', '「통역관」 08_유튜브_통역관 폴더 + 추가사항*.md 전부 열람',
+        '추가사항은 번호별이 아니라 추가사항 전부 열람 · MEMORY.md 반영',
+        true, kstTs(2026, 12, 18, 22, 45), 'user', ''),
+      item('chk-1218-g3-titan', 'guknae3', '「통역관」 티탄전쟁 4편 「하늘이 뒤집힌 날, 티탄들이 무너졌다」 제작',
+        'Muse 7일 동영상 한도로 대기 → 12/22~23 회복 후 재개',
+        false, 0, '', '')
+    ];
+  }
+
+  function seedUsage() {
+    var out = {};
+    var stamp = kstTs(2026, 12, 18, 23, 5);
+    USAGE_ACCOUNTS.forEach(function (d) {
+      out[d.id] = {
+        id: d.id, status: d.status,
+        remaining: (d.remaining === null || d.remaining === undefined) ? -1 : d.remaining,
+        video: d.video || '', videoTone: d.videoTone || 'none',
+        credit: d.credit || '', creditTone: d.creditTone || 'none',
+        daily: d.daily || '', dailyTone: d.dailyTone || 'none',
+        resetAt: d.resetAt || 0, note: d.note || '',
+        updatedAt: stamp, updatedBy: d.updatedBy || 'user'
+      };
+    });
+    return out;
+  }
+
+  // 12-18 기준 데이터로 보드 전체(작업 카드 · 지침서 · 자가 체크 · 사용량)를 교체한다
+  function reseedAll() {
+    var now = Date.now();
+
+    var seedT = seedTasks();
+    var keepT = {};
+    seedT.forEach(function (t) { keepT[t.id] = true; });
+    Object.keys(state.tasks).forEach(function (id) { if (!keepT[id]) { delete state.tasks[id]; dbRemove('tasks/' + id); } });
+    seedT.forEach(function (t) { state.tasks[t.id] = t; dbSet('tasks/' + t.id, t); });
+
+    var seedG = seedGuides();
+    var keepG = {};
+    seedG.forEach(function (g) { keepG[g.id] = true; });
+    Object.keys(state.guides).forEach(function (id) { if (!keepG[id]) { delete state.guides[id]; dbRemove('guides/' + id); } });
+    seedG.forEach(function (g) { state.guides[g.id] = g; dbSet('guides/' + g.id, g); });
+
+    var seedC = seedChecks();
+    var keepC = {};
+    seedC.forEach(function (c) { keepC[c.id] = true; });
+    Object.keys(state.checks).forEach(function (id) { if (!keepC[id]) { delete state.checks[id]; dbRemove('checks/' + id); } });
+    seedC.forEach(function (c) { state.checks[c.id] = c; dbSet('checks/' + c.id, c); });
+
+    var seedU = seedUsage();
+    Object.keys(seedU).forEach(function (id) { state.usage[id] = seedU[id]; dbSet('usage/' + id, seedU[id]); });
+
+    var meta = {
+      ok: true, name: 'AI 팀 작업보드',
+      basis: '2026-12-18 23:05 KST 최신 현황',
+      createdAt: (state.meta && state.meta.createdAt) || now,
+      updatedAt: now
+    };
+    state.meta = meta;
+    dbSet('meta', meta);
+
+    render();
   }
 
   /* ─────────────── 팀 PIN 잠금 · Firebase 동기화 ─────────────── */
@@ -519,7 +766,9 @@
     state.tasks = {};
     state.guides = {};
     state.usage = {};
+    state.checks = {};
     state.notes = {};
+    state.meta = {};
     state.remoteLoaded = false;
     state.lastSync = null;
     state.openHandoff = null;
@@ -555,11 +804,14 @@
     var remoteTasks = (root.tasks && typeof root.tasks === 'object') ? root.tasks : {};
     var remoteGuides = (root.guides && typeof root.guides === 'object') ? root.guides : {};
     var remoteUsage = (root.usage && typeof root.usage === 'object') ? root.usage : {};
+    var remoteChecks = (root.checks && typeof root.checks === 'object') ? root.checks : {};
     var remoteNotes = (root.notes && typeof root.notes === 'object') ? root.notes : {};
     state.tasks = remoteTasks;
     state.guides = remoteGuides;
     state.usage = remoteUsage;
+    state.checks = remoteChecks;
     state.notes = remoteNotes;
+    state.meta = (root.meta && typeof root.meta === 'object') ? root.meta : {};
     state.remoteLoaded = true;
     state.lastSync = Date.now();
     render();
@@ -929,8 +1181,31 @@
         lines.push('');
       });
     }
-    lines.push('※ 처리 후 보드에서 상태를 [진행중] → [검수중] 또는 [완료]로 바꾸고, 결과 링크를 카드에 남겨 주세요.');
-    lines.push('※ 다음 사람에게 넘길 때는 카드의 [↪ 다음 담당자]를 써 주세요.');
+    var whoId = target === 'all' ? null : target;
+    var cl = checksArray().filter(function (c) { return !whoId || c.who === whoId; })
+      .sort(function (a, b) { return (a.who || '').localeCompare(b.who || '') || (a.createdAt || 0) - (b.createdAt || 0); });
+    if (cl.length) {
+      lines.push('■ 오늘 자가 체크 항목 (' + todayYmd() + ') — 마치면 보드에서 내 항목을 직접 체크');
+      cl.forEach(function (c) {
+        lines.push('  [' + (c.done ? '완료' : '미완료') + '] @' + person(c.who).name + ' · ' + (c.title || '') + (c.done && c.doneAt ? ' (' + fmtTime(c.doneAt) + ')' : ''));
+        if (isUrl(c.evidence)) lines.push('       증빙: ' + c.evidence);
+      });
+      lines.push('');
+    }
+    var ul = usageList().filter(function (u) { return !whoId || u.id === whoId; });
+    if (ul.length) {
+      lines.push('■ 사용량 · 한도 현황 (보드 카드 [✏️ 갱신]에서 직접 수정)');
+      ul.forEach(function (u) {
+        var lb = u.labels || {};
+        lines.push('  - ' + u.name + ' [' + USAGE_STATUS[usageStatusKey(u)].label + '] ' + (lb.video || '영상(I2V)') + ': ' + (u.video || '-') +
+          ' / ' + (lb.credit || '토큰·크레딧') + ': ' + (u.credit || '-') + ' / ' + (lb.daily || '일일 조회') + ': ' + (u.daily || '-'));
+        if (u.note) lines.push('       비고: ' + u.note);
+      });
+      lines.push('');
+    }
+    lines.push('※ 처리 후 보드에서 ① 상태를 [진행중] → [검수중] 또는 [완료]로 바꾸고 결과 링크를 카드에 남기고,');
+    lines.push('   ② ✅ 자가 완료 체크에서 내 항목을 누르고(완료 시각·체크한 이름 자동 기록), ③ 🔋 사용량·한도 카드의 [✏️ 갱신]으로 남은 한도·토큰을 적어 주세요.');
+    lines.push('※ 다음 사람에게 넘길 때는 카드의 [↪ 다음 담당자]를 써 주세요. (보드를 못 여는 AI는 하리보·비서가 대신 체크합니다)');
     $('pasteBox').value = lines.join('\n');
   }
 
@@ -956,10 +1231,12 @@
     }
   }
 
-  /* ─────────────── 🔋 사용량 현황판 — 렌더 · 갱신 ─────────────── */
+  /* ─────────────── 🔋 AI 사용량 · 한도 — 렌더 · 갱신 (5인 · 3줄 지표) ─────────────── */
 
   var usageEditing = null;   // { id, status }
   var usageTimer = null;
+
+  function toneKey(t) { return (t === 'ok' || t === 'warn' || t === 'limit' || t === 'none') ? t : 'none'; }
 
   // 기본값 위에 Firebase 저장값을 덮어쓴다(저장 안 한 계정은 기본값 그대로)
   function usageList() {
@@ -968,18 +1245,21 @@
       var u = {};
       Object.keys(def).forEach(function (k) { u[k] = def[k]; });
       Object.keys(remote).forEach(function (k) {
-        if (k === 'id' || k === 'name' || k === 'role') return;
-        if (remote[k] !== undefined) u[k] = remote[k];
+        if (k === 'id' || k === 'name' || k === 'role' || k === 'labels') return;
+        if (remote[k] !== undefined && remote[k] !== null) u[k] = remote[k];
       });
       u.id = def.id;
       u.name = def.name;
       u.role = def.role;
+      u.labels = def.labels || { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '일일 조회·한도' };
       return u;
     });
   }
 
   function hasPct(u) {
-    return u.remaining !== null && u.remaining !== undefined && u.remaining !== '' && isFinite(Number(u.remaining));
+    if (u.remaining === null || u.remaining === undefined || u.remaining === '') return false;
+    var n = Number(u.remaining);
+    return isFinite(n) && n >= 0;
   }
 
   function dayTimeLabel(d) {
@@ -1010,17 +1290,35 @@
     return USAGE_STATUS[u.status] ? u.status : 'ok';
   }
 
+  function usageMetricHTML(label, text, tone) {
+    var tk = toneKey(tone);
+    var t = String(text || '').trim();
+    if (!t) return '';
+    return '<li class="um is-' + tk + '">' +
+      '<span class="um-k">' + esc(label) + '</span>' +
+      '<span class="um-v">' + esc(t) + '</span></li>';
+  }
+
+  function displayUpdater(id) {
+    if (!id) return '';
+    return id === 'user' ? '정규 님' : '@' + person(id).name;
+  }
+
   function usageCardHTML(u) {
     var key = usageStatusKey(u);
     var st = USAGE_STATUS[key];
     var pct = hasPct(u) ? Math.max(0, Math.min(100, Math.round(Number(u.remaining)))) : null;
     var ri = resetInfo(u.resetAt);
+    var lb = u.labels || {};
     var toggle = key === 'limit'
       ? '<button class="btn ghost sm" data-act="usage-ok" type="button">↻ 정상</button>'
-      : '<button class="btn ghost sm" data-act="usage-limit" type="button">⛔ 429</button>';
+      : '<button class="btn ghost sm" data-act="usage-limit" type="button">⛔ 한도</button>';
     var note = u.note
       ? '<p class="usage-note">' + esc(u.note) + '</p>'
       : '<p class="usage-note is-empty">비고 없음</p>';
+    var metrics = usageMetricHTML(lb.video || '영상(I2V) 한도', u.video, u.videoTone) +
+      usageMetricHTML(lb.credit || '토큰·크레딧', u.credit, u.creditTone) +
+      usageMetricHTML(lb.daily || '일일 조회·한도', u.daily, u.dailyTone);
 
     return '' +
       '<article class="usage-card is-' + key + '" data-uid="' + esc(u.id) + '">' +
@@ -1032,13 +1330,13 @@
           '<div class="usage-bar"><i style="width:' + (pct === null ? 0 : pct) + '%"></i></div>' +
           '<span class="usage-pct">' + (pct === null ? '잔여 미입력' : pct + '%') + '</span>' +
         '</div>' +
+        '<ul class="usage-metrics">' + (metrics || '<li class="um is-none"><span class="um-v">표시할 한도 정보 없음</span></li>') + '</ul>' +
         '<div class="usage-rows">' +
-          (u.quota ? '<span class="usage-quota">' + esc(u.quota) + '</span>' : '') +
           '<span class="usage-reset' + (ri.past ? ' is-past' : '') + '">' + esc(ri.text) + '</span>' +
         '</div>' +
         note +
         '<div class="usage-foot">' +
-          '<span class="usage-time">' + (u.updatedAt ? fmtTime(u.updatedAt) + ' 갱신' : '기본값') + '</span>' +
+          '<span class="usage-time">' + (u.updatedAt ? fmtTime(u.updatedAt) + ' 갱신' + (u.updatedBy ? ' · ' + displayUpdater(u.updatedBy) : '') : '기본값') + '</span>' +
           toggle +
           '<button class="btn ghost sm" data-act="usage-edit" type="button">✏️ 갱신</button>' +
         '</div>' +
@@ -1122,18 +1420,36 @@
       'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
   }
 
+  function fillToneSelect(sel, tone) {
+    if (!sel) return;
+    sel.innerHTML = ['ok', 'warn', 'limit', 'none'].map(function (k) {
+      return '<option value="' + k + '">' + esc(TONE_LABEL[k]) + '</option>';
+    }).join('');
+    sel.value = toneKey(tone);
+  }
+
   function openUsage(id) {
     var u = usageList().filter(function (x) { return x.id === id; })[0];
     if (!u) return;
     usageEditing = { id: id, status: usageStatusKey(u) };
+    var lb = u.labels || {};
     $('uId').value = id;
     $('uWho').textContent = u.name + ' · ' + (u.role || '') + ' — 고치고 저장하면 모든 기기에 바로 반영됩니다.';
     $('uRemaining').value = hasPct(u) ? String(Math.round(Number(u.remaining))) : '';
-    $('uQuota').value = u.quota || '';
+    $('uVideoLabel').textContent = lb.video || '영상(I2V) 한도';
+    $('uCreditLabel').textContent = lb.credit || '토큰·크레딧';
+    $('uDailyLabel').textContent = lb.daily || '일일 조회·한도';
+    $('uVideo').value = u.video || '';
+    $('uCredit').value = u.credit || '';
+    $('uDaily').value = u.daily || '';
+    fillToneSelect($('uVideoTone'), u.videoTone);
+    fillToneSelect($('uCreditTone'), u.creditTone);
+    fillToneSelect($('uDailyTone'), u.dailyTone);
     $('uReset').value = toLocalInput(u.resetAt);
     $('uNote').value = u.note || '';
+    $('uBy').value = (u.updatedBy && PEOPLE[u.updatedBy]) ? u.updatedBy : state.me;
     $('uHint').textContent = u.updatedAt
-      ? '마지막 갱신 ' + fmtFull(u.updatedAt)
+      ? '마지막 갱신 ' + fmtFull(u.updatedAt) + (u.updatedBy && PEOPLE[u.updatedBy] ? ' · 갱신자 ' + displayUpdater(u.updatedBy) : '')
       : '아직 보드에서 저장한 적이 없는 기본값입니다.';
     paintUsageStatusPick();
     paintPctChips();
@@ -1157,41 +1473,54 @@
     if (usageEditing.status === 'limit' && pct === null) pct = 0;
 
     var resetRaw = $('uReset').value;
-    var resetAt = resetRaw ? new Date(resetRaw).getTime() : null;
+    var resetAt = resetRaw ? new Date(resetRaw).getTime() : 0;
     if (resetRaw && isNaN(resetAt)) { toast('초기화 시각을 다시 확인해 주세요'); return; }
 
+    var by = $('uBy').value || state.me;
     var obj = {
       id: id,
       status: usageEditing.status,
-      remaining: pct,
-      quota: String($('uQuota').value).trim(),
-      resetAt: resetAt,
+      remaining: pct === null ? -1 : pct,
+      video: String($('uVideo').value).trim(),
+      videoTone: toneKey($('uVideoTone').value),
+      credit: String($('uCredit').value).trim(),
+      creditTone: toneKey($('uCreditTone').value),
+      daily: String($('uDaily').value).trim(),
+      dailyTone: toneKey($('uDailyTone').value),
+      resetAt: resetAt || 0,
       note: String($('uNote').value).trim(),
-      updatedAt: Date.now()
+      updatedAt: Date.now(),
+      updatedBy: by
     };
     state.usage[id] = obj;
     dbSet('usage/' + id, obj);
     $('usageModal').hidden = true;
     usageEditing = null;
     renderUsage();
-    toast(def.name + ' 사용량을 저장했습니다');
+    toast(def.name + ' 사용량을 저장했습니다 (' + displayUpdater(by) + ')');
   }
 
-  // 카드의 한 번 탭 — 429 표시 / 정상 복구
+  // 카드의 한 번 탭 — 한도 표시 / 정상 복구
   function quickUsageStatus(id, status) {
     var u = usageList().filter(function (x) { return x.id === id; })[0];
     if (!u) return;
-    var pct = hasPct(u) ? Math.round(Number(u.remaining)) : null;
+    var pct = hasPct(u) ? Math.round(Number(u.remaining)) : -1;
     if (status === 'limit') pct = 0;
-    else if (pct === 0) pct = null;
+    else if (pct === 0) pct = -1;
     var obj = {
       id: id,
       status: status,
       remaining: pct,
-      quota: u.quota || '',
-      resetAt: u.resetAt || nextResetAt(9, 0),
+      video: u.video || '',
+      videoTone: status === 'limit' ? 'limit' : (u.videoTone === 'limit' ? 'ok' : toneKey(u.videoTone)),
+      credit: u.credit || '',
+      creditTone: toneKey(u.creditTone),
+      daily: u.daily || '',
+      dailyTone: toneKey(u.dailyTone),
+      resetAt: u.resetAt || 0,
       note: u.note || '',
-      updatedAt: Date.now()
+      updatedAt: Date.now(),
+      updatedBy: state.me
     };
     state.usage[id] = obj;
     dbSet('usage/' + id, obj);
@@ -1210,9 +1539,184 @@
     }, 30000);
   }
 
+  /* ─────────────── ✅ 자가 완료 체크 — 렌더 · 토글 · 편집 ───────────────
+     담당 AI가 자기 일을 마치면 스스로 체크한다 → 완료 시각 · 체크한 이름 자동 기록.
+     증빙 링크 · 제목 · 상세는 ✏️ 모달에서 고친다. */
+
+  var checkEditingId = null;
+  var checkModalNew = false;
+
+  function todayYmd(ts) {
+    var d = new Date(ts || Date.now());
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
+
+  function checksArray() {
+    return Object.keys(state.checks).map(function (k) { return state.checks[k]; })
+      .filter(function (c) { return c && c.id; });
+  }
+
+  function checksFor(whoId) {
+    return checksArray().filter(function (c) { return c.who === whoId; })
+      .sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+  }
+
+  function checkItemHTML(c) {
+    var p = person(c.who);
+    var evi = isUrl(c.evidence)
+      ? '<a class="cm-evi" href="' + esc(c.evidence) + '" target="_blank" rel="noopener noreferrer">🔗 증빙</a>'
+      : (c.evidence ? '<span class="cm-evi">🔗 ' + esc(c.evidence) + '</span>' : '');
+    var meta = '<span class="cm-by">@' + esc(p.name) + '</span>' +
+      (c.done
+        ? '<span class="cm-done">✓ ' + fmtTime(c.doneAt) + ' 완료</span>' +
+          (c.doneBy && PEOPLE[c.doneBy] ? '<span>체크 ' + displayUpdater(c.doneBy) + '</span>' : '')
+        : '<span>미완료</span>') +
+      evi;
+    return '<li class="check-item' + (c.done ? ' is-done' : '') + '" data-cid="' + esc(c.id) + '">' +
+      '<button class="check-box" data-act="check-toggle" type="button" role="checkbox" aria-checked="' + (c.done ? 'true' : 'false') + '" aria-label="' + esc(c.title || '할 일') + ' 완료 체크">' + (c.done ? '✓' : '') + '</button>' +
+      '<div class="check-main">' +
+        '<p class="check-title">' + esc(c.title || '') + '</p>' +
+        (c.detail ? '<p class="check-detail">' + esc(c.detail) + '</p>' : '') +
+        '<div class="check-meta">' + meta + '</div>' +
+      '</div>' +
+      '<button class="check-edit" data-act="check-edit" type="button" aria-label="항목 수정">✏️</button>' +
+    '</li>';
+  }
+
+  function renderChecks() {
+    var grid = document.getElementById('checkGrid');
+    if (!grid) return;
+    var all = checksArray();
+    var sum = document.getElementById('checkSum');
+    var upd = document.getElementById('checkUpdated');
+    var dEl = document.getElementById('checkDate');
+    if (dEl) dEl.textContent = todayYmd();
+    if (!state.remoteLoaded) {
+      grid.innerHTML = '<div class="empty"><b>자가 체크 항목을 불러오는 중…</b></div>';
+      return;
+    }
+    var doneN = all.filter(function (c) { return c.done; }).length;
+    if (sum) {
+      sum.textContent = '완료 ' + doneN + ' / ' + all.length;
+      sum.className = 'check-sum' + (all.length && doneN === all.length ? ' is-all' : '');
+    }
+    if (upd) {
+      var last = 0;
+      all.forEach(function (c) { if (c.updatedAt && c.updatedAt > last) last = c.updatedAt; });
+      upd.textContent = last ? '최근 체크 ' + fmtTime(last) : '기본값 · 체크 전';
+    }
+    var core = ['haribo', 'biseo', 'guknae1', 'guknae2', 'guknae3'];
+    var whoIds = core.slice();
+    all.forEach(function (c) { if (whoIds.indexOf(c.who) === -1) whoIds.push(c.who); });
+
+    var html = whoIds.map(function (id) {
+      var list = checksFor(id);
+      if (!list.length && core.indexOf(id) === -1) return '';
+      var p = person(id);
+      var dn = list.filter(function (c) { return c.done; }).length;
+      var mine = (state.me === id);
+      return '<article class="check-card' + (list.length && dn === list.length ? ' is-all-done' : '') + (mine ? ' is-mine' : '') + '" data-who="' + esc(id) + '">' +
+        '<div class="check-card-head"><b>@' + esc(p.name) + (mine ? ' ⭐' : '') + '</b><span class="cc-role">' + esc(p.role || '') + '</span>' +
+        '<span class="cc-count">' + dn + '/' + list.length + ' 완료</span></div>' +
+        (list.length
+          ? '<ul class="check-list">' + list.map(checkItemHTML).join('') + '</ul>'
+          : '<p class="check-empty">오늘 등록된 항목이 없습니다 — ＋ 오늘 할 일 추가로 올려 주세요.</p>') +
+        '</article>';
+    }).join('');
+    grid.innerHTML = html || '<div class="empty"><b>오늘 등록된 자가 체크 항목이 없습니다</b>＋ 오늘 할 일 추가로 올려 주세요.</div>';
+  }
+
+  function toggleCheck(id) {
+    var c = state.checks[id];
+    if (!c) return;
+    c.done = !c.done;
+    if (c.done) { c.doneAt = Date.now(); c.doneBy = state.me; }
+    else { delete c.doneAt; delete c.doneBy; }
+    c.updatedAt = Date.now();
+    dbSet('checks/' + id, c);
+    renderChecks();
+    toast(c.done
+      ? '@' + person(c.who).name + ' 완료 체크 — ' + displayUpdater(state.me) + ' · ' + fmtTime(c.doneAt)
+      : '@' + person(c.who).name + ' 완료 체크를 해제했습니다');
+  }
+
+  function openCheck(c) {
+    checkModalNew = !c;
+    checkEditingId = c ? c.id : null;
+    $('cId').value = c ? c.id : '';
+    $('cWho').value = c ? c.who : (state.me === 'user' ? 'haribo' : state.me);
+    $('cTitle').value = c ? (c.title || '') : '';
+    $('cDetail').value = c ? (c.detail || '') : '';
+    $('cEvidence').value = c ? (c.evidence || '') : '';
+    $('cDone').checked = c ? !!c.done : false;
+    $('checkModalTitle').textContent = c ? '✏️ 자가 체크 항목 수정' : '✅ 오늘 할 일 추가';
+    $('btnCheckDelete').hidden = !c;
+    $('cHint').textContent = c
+      ? ((c.done ? '완료 ' + fmtTime(c.doneAt) + (c.doneBy && PEOPLE[c.doneBy] ? ' · 체크 ' + displayUpdater(c.doneBy) : '') : '미완료') + (c.updatedAt ? ' · 갱신 ' + fmtFull(c.updatedAt) : ''))
+      : '담당 AI를 고르고 오늘 할 일을 적으면 보드에 바로 올라갑니다.';
+    $('checkModal').hidden = false;
+  }
+
+  function saveCheck() {
+    var who = $('cWho').value;
+    var title = $('cTitle').value.trim();
+    var detail = $('cDetail').value.trim();
+    var evidence = $('cEvidence').value.trim();
+    var done = $('cDone').checked;
+    if (!who) { toast('담당 AI를 골라 주세요'); $('cWho').focus(); return; }
+    if (!title) { toast('오늘 할 일을 적어 주세요'); $('cTitle').focus(); return; }
+    if (evidence && !isUrl(evidence)) { toast('증빙 링크는 https:// 로 시작해야 합니다'); $('cEvidence').focus(); return; }
+
+    var c = checkEditingId ? state.checks[checkEditingId] : null;
+    var now = Date.now();
+    if (!c) {
+      c = { id: 'chk' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date: todayYmd(now), createdAt: now };
+    }
+    var wasDone = !!c.done;
+    c.who = who;
+    c.title = title;
+    c.detail = detail;
+    c.evidence = evidence;
+    c.done = done;
+    if (done) {
+      if (!wasDone || !c.doneAt) { c.doneAt = now; c.doneBy = state.me; }
+    } else {
+      delete c.doneAt; delete c.doneBy;
+    }
+    c.updatedAt = now;
+    state.checks[c.id] = c;
+    dbSet('checks/' + c.id, c);
+    $('checkModal').hidden = true;
+    checkEditingId = null;
+    renderChecks();
+    toast(checkModalNew ? '오늘 할 일을 추가했습니다' : '자가 체크 항목을 저장했습니다');
+  }
+
+  function deleteCheck() {
+    if (!checkEditingId) return;
+    var c = state.checks[checkEditingId];
+    if (!c) { $('checkModal').hidden = true; return; }
+    var delId = checkEditingId;
+    askConfirm('자가 체크 항목 삭제', '「' + (c.title || '이 항목') + '」을(를) 삭제합니다. 되돌릴 수 없습니다.').then(function (ok) {
+      if (!ok) return;
+      delete state.checks[delId];
+      dbRemove('checks/' + delId);
+      $('checkModal').hidden = true;
+      checkEditingId = null;
+      renderChecks();
+      toast('삭제했습니다');
+    });
+  }
+
+  function closeCheckModal() {
+    $('checkModal').hidden = true;
+    checkEditingId = null;
+  }
+
   function render() {
     renderUsage();
     renderUsageMemos();
+    renderChecks();
     renderStats();
     renderChips();
     renderTasks();
@@ -1284,6 +1788,7 @@
     lines.push('■ 마치면');
     lines.push('보드(' + BOARD_URL + ')에서 이 카드를 결과 링크와 함께 [검수중] 또는 [완료]로 바꾸고,');
     lines.push('다음 담당자에게 넘겨 주세요.');
+    lines.push('그리고 ✅ 자가 완료 체크에서 내 항목을 눌러 완료를 체크하고, 🔋 AI 사용량·한도 카드의 [✏️ 갱신]으로 남은 한도·토큰을 적어 주세요.');
     return lines.join('\n');
   }
 
@@ -1311,6 +1816,11 @@
 
     $('eFrom').innerHTML = fromOpts;
     $('eTo').innerHTML = toOpts;
+
+    $('cWho').innerHTML = toOpts;
+    $('uBy').innerHTML = [USER].concat(MEMBERS).map(function (p) {
+      return '<option value="' + p.id + '">' + esc(p.name) + (p.id === 'user' ? ' (본인)' : ' · ' + esc(p.role)) + '</option>';
+    }).join('');
   }
 
   function bind() {
@@ -1458,6 +1968,22 @@
       else if (act === 'usage-ok') quickUsageStatus(id, 'ok');
       else if (act === 'usage-limit') quickUsageStatus(id, 'limit');
     });
+    // ✅ 자가 완료 체크
+    $('checkGrid').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-act]');
+      var item = e.target.closest('.check-item');
+      if (!btn || !item) return;
+      var cid = item.getAttribute('data-cid');
+      var act = btn.getAttribute('data-act');
+      if (act === 'check-toggle') toggleCheck(cid);
+      else if (act === 'check-edit') { var cc = state.checks[cid]; if (cc) openCheck(cc); }
+    });
+    $('btnAddCheck').addEventListener('click', function () { openCheck(null); });
+    $('btnCheckClose').addEventListener('click', closeCheckModal);
+    $('btnCheckCancel').addEventListener('click', closeCheckModal);
+    $('btnCheckSave').addEventListener('click', saveCheck);
+    $('btnCheckDelete').addEventListener('click', deleteCheck);
+
     $('usageMemoList').addEventListener('change', function (e) {
       var inp = e.target.closest('[data-memo]');
       if (!inp) return;
@@ -1500,21 +2026,10 @@
       toast('내 이름을 ' + person(state.me).name + '(으)로 바꿨습니다');
     });
     $('btnReseed').addEventListener('click', function () {
-      askConfirm('12-16 카드 복구', '12-16(수) 15:25 기준 실전 카드 6장을 다시 올립니다. 같은 카드는 지금 상태·시각을 유지한 채 내용만 최신으로 덮어씁니다.').then(function (ok) {
+      askConfirm('12-18 최신 데이터로 복구', '12-18(금) 23:05 KST 기준 작업 카드 13장 · 지침서 10장 · 자가 체크 19항목 · 사용량 5인으로 보드를 교체합니다. 이전 작업 카드·자가 체크 항목은 지워지고 12-18 기준 데이터로 덮어씁니다.').then(function (ok) {
         if (!ok) return;
-        seedTasks().forEach(function (t) {
-          var exist = state.tasks[t.id];
-          state.tasks[t.id] = exist ? Object.assign({}, t, { status: exist.status, updatedAt: exist.updatedAt }) : t;
-          dbSet('tasks/' + t.id, state.tasks[t.id]);
-        });
-        if (Object.keys(state.guides).length === 0) {
-          seedGuides().forEach(function (g) {
-            state.guides[g.id] = g;
-            dbSet('guides/' + g.id, g);
-          });
-        }
-        render();
-        toast('12-16 카드를 복구했습니다');
+        reseedAll();
+        toast('12-18 최신 데이터로 복구했습니다');
       });
     });
     $('btnWipe').addEventListener('click', function () {
@@ -1538,9 +2053,12 @@
     $('btnConfirmCancel').addEventListener('click', function () { closeConfirm(false); });
 
     // 모달 바깥 클릭
-    ['settingsModal', 'editModal', 'usageModal'].forEach(function (id) {
+    ['settingsModal', 'editModal', 'usageModal', 'checkModal'].forEach(function (id) {
       $(id).addEventListener('click', function (e) {
-        if (e.target === $(id)) { $(id).hidden = true; if (id === 'usageModal') usageEditing = null; }
+        if (e.target !== $(id)) return;
+        $(id).hidden = true;
+        if (id === 'usageModal') usageEditing = null;
+        if (id === 'checkModal') checkEditingId = null;
       });
     });
   }
@@ -1555,10 +2073,12 @@
       var sm = document.getElementById('settingsModal');
       var em = document.getElementById('editModal');
       var um = document.getElementById('usageModal');
+      var chm = document.getElementById('checkModal');
       if (cm && !cm.hidden) { closeConfirm(false); return; }
       if (sm && !sm.hidden) { sm.hidden = true; return; }
       if (em && !em.hidden) { em.hidden = true; return; }
-      if (um && !um.hidden) { um.hidden = true; usageEditing = null; }
+      if (um && !um.hidden) { um.hidden = true; usageEditing = null; return; }
+      if (chm && !chm.hidden) { chm.hidden = true; checkEditingId = null; }
     });
   }
 
@@ -1645,6 +2165,8 @@
     counts: counts,
     tasks: function () { return taskListArray(); },
     usage: usageList,
+    checks: checksArray,
+    seeds: function () { return { tasks: seedTasks(), guides: seedGuides(), checks: seedChecks(), usage: seedUsage() }; },
     state: state
   };
 })();

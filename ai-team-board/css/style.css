@@ -1064,6 +1064,9 @@ select.input {
   gap: 8px;
   margin-top: 9px;
 }
+@media (max-width: 980px) {
+  .usage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 
 .usage-card {
   border: 1px solid var(--line);
@@ -1240,46 +1243,148 @@ select.input {
 .modal-body.form .modal-desc { overflow-wrap: anywhere; }
 .modal-body.form .btn-row .btn { min-width: 0; }
 
-/* 좁은 화면 — 사용량 카드를 한 줄짜리 컴팩트 행으로 */@media (max-width: 700px) {
+/* ── 3줄 지표 (영상(I2V) / 토큰·크레딧 / 일일 조회·한도) ── */
+.usage-metrics { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+.usage-metrics li { display: flex; align-items: baseline; gap: 6px; font-size: 11px; line-height: 1.4; min-width: 0; }
+.usage-metrics .um-k {
+  flex: 0 0 auto; font-size: 10px; font-weight: 800; color: var(--ink-2);
+  background: #f1f3f8; border-radius: 5px; padding: 1px 5px; white-space: nowrap;
+}
+.usage-metrics .um-v { min-width: 0; color: var(--ink-2); overflow-wrap: anywhere; }
+.usage-metrics li.is-limit .um-v { color: #a32a2a; font-weight: 700; }
+.usage-metrics li.is-warn .um-v { color: #8a5a00; font-weight: 700; }
+.usage-metrics li.is-ok .um-v { color: #1b6b34; }
+.usage-metrics li.is-limit .um-k { background: #fdecec; color: #a32a2a; }
+.usage-metrics li.is-warn .um-k { background: var(--wait-bg); color: #8a5a00; }
+.usage-metrics li.is-none .um-k { background: #f4f5f8; color: var(--muted); }
+.usage-metrics li.is-none .um-v { color: var(--muted); }
+.usage-rows { margin-top: 1px; }
+.usage-time { white-space: normal; }
+
+/* 하단 사용량 모달 — 지표 입력 줄 */
+.metric-edit { display: grid; grid-template-columns: minmax(0, 1fr) 88px; gap: 6px; }
+.metric-edit .tone-select { padding-right: 24px; font-size: 12.5px; background-position: right 8px center; }
+.tone-select[data-tone="none"] { color: var(--muted); }
+.modal-body.form .pct-row .input { flex: 0 0 auto; }
+
+/* ═══════════════════════════════════════════════════════════
+   ✅ 자가 완료 체크 (지가 일한 거 지가 체크)
+   ═══════════════════════════════════════════════════════════ */
+.check-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 13px 14px 12px;
+  min-width: 0;
+}
+.check-head { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+.check-head .panel-title { font-size: 15px; }
+.check-sum {
+  font-size: 11px; font-weight: 800; color: var(--ink-2);
+  background: #f2f4f8; border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+}
+.check-sum.is-all { color: #1b6b34; background: var(--done-bg); }
+.check-updated { font-size: 10.5px; color: var(--muted); white-space: nowrap; margin-left: auto; }
+.check-head .btn { height: 30px; font-size: 11.5px; padding: 0 9px; border-radius: 8px; }
+
+.check-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 9px; }
+@media (min-width: 880px) { .check-grid { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+.check-card {
+  border: 1px solid var(--line);
+  border-top: 3px solid #c9ced9;
+  border-radius: 12px;
+  background: #fff;
+  padding: 9px 10px 8px;
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.check-card.is-all-done { border-top-color: #46b06a; background: #fcfffc; }
+.check-card.is-mine { box-shadow: 0 0 0 2px rgba(31, 95, 208, .14); }
+.check-card-head { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.check-card-head b { font-size: 13.5px; font-weight: 800; white-space: nowrap; }
+.check-card-head .cc-role {
+  font-size: 10.5px; color: var(--muted); min-width: 0;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.check-card-head .cc-count {
+  margin-left: auto; flex: 0 0 auto; font-size: 10.5px; font-weight: 800;
+  color: var(--ink-2); background: #f2f4f8; border-radius: 999px; padding: 1px 7px; white-space: nowrap;
+}
+.check-card.is-all-done .cc-count { color: #1b6b34; background: var(--done-bg); }
+
+.check-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 7px;
+  padding: 6px 7px; border: 1px solid var(--line-2); border-radius: 9px;
+  background: #fbfcfe; min-width: 0;
+}
+.check-item.is-done { background: #f6fbf7; border-color: var(--done-line); }
+.check-box {
+  flex: 0 0 auto; width: 22px; height: 22px; margin-top: 1px;
+  border-radius: 7px; border: 1.5px solid #b9c0cd; background: #fff;
+  display: grid; place-items: center; font-size: 13px; font-weight: 900;
+  color: transparent; cursor: pointer; padding: 0;
+}
+.check-box:hover { border-color: var(--accent); }
+.check-item.is-done .check-box { background: #2e8f4e; border-color: #2e8f4e; color: #fff; }
+.check-main { min-width: 0; flex: 1 1 auto; display: grid; gap: 2px; }
+.check-title { font-size: 12.5px; font-weight: 700; color: var(--ink); line-height: 1.4; overflow-wrap: anywhere; }
+.check-item.is-done .check-title { color: var(--ink-2); }
+.check-detail { font-size: 11px; color: var(--muted); line-height: 1.45; overflow-wrap: anywhere; }
+.check-meta { display: flex; flex-wrap: wrap; gap: 2px 6px; font-size: 10.5px; color: var(--muted); align-items: center; }
+.check-meta .cm-by { font-weight: 700; color: var(--ink-2); }
+.check-meta .cm-done { color: #1b6b34; font-weight: 700; }
+.check-meta .cm-evi { color: var(--accent); text-decoration: none; font-weight: 700; }
+.check-meta a.cm-evi:hover { text-decoration: underline; }
+.check-edit {
+  flex: 0 0 auto; border: 0; background: none; cursor: pointer;
+  font-size: 12px; padding: 2px 3px; border-radius: 5px; color: #8a92a3;
+}
+.check-edit:hover { background: #eef1f7; color: var(--ink); }
+.check-empty { font-size: 11.5px; color: var(--muted); padding: 4px 2px; }
+
+.field-check { display: flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+.field-check input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+.basis { font-variant-numeric: tabular-nums; }
+
+/* 좁은 화면 — 사용량 카드는 세로로, 지표·비고 모두 노출 */
+@media (max-width: 700px) {
   .usage-panel { padding: 11px 12px 10px; }
   .usage-panel .panel-sub { display: none; }
   .usage-head { gap: 6px; }
   .usage-head .panel-title { font-size: 14px; }
   .usage-updated { font-size: 10px; }
 
-  .usage-grid { grid-template-columns: 1fr; gap: 5px; margin-top: 8px; }
-  .usage-card {
-    padding: 7px 9px 8px;
-    gap: 4px 8px;
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-areas:
-      "who badge edit"
-      "gauge gauge gauge"
-      "rows rows rows";
-    align-items: center;
-  }
-  .usage-top { display: contents; }
-  .usage-who { grid-area: who; display: flex; align-items: baseline; gap: 5px; min-width: 0; }
-  .usage-who b { font-size: 13px; }
+  .usage-grid { grid-template-columns: 1fr; gap: 6px; margin-top: 8px; }
+  .usage-card { padding: 8px 9px; gap: 5px; }
   .usage-who span { display: none; }
-  .usage-badge { grid-area: badge; font-size: 10px; }
-  .usage-gauge { grid-area: gauge; gap: 6px; }
+  .usage-who b { font-size: 13px; }
+  .usage-gauge { gap: 6px; }
   .usage-bar { height: 7px; }
   .usage-pct { min-width: 0; font-size: 11.5px; }
-  .usage-gauge.is-empty .usage-pct { font-size: 10.5px; }
-  .usage-rows { grid-area: rows; display: flex; flex-wrap: wrap; gap: 1px 8px; font-size: 10.5px; }
-  .usage-quota { display: none; }
-  .usage-note { display: none; }
-  .usage-foot { grid-area: edit; padding: 0; border: 0; gap: 4px; flex-wrap: nowrap; }
-  .usage-foot .usage-time { display: none; }
-  .usage-foot .btn { height: 24px; font-size: 10.5px; padding: 0 6px; border-radius: 6px; }
+  .usage-metrics li { font-size: 10.5px; }
+  .usage-note { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .usage-foot { padding-top: 5px; gap: 4px; flex-wrap: wrap; }
+  .usage-foot .btn { height: 26px; font-size: 10.5px; padding: 0 7px; border-radius: 7px; }
 
   .usage-memo-list { grid-template-columns: 1fr; gap: 6px; }
   .usage-memo-hint { display: none; }
+
+  .check-panel { padding: 11px 12px 10px; }
+  .check-panel .panel-sub { display: none; }
+  .check-head { gap: 6px; }
+  .check-head .panel-title { font-size: 14px; }
+  .check-card-head .cc-role { display: none; }
+  .check-title { font-size: 12.5px; }
 }
 @media (max-width: 420px) {
   .usage-panel { padding: 10px 10px 9px; }
-  .usage-card { padding: 7px 8px; }
+  .usage-card { padding: 8px 8px; }
   .usage-who b { font-size: 12.5px; }
   .stpick { height: 34px; font-size: 11px; padding: 0 2px; }
+  .metric-edit { grid-template-columns: minmax(0, 1fr) 78px; }
 }
