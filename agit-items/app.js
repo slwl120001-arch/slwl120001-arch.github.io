@@ -5,6 +5,12 @@
   const DATA_URL = 'data/items.json';
   const SEOUL_TZ = 'Asia/Seoul';
   const DAY_MS = 86400000;
+  const WISHLIST_KEY = 'agit-items.wishlist.v1';
+
+  // 마감 임박 가로 슬라이드: D-0~D-3 우선, 최소 6건·최대 8건
+  const URGENT_WITHIN_DAYS = 3;
+  const URGENT_MIN = 6;
+  const URGENT_MAX = 8;
 
   // 계절 필터 (바텀시트) — data/items.schema.json 의 season enum 과 동기화
   const SEASONS = ['전체', '봄', '여름', '가을', '겨울', '사계절'];
@@ -37,7 +43,18 @@
   };
   const DEFAULT_ICON = '🛍️';
 
-  // 정렬 옵션 (탭별). 기본값: 전체=추천(공구 마감임박+육아템 인기), 공구=마감임박순, 육아템=인기순.
+  // 구매처 칩 자동 추론 (source 명시값 우선 → url 도메인 → brand → affiliate)
+  const SOURCE_KEY_BY_LABEL = {
+    '쿠팡': 'coupang',
+    '네이버': 'naver',
+    '키디키디': 'kidikidi',
+    '오늘의집': 'ohou',
+    '베베누보': 'bebenuvo',
+    '아이디어스': 'idus',
+    '공식몰': 'official',
+  };
+
+  // 정렬 옵션 (탭별). 기본값: 전체=추천(제휴 상품 우선 + 공구 마감임박 + 육아템 인기), 공구=마감임박순, 육아템=인기순.
   const SORT_OPTIONS = {
     all: [
       { value: 'default', label: '추천순' },
@@ -69,6 +86,8 @@
   const CTA_LABEL = { groupbuy: '공구 보러가기', item: '상세 보기' };
   const CTA_ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13"/><path d="m12 5 7 7-7 7"/></svg>';
   const CLEAR_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg>';
+  const ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.4-4.5-7.4-10.1A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.4 2.5c0 5.6-7.4 10.1-7.4 10.1Z"/></svg>';
+  const ICON_SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5.2" r="2.4"/><circle cx="6" cy="12" r="2.4"/><circle cx="18" cy="18.8" r="2.4"/><path d="m8.1 10.8 7.8-4.4M8.1 13.2l7.8 4.4"/></svg>';
 
   const state = {
     tab: 'all',
@@ -79,10 +98,14 @@
     today: getSeoulToday(),
     items: [],
     loadState: 'loading', // loading | ready | error
+    onlyWish: false,
+    wish: new Set(),
+    urgent: [],
   };
 
   // 바텀시트에서 편집 중인 임시 선택 (적용하기를 눌러야 state에 반영)
   let draft = { season: '전체', category: '전체' };
+  let toastTimer = null;
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
@@ -161,6 +184,9 @@
 
   function normalizeAffiliate(raw) {
     if (!raw) return null;
+    if (raw === true) {
+      return { network: 'other', disclosure: AFFILIATE_DISCLOSURE.other };
+    }
     if (typeof raw === 'string') {
       const network = Object.prototype.hasOwnProperty.call(AFFILIATE_DISCLOSURE, raw) ? raw : 'other';
       return { network, disclosure: AFFILIATE_DISCLOSURE[network] };
@@ -171,6 +197,38 @@
       return { network, disclosure: custom || AFFILIATE_DISCLOSURE[network] };
     }
     return null;
+  }
+
+  // 구매처(판매 채널) 추론 — source 명시값 → url 호스트 → brand → affiliate network → 공식몰
+  function inferSource(rawSource, urlString, brand, affiliate) {
+    const explicit = str(rawSource);
+    if (explicit) {
+      return { key: SOURCE_KEY_BY_LABEL[explicit] || 'official', label: explicit };
+    }
+    let host = '';
+    try {
+      host = new URL(urlString).hostname.toLowerCase();
+    } catch (err) {
+      host = '';
+    }
+    const b = brand.toLowerCase();
+    if (host.includes('coupang')) return { key: 'coupang', label: '쿠팡' };
+    if (host.includes('naver')) return { key: 'naver', label: '네이버' };
+    if (host.includes('kidikidi') || host.includes('elandmall')) return { key: 'kidikidi', label: '키디키디' };
+    if (host.includes('ohou.se')) return { key: 'ohou', label: '오늘의집' };
+    if (host.includes('withnstore')) return { key: 'bebenuvo', label: '베베누보' };
+    if (host.includes('idus')) return { key: 'idus', label: '아이디어스' };
+    if (b.includes('쿠팡')) return { key: 'coupang', label: '쿠팡' };
+    if (b.includes('네이버')) return { key: 'naver', label: '네이버' };
+    if (b.includes('키디키디')) return { key: 'kidikidi', label: '키디키디' };
+    if (b.includes('오늘의집')) return { key: 'ohou', label: '오늘의집' };
+    if (b.includes('베베누보')) return { key: 'bebenuvo', label: '베베누보' };
+    if (b.includes('아이디어스')) return { key: 'idus', label: '아이디어스' };
+    if (affiliate) {
+      if (affiliate.network === 'coupang') return { key: 'coupang', label: '쿠팡' };
+      if (affiliate.network === 'brandconnect' || affiliate.network === 'naver') return { key: 'naver', label: '네이버' };
+    }
+    return { key: 'official', label: '공식몰' };
   }
 
   function normalizeItem(raw, index) {
@@ -210,13 +268,17 @@
       if (!seasonList.includes(s)) seasonList.push(s);
     }
 
+    const brand = str(raw.brand);
+    const affiliate = normalizeAffiliate(raw.affiliate);
+
     const item = {
       _order: index,
       id: str(raw.id) || `item-${index}`,
       type,
       title,
       url,
-      brand: str(raw.brand),
+      brand,
+      source: inferSource(raw.source, url, brand, affiliate),
       category: primaryCategory,
       categories: categoryList,
       seasons: seasonList,
@@ -234,7 +296,7 @@
       popularityNote: str(raw.popularityNote),
       startDate: str(raw.startDate) || null,
       endDate: str(raw.endDate) || null,
-      affiliate: normalizeAffiliate(raw.affiliate),
+      affiliate,
       _badDates: false,
     };
 
@@ -274,6 +336,27 @@
     return { visible: true, code: 'ongoing', days, label: `D-${days} 마감` };
   }
 
+  /* ---------- Wishlist (localStorage) ---------- */
+  function loadWishlist() {
+    try {
+      const raw = window.localStorage.getItem(WISHLIST_KEY);
+      if (!raw) return new Set();
+      const arr = JSON.parse(raw);
+      if (!Array.isArray(arr)) return new Set();
+      return new Set(arr.filter((v) => typeof v === 'string' && v));
+    } catch (err) {
+      return new Set();
+    }
+  }
+
+  function saveWishlist() {
+    try {
+      window.localStorage.setItem(WISHLIST_KEY, JSON.stringify(Array.from(state.wish)));
+    } catch (err) {
+      // 저장소를 쓸 수 없는 환경(사생활 보호 모드 등)에서는 이번 세션 동안만 유지
+    }
+  }
+
   /* ---------- Filtering & sorting ---------- */
   function matchesSeason(item) {
     if (state.season === '전체') return true;
@@ -291,10 +374,14 @@
     const tokens = state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
     if (tokens.length === 0) return true;
     const haystack = [
-      item.title, item.brand, item.categories.join(' '), item.seasons.join(' '),
-      item.ageTag, item.point, item.popularityNote, ...item.keywords,
+      item.title, item.brand, item.source ? item.source.label : '', item.categories.join(' '),
+      item.seasons.join(' '), item.ageTag, item.point, item.popularityNote, ...item.keywords,
     ].join(' ').toLowerCase();
     return tokens.every((t) => haystack.includes(t));
+  }
+
+  function matchesWish(item) {
+    return !state.onlyWish || state.wish.has(item.id);
   }
 
   // Compare numbers with null/undefined last. Returns 0 when both are missing or equal.
@@ -322,8 +409,8 @@
     return comparePopularity(a, b);
   }
 
-  // 전체 탭 추천순: 진행 중 공구(마감임박순) → 상시 육아템(인기순)
-  function defaultOrder(a, b) {
+  // 기본 골격: 진행 중 공구(마감임박순) → 상시 육아템(인기순)
+  function baseOrder(a, b) {
     const ta = a.item.type === 'groupbuy' ? 0 : 1;
     const tb = b.item.type === 'groupbuy' ? 0 : 1;
     if (ta !== tb) return ta - tb;
@@ -331,12 +418,20 @@
     return comparePopularity(a, b);
   }
 
+  // 전체 탭 추천순: 제휴(affiliate) 연결 상품 우선 → 진행 중 공구(마감임박순) → 상시 육아템(인기순)
+  function defaultOrder(a, b) {
+    const fa = a.item.affiliate ? 0 : 1;
+    const fb = b.item.affiliate ? 0 : 1;
+    if (fa !== fb) return fa - fb;
+    return baseOrder(a, b);
+  }
+
   function compareByMetric(a, b, key, dir) {
     const av = a.item[key];
     const bv = b.item[key];
     const aOk = hasNumber(av);
     const bOk = hasNumber(bv);
-    if (!aOk && !bOk) return defaultOrder(a, b);
+    if (!aOk && !bOk) return baseOrder(a, b);
     if (!aOk) return 1;
     if (!bOk) return -1;
     if (av !== bv) return dir === 'asc' ? av - bv : bv - av;
@@ -363,7 +458,8 @@
       const status = computeStatus(item, todayMs);
       if (status.visible) visible.push({ item, status });
     }
-    const afterChipQuery = visible.filter(({ item }) => matchesSeason(item) && matchesCategory(item) && matchesQuery(item));
+    const afterChipQuery = visible.filter(({ item }) =>
+      matchesSeason(item) && matchesCategory(item) && matchesQuery(item) && matchesWish(item));
     const counts = {
       all: afterChipQuery.length,
       groupbuy: afterChipQuery.filter(({ item }) => item.type === 'groupbuy').length,
@@ -376,6 +472,30 @@
       counts,
       entries: sortEntries(tabFiltered, sortKey),
     };
+  }
+
+  // 마감 임박 공구: 진행 중(오늘 포함) 공구 중 D-0~D-3 우선, 부족하면 마감 가까운 순으로 6건까지, 최대 8건
+  function computeUrgent(items, todayMs) {
+    const pool = [];
+    for (const item of items) {
+      if (item.type !== 'groupbuy') continue;
+      const status = computeStatus(item, todayMs);
+      if (!status.visible) continue;
+      if (status.code !== 'today' && status.code !== 'ongoing') continue;
+      pool.push({ item, status });
+    }
+    pool.sort((a, b) => {
+      const c = compareNumbersNullLast(a.status.days, b.status.days, 'asc');
+      return c !== 0 ? c : comparePopularity(a, b);
+    });
+    const soon = pool.filter(({ status }) => status.days <= URGENT_WITHIN_DAYS).slice(0, URGENT_MAX);
+    if (soon.length < URGENT_MIN) {
+      for (const entry of pool) {
+        if (soon.length >= URGENT_MIN) break;
+        if (!soon.includes(entry)) soon.push(entry);
+      }
+    }
+    return soon.slice(0, URGENT_MAX);
   }
 
   /* ---------- DOM builders ---------- */
@@ -412,10 +532,10 @@
     return ph;
   }
 
-  function createImage(item) {
+  function createImage(item, className = 'card__img') {
     if (!item.image) return null;
     const img = document.createElement('img');
-    img.className = 'card__img';
+    img.className = className;
     img.src = item.image;
     img.alt = item.imageAlt || item.title;
     img.loading = 'lazy';
@@ -424,6 +544,23 @@
       img.replaceWith(createPlaceholder(item));
     }, { once: true });
     return img;
+  }
+
+  function makeExternalLink(item, className) {
+    const link = document.createElement('a');
+    link.className = className;
+    link.href = item.url;
+    link.target = '_blank';
+    link.rel = item.affiliate ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+    return link;
+  }
+
+  // 브랜드 표시에서 구매처(키디키디 등) 중복 문구는 떼어내고 칩과 겹치지 않게 한다.
+  function displayBrand(item) {
+    if (!item.brand) return '';
+    const label = item.source ? item.source.label : '';
+    const parts = item.brand.split(/\s*[·|]\s*/).filter(Boolean);
+    return parts.filter((p) => p !== label).join(' · ').trim();
   }
 
   function createStatusBadge(item, status) {
@@ -470,28 +607,73 @@
     return parts.length ? el('p', 'card__stats', parts.join(' · ')) : null;
   }
 
+  function setWishButton(btn, active) {
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-pressed', String(active));
+    btn.setAttribute('aria-label', active ? '찜 해제' : '찜하기');
+    btn.title = active ? '찜 해제' : '찜하기';
+  }
+
   function renderCard({ item, status }) {
     const card = el('article', `card card--${item.type}`);
     card.dataset.id = item.id;
 
     const media = el('div', 'card__media');
-    const img = createImage(item);
-    media.append(img || createPlaceholder(item));
+    const mediaLink = makeExternalLink(item, 'card__media-link');
+    mediaLink.tabIndex = -1;
+    mediaLink.setAttribute('aria-hidden', 'true');
+    mediaLink.append(createImage(item) || createPlaceholder(item));
+    media.append(mediaLink);
 
     const badges = el('div', 'card__badges');
     badges.append(createStatusBadge(item, status));
     media.append(badges);
 
     if (item.category) {
-      const catBadge = el('span', 'card__cat');
-      const extras = item.categories.slice(1);
-      catBadge.textContent = extras.length ? `${item.category} +${extras.length}` : item.category;
+      const catBadge = el('span', 'card__cat', item.category);
       catBadge.title = item.categories.join(' · ');
       media.append(catBadge);
     }
 
+    const tools = el('div', 'card__tools');
+    const wishBtn = el('button', 'card__tool card__wish');
+    wishBtn.type = 'button';
+    wishBtn.dataset.id = item.id;
+    wishBtn.insertAdjacentHTML('beforeend', ICON_HEART);
+    setWishButton(wishBtn, state.wish.has(item.id));
+    wishBtn.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      toggleWish(item.id);
+    });
+    const shareBtn = el('button', 'card__tool card__share');
+    shareBtn.type = 'button';
+    shareBtn.setAttribute('aria-label', '공유 링크 복사');
+    shareBtn.title = '공유';
+    shareBtn.insertAdjacentHTML('beforeend', ICON_SHARE);
+    shareBtn.addEventListener('click', async (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const ok = await copyText(`${item.title}\n${item.url}`);
+      showToast(ok ? '링크를 복사했어요!' : '링크 복사에 실패했어요');
+    });
+    tools.append(wishBtn, shareBtn);
+    media.append(tools);
+
     const body = el('div', 'card__body');
-    if (item.brand) body.append(el('p', 'card__brand', item.brand));
+
+    const sourceRow = el('div', 'card__source-row');
+    if (item.source) {
+      sourceRow.append(el('span', `source-chip source-chip--${item.source.key}`, item.source.label));
+    }
+    const brandText = displayBrand(item);
+    if (brandText) {
+      const brand = el('span', 'card__brand', brandText);
+      brand.title = item.brand;
+      sourceRow.append(brand);
+    }
+    if (sourceRow.childElementCount) body.append(sourceRow);
+
     body.append(el('h3', 'card__title', item.title));
 
     const meta = el('div', 'card__meta');
@@ -507,18 +689,14 @@
 
     if (item.point) body.append(el('p', 'card__point', item.point));
 
-    const stats = createStatsLine(item);
-    if (stats) body.append(stats);
-
     const price = createPrice(item);
     if (price) body.append(price);
 
+    const stats = createStatsLine(item);
+    if (stats) body.append(stats);
+
     const ctaLabel = CTA_LABEL[item.type];
-    const cta = document.createElement('a');
-    cta.className = 'card__cta';
-    cta.href = item.url;
-    cta.target = '_blank';
-    cta.rel = 'noopener noreferrer';
+    const cta = makeExternalLink(item, 'card__cta');
     cta.setAttribute('aria-label', `${item.title} ${ctaLabel} (새 탭)`);
     cta.append(el('span', null, ctaLabel));
     cta.insertAdjacentHTML('beforeend', CTA_ARROW);
@@ -532,6 +710,128 @@
 
     card.append(media, body);
     return card;
+  }
+
+  function renderUrgentCard({ item, status }) {
+    const card = makeExternalLink(item, 'urgent-card');
+    card.setAttribute('role', 'listitem');
+    card.setAttribute('aria-label', `${item.title}, ${status.label}`);
+
+    const thumb = el('div', 'urgent-card__thumb');
+    thumb.append(createImage(item, 'urgent-card__img') || createPlaceholder(item));
+    const tone = status.code === 'today' ? 'badge--today' : (status.days <= URGENT_WITHIN_DAYS ? 'badge--ongoing' : 'badge--upcoming');
+    thumb.append(el('span', `badge urgent-card__dday ${tone}`, status.label));
+
+    const body = el('div', 'urgent-card__body');
+    body.append(el('div', 'urgent-card__title', item.title));
+    const price = createPrice(item);
+    if (price) {
+      price.classList.add('urgent-card__price');
+      body.append(price);
+    }
+    if (item.source) body.append(el('span', 'urgent-card__source', item.source.label));
+
+    card.append(thumb, body);
+    return card;
+  }
+
+  function updateUrgentNav() {
+    const track = $('#urgentTrack');
+    const nav = $('#urgentNav');
+    if (!track || !nav) return;
+    const max = track.scrollWidth - track.clientWidth;
+    const scrollable = max > 4;
+    nav.hidden = !scrollable;
+    if (scrollable) {
+      $('#urgentPrev').disabled = track.scrollLeft <= 2;
+      $('#urgentNext').disabled = track.scrollLeft >= max - 2;
+    }
+  }
+
+  function renderUrgent() {
+    const section = $('#urgentStrip');
+    const track = $('#urgentTrack');
+    const count = $('#urgentCount');
+    const list = state.urgent || [];
+    if (!list.length) {
+      section.hidden = true;
+      track.replaceChildren();
+      return;
+    }
+    section.hidden = false;
+    track.replaceChildren(...list.map(renderUrgentCard));
+    count.textContent = String(list.length);
+    count.hidden = false;
+    track.scrollLeft = 0;
+    requestAnimationFrame(updateUrgentNav);
+  }
+
+  /* ---------- Toast & clipboard ---------- */
+  function showToast(message) {
+    const toast = $('#toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.hidden = false;
+    // 다음 프레임에 클래스를 붙여야 페이드 인 전환이 적용된다.
+    requestAnimationFrame(() => toast.classList.add('is-visible'));
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('is-visible');
+      setTimeout(() => {
+        if (!toast.classList.contains('is-visible')) toast.hidden = true;
+      }, 240);
+    }, 2200);
+  }
+
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (err) {
+      // 권한이 없으면 아래 대체 방식으로 재시도
+    }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  /* ---------- Wishlist rendering ---------- */
+  function renderWishToggle() {
+    const btn = $('#wishToggle');
+    if (!btn) return;
+    const n = state.wish.size;
+    btn.classList.toggle('is-active', state.onlyWish);
+    btn.setAttribute('aria-pressed', String(state.onlyWish));
+    btn.setAttribute('aria-label', state.onlyWish ? `찜한 상품만 보기 해제 (${n}개)` : `찜한 상품만 보기 (${n}개)`);
+    btn.title = state.onlyWish ? '찜한 상품만 보기 해제' : '찜한 상품만 보기';
+    const count = $('#wishCount');
+    if (count) count.textContent = String(n);
+  }
+
+  function toggleWish(id) {
+    if (state.wish.has(id)) state.wish.delete(id);
+    else state.wish.add(id);
+    saveWishlist();
+    $$('.card__wish').forEach((btn) => {
+      if (btn.dataset.id === id) setWishButton(btn, state.wish.has(id));
+    });
+    renderWishToggle();
+    if (state.onlyWish) render();
   }
 
   /* ---------- Render ---------- */
@@ -572,6 +872,7 @@
     btn.type = 'button';
     btn.className = 'filter-tag';
     btn.dataset.kind = kind;
+    btn.dataset.value = value;
     btn.setAttribute('aria-label', `${label} 필터 해제`);
     btn.append(el('span', null, label));
     btn.insertAdjacentHTML('beforeend', CLEAR_X);
@@ -582,16 +883,34 @@
     const wrap = $('#activeFilters');
     const host = $('#activeFilterTags');
     const nodes = [];
+    if (state.onlyWish) nodes.push(makeFilterTag('wish', '', `찜한 상품 ${state.wish.size}`));
     if (state.season !== '전체') nodes.push(makeFilterTag('season', state.season, `계절 · ${state.season}`));
     if (state.category !== '전체') nodes.push(makeFilterTag('category', state.category, `품목 · ${state.category}`));
     host.replaceChildren(...nodes);
     wrap.hidden = nodes.length === 0;
 
     const btn = $('#filterBtn');
-    btn.classList.toggle('is-active', nodes.length > 0);
+    const filterCount = (state.season !== '전체' ? 1 : 0) + (state.category !== '전체' ? 1 : 0);
+    btn.classList.toggle('is-active', filterCount > 0);
     const bubble = $('#filterCount');
-    bubble.textContent = String(nodes.length);
-    bubble.hidden = nodes.length === 0;
+    bubble.textContent = String(filterCount);
+    bubble.hidden = filterCount === 0;
+  }
+
+  function renderEmptyFilteredCopy() {
+    const title = $('#emptyFiltered .empty__title');
+    const desc = $('#emptyFiltered .empty__desc');
+    if (!title || !desc) return;
+    if (state.onlyWish && state.wish.size === 0) {
+      title.textContent = '아직 찜한 상품이 없어요';
+      desc.textContent = '카드의 하트를 눌러 마음에 드는 상품을 담아보세요.';
+    } else if (state.onlyWish) {
+      title.textContent = '찜한 상품 중 조건에 맞는 게 없어요';
+      desc.textContent = '찜한 상품만 보기를 끄거나 필터를 바꿔보세요.';
+    } else {
+      title.textContent = '조건에 맞는 공구·육아템이 없어요';
+      desc.textContent = '선택한 계절·품목이나 검색어를 바꿔보세요.';
+    }
   }
 
   function render() {
@@ -603,6 +922,7 @@
     renderTabs(view.counts);
     renderSortControl();
     renderActiveFilters();
+    renderWishToggle();
 
     const query = state.query.trim();
     $('#searchClear').hidden = query.length === 0;
@@ -620,6 +940,7 @@
     const isEmptyFiltered = ready && view.visibleCount > 0 && !hasEntries;
 
     $('#emptyAll').hidden = !isEmptyAll;
+    renderEmptyFilteredCopy();
     $('#emptyFiltered').hidden = !isEmptyFiltered;
     $('#loadError').hidden = !error;
 
@@ -693,6 +1014,12 @@
   }
 
   /* ---------- Data loading ---------- */
+  function refreshUrgent() {
+    state.today = getSeoulToday();
+    state.urgent = computeUrgent(state.items, parseYmd(state.today));
+    renderUrgent();
+  }
+
   async function loadItems() {
     state.loadState = 'loading';
     state.today = getSeoulToday();
@@ -710,7 +1037,7 @@
       state.items = [];
       state.loadState = 'error';
     }
-    state.today = getSeoulToday();
+    refreshUrgent();
     render();
   }
 
@@ -737,6 +1064,24 @@
       selectTab(tabs[next]);
       tabs[next].focus();
     });
+
+    // Wishlist filter toggle
+    $('#wishToggle').addEventListener('click', () => {
+      state.onlyWish = !state.onlyWish;
+      render();
+    });
+
+    // Urgent horizontal strip arrows + scroll state
+    $('#urgentPrev').addEventListener('click', () => {
+      const track = $('#urgentTrack');
+      track.scrollBy({ left: -Math.max(180, Math.floor(track.clientWidth * 0.7)), behavior: 'smooth' });
+    });
+    $('#urgentNext').addEventListener('click', () => {
+      const track = $('#urgentTrack');
+      track.scrollBy({ left: Math.max(180, Math.floor(track.clientWidth * 0.7)), behavior: 'smooth' });
+    });
+    $('#urgentTrack').addEventListener('scroll', updateUrgentNav, { passive: true });
+    window.addEventListener('resize', updateUrgentNav);
 
     // Sort select (per-tab memory)
     $('#sortSelect').addEventListener('change', (event) => {
@@ -781,6 +1126,7 @@
     $('#activeFilterTags').addEventListener('click', (event) => {
       const tag = event.target.closest('.filter-tag');
       if (!tag) return;
+      if (tag.dataset.kind === 'wish') state.onlyWish = false;
       if (tag.dataset.kind === 'season') state.season = '전체';
       if (tag.dataset.kind === 'category') state.category = '전체';
       render();
@@ -788,6 +1134,7 @@
     $('#clearFilters').addEventListener('click', () => {
       state.season = '전체';
       state.category = '전체';
+      state.onlyWish = false;
       render();
     });
 
@@ -817,6 +1164,7 @@
       state.tab = 'all';
       state.season = '전체';
       state.category = '전체';
+      state.onlyWish = false;
       state.query = '';
       input.value = '';
       render();
@@ -828,7 +1176,7 @@
       if (document.visibilityState === 'visible') {
         const today = getSeoulToday();
         if (today !== state.today) {
-          state.today = today;
+          refreshUrgent();
           render();
         }
       }
@@ -836,6 +1184,7 @@
   }
 
   /* ---------- Init ---------- */
+  state.wish = loadWishlist();
   buildOptionGroup($('#sheetSeasons'), SEASONS);
   buildOptionGroup($('#sheetCategories'), CATEGORIES);
   bindEvents();

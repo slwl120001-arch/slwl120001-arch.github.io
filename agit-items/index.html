@@ -53,18 +53,40 @@
         <p class="hero__desc">진행 중인 공구는 마감 임박순으로, 육아템은 인기·판매량·리뷰순으로 골라보세요. 마감이 지난 공구는 자동으로 숨겨져요.</p>
       </section>
 
-      <div class="tabs" role="tablist" aria-label="공구·육아템 종류">
-        <button type="button" class="tab is-active" role="tab" id="tab-all" aria-selected="true" aria-controls="results" data-tab="all">
-          <span>전체</span>
-          <span class="tab__count" data-count="all" hidden></span>
-        </button>
-        <button type="button" class="tab" role="tab" id="tab-groupbuy" aria-selected="false" aria-controls="results" data-tab="groupbuy" tabindex="-1">
-          <span aria-hidden="true">🔥</span><span>공구</span>
-          <span class="tab__count" data-count="groupbuy" hidden></span>
-        </button>
-        <button type="button" class="tab" role="tab" id="tab-item" aria-selected="false" aria-controls="results" data-tab="item" tabindex="-1">
-          <span aria-hidden="true">🍼</span><span>육아템</span>
-          <span class="tab__count" data-count="item" hidden></span>
+      <section class="urgent" id="urgentStrip" aria-labelledby="urgentTitle" hidden>
+        <div class="urgent__head">
+          <h2 class="urgent__title" id="urgentTitle"><span aria-hidden="true">⏰</span> 마감 임박 공구<span class="urgent__count" id="urgentCount" hidden></span></h2>
+          <div class="urgent__nav" id="urgentNav" hidden>
+            <button type="button" class="urgent__arrow" id="urgentPrev" aria-label="이전 마감 임박 공구">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m14 6-6 6 6 6"/></svg>
+            </button>
+            <button type="button" class="urgent__arrow" id="urgentNext" aria-label="다음 마감 임박 공구">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 6 6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="urgent__track" id="urgentTrack" role="list" aria-label="마감 임박 공구 목록"></div>
+      </section>
+
+      <div class="tabbar">
+        <div class="tabs" role="tablist" aria-label="공구·육아템 종류">
+          <button type="button" class="tab is-active" role="tab" id="tab-all" aria-selected="true" aria-controls="results" data-tab="all">
+            <span>전체</span>
+            <span class="tab__count" data-count="all" hidden></span>
+          </button>
+          <button type="button" class="tab" role="tab" id="tab-groupbuy" aria-selected="false" aria-controls="results" data-tab="groupbuy" tabindex="-1">
+            <span aria-hidden="true">🔥</span><span>공구</span>
+            <span class="tab__count" data-count="groupbuy" hidden></span>
+          </button>
+          <button type="button" class="tab" role="tab" id="tab-item" aria-selected="false" aria-controls="results" data-tab="item" tabindex="-1">
+            <span aria-hidden="true">🍼</span><span>육아템</span>
+            <span class="tab__count" data-count="item" hidden></span>
+          </button>
+        </div>
+        <button type="button" class="wish-toggle" id="wishToggle" aria-pressed="false" aria-label="찜한 상품만 보기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.3s-7.4-4.5-7.4-10.1A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.4 2.5c0 5.6-7.4 10.1-7.4 10.1Z"/></svg>
+          <span class="wish-toggle__label">찜</span>
+          <span class="wish-toggle__count" id="wishCount">0</span>
         </button>
       </div>
 
@@ -202,6 +224,8 @@
         <button type="button" class="sheet-btn sheet-btn--primary" id="sheetApply">적용하기</button>
       </footer>
     </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   </div>
 </body>
 </html>
