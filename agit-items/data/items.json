@@ -1562,6 +1562,859 @@
       "startDate": null,
       "endDate": null,
       "url": "https://store.ohou.se/goods/868752"
+    },
+    {
+      "id": "happyprince-onyu-hanbok-dress",
+      "type": "item",
+      "title": "해피프린스 온유나래 원피스 여아 아기 한복세트 (size 80-110)",
+      "brand": "해피프린스 · 키디키디",
+      "category": "한벌옷",
+      "categories": [
+        "한벌옷",
+        "상의"
+      ],
+      "seasons": [
+        "겨울",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "설빔 아기 한복(여아 원피스형), 80,000원 · 12/21~1/3 선착순 10% 더블쿠폰 적용 시 78,000원",
+      "keywords": [
+        "해피프린스",
+        "온유나래",
+        "아기한복",
+        "여아원피스",
+        "설빔"
+      ],
+      "image": "images/46_happyprince_onyu_dress_girl.jpg",
+      "imageAlt": "해피프린스 온유나래 원피스 여아 아기 한복세트 (size 80-110) 공식 상품 이미지",
+      "originalPrice": 80000,
+      "price": 80000,
+      "discountRate": 0,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 3,
+      "popularityNote": "[숨은보석] 2027 설빔 선점 — 해피프린스 신상 여아 아기 한복세트, 리뷰 3건·평점 5.0(키디키디 상품페이지 2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2601236110&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "theye-pinkbunny-hanbok",
+      "type": "item",
+      "title": "[더예한복] QT10014-분홍은비 여아 유아 아기 생활한복",
+      "brand": "더예한복 · 키디키디",
+      "category": "한벌옷",
+      "categories": [
+        "한벌옷",
+        "상의",
+        "하의"
+      ],
+      "seasons": [
+        "겨울",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "더예한복 생활한복(여아 유아), 99,000원→45,900원(54% 할인) · 리뷰 1·평점 5.0·BEST",
+      "keywords": [
+        "더예한복",
+        "분홍은비",
+        "생활한복",
+        "여아한복",
+        "QT10014"
+      ],
+      "image": "images/47_theye_pinkbunny_girl.jpg",
+      "imageAlt": "[더예한복] QT10014-분홍은비 여아 유아 아기 생활한복 공식 상품 이미지",
+      "originalPrice": 99000,
+      "price": 45900,
+      "discountRate": 54,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1,
+      "popularityNote": "[숨은보석] 더예한복 생활한복 — 리뷰 1건·평점 5.0, 키디키디 BEST 배지, 99,000원→45,900원(54% 할인)(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2509071898&lowerVendNo=LV18011357"
+    },
+    {
+      "id": "happyprince-onyu-hanbok-vest-boy",
+      "type": "item",
+      "title": "해피프린스 온유나래 조끼 상하 남아 아기 한복세트 (size 80-110)",
+      "brand": "해피프린스 · 키디키디",
+      "category": "한벌옷",
+      "categories": [
+        "한벌옷",
+        "상의",
+        "하의"
+      ],
+      "seasons": [
+        "겨울",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "설빔 아기 한복(남아 조끼+상하), 70,000원 · 12/21~1/3 선착순 10% 더블쿠폰 적용 시 68,000원",
+      "keywords": [
+        "해피프린스",
+        "온유나래",
+        "아기한복",
+        "남아한복",
+        "설빔"
+      ],
+      "image": "images/48_happyprince_onyu_vest_boy.jpg",
+      "imageAlt": "해피프린스 온유나래 조끼 상하 남아 아기 한복세트 (size 80-110) 공식 상품 이미지",
+      "originalPrice": 70000,
+      "price": 70000,
+      "discountRate": 0,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1,
+      "popularityNote": "[숨은보석] 2027 설빔 선점 — 해피프린스 신상 남아 아기 한복세트, 리뷰 1건·평점 5.0(키디키디 상품페이지 2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2601236108&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "theye-rui-boy-hanbok",
+      "type": "item",
+      "title": "[더예한복] QT528-루이별이 남아 아동한복",
+      "brand": "더예한복 · 키디키디",
+      "category": "한벌옷",
+      "categories": [
+        "한벌옷",
+        "상의",
+        "하의"
+      ],
+      "seasons": [
+        "겨울",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "더예한복 남아 아동한복, 99,000원→48,900원(51% 할인) · 리뷰 1·평점 5.0",
+      "keywords": [
+        "더예한복",
+        "루이별이",
+        "아동한복",
+        "남아한복",
+        "QT528"
+      ],
+      "image": "images/49_theye_rui_boy.jpg",
+      "imageAlt": "[더예한복] QT528-루이별이 남아 아동한복 공식 상품 이미지",
+      "originalPrice": 99000,
+      "price": 48900,
+      "discountRate": 51,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1,
+      "popularityNote": "[숨은보석] 더예한복 남아 아동한복 — 리뷰 1건·평점 5.0, 99,000원→48,900원(51% 할인)(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2212612593&lowerVendNo=LV18011357"
+    },
+    {
+      "id": "happyprince-onyu-bokjumeoni",
+      "type": "item",
+      "title": "[one size] 해피프린스 온유나래 복주머니",
+      "brand": "해피프린스 · 키디키디",
+      "category": "악세사리",
+      "categories": [
+        "악세사리",
+        "외출"
+      ],
+      "seasons": [
+        "겨울",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "설빔 세뱃돈 복주머니(온유나래, one size), 15,000원 · NEW 신상",
+      "keywords": [
+        "해피프린스",
+        "온유나래",
+        "복주머니",
+        "세뱃돈",
+        "설빔"
+      ],
+      "image": "images/50_happyprince_onyu_pouch.jpg",
+      "imageAlt": "[one size] 해피프린스 온유나래 복주머니 공식 상품 이미지",
+      "originalPrice": 15000,
+      "price": 15000,
+      "discountRate": 0,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 2,
+      "popularityNote": "[급상승 라이징템] 키디키디 NEW 배지 신상 — 리뷰 2건·평점 5.0, 15,000원(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2601236107&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "vivienda-modal-nap-bedding",
+      "type": "item",
+      "title": "비비엔다 모달 아이싱 듀얼 양면 사계절 어린이집 낮잠이불 패드",
+      "brand": "비비엔다 · 키디키디",
+      "category": "생활",
+      "categories": [
+        "생활"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "어린이집 낮잠이불 패드(모달 아이싱 듀얼 양면 사계절), 129,000원→105,000원(19% 할인)",
+      "keywords": [
+        "비비엔다",
+        "낮잠이불",
+        "모달",
+        "어린이집",
+        "이불패드"
+      ],
+      "image": "images/51_vivienda_nap_bedding.jpg",
+      "imageAlt": "비비엔다 모달 아이싱 듀얼 양면 사계절 어린이집 낮잠이불 패드 공식 상품 이미지",
+      "originalPrice": 129000,
+      "price": 105000,
+      "discountRate": 19,
+      "rank": 112,
+      "salesCount": null,
+      "reviewCount": 136,
+      "popularityNote": "[국민템] 비비엔다 대표 낮잠이불 — 리뷰 136건·평점 4.9·BEST 배지·키디키디 침구 실시간 랭킹 112위(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2308456566&lowerVendNo=LV23003119"
+    },
+    {
+      "id": "modernhouse-mommyhug-nap-blanket",
+      "type": "item",
+      "title": "[모던하우스] 마미허그 소프트워싱 플레이테디 낮잠이불 100*150 베이지",
+      "brand": "모던하우스 · 키디키디",
+      "category": "생활",
+      "categories": [
+        "생활"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "마미허그 소프트워싱 낮잠이불(100*150), 39,900원→19,900원(50% 할인) · 모던 브랜드데이 27% 쿠폰 적용 시 14,530원",
+      "keywords": [
+        "모던하우스",
+        "마미허그",
+        "낮잠이불",
+        "소프트워싱",
+        "플레이테디"
+      ],
+      "image": "images/52_modernhouse_nap_blanket.jpg",
+      "imageAlt": "[모던하우스] 마미허그 소프트워싱 플레이테디 낮잠이불 100*150 베이지 공식 상품 이미지",
+      "originalPrice": 39900,
+      "price": 19900,
+      "discountRate": 50,
+      "rank": 12,
+      "salesCount": null,
+      "reviewCount": 76,
+      "popularityNote": "[국민템] 가성비 낮잠이불 — 리뷰 76건·평점 5.0·BEST 배지·키디키디 침구 실시간 랭킹 12위(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2407377459&lowerVendNo=LV19018124"
+    },
+    {
+      "id": "modernhouse-steel-tray-2p",
+      "type": "item",
+      "title": "[모던하우스] ON 안전한 스텐304 3칸나눔 식판 2P세트",
+      "brand": "모던하우스 · 키디키디",
+      "category": "유아식",
+      "categories": [
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스텐304 3칸나눔 유아 식판 2P세트, 17,900원→15,900원(11% 할인) · 모던 브랜드데이 30% 적용 시 11,130원",
+      "keywords": [
+        "모던하우스",
+        "스텐식판",
+        "스텐304",
+        "3칸식판",
+        "유아식기"
+      ],
+      "image": "images/53_modernhouse_steel_tray.jpg",
+      "imageAlt": "[모던하우스] ON 안전한 스텐304 3칸나눔 식판 2P세트 공식 상품 이미지",
+      "originalPrice": 17900,
+      "price": 15900,
+      "discountRate": 11,
+      "rank": 2,
+      "salesCount": null,
+      "reviewCount": 488,
+      "popularityNote": "[국민템] 키디키디 유아식기 실시간 랭킹 2위 — 리뷰 488건·평점 5.0·BEST 배지(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2211577121&lowerVendNo=LV19018124"
+    },
+    {
+      "id": "gromimi-ppsu-straw-cup-200",
+      "type": "item",
+      "title": "[그로미미] PPSU 빨대컵 200ml (3색 택1)",
+      "brand": "그로미미 · 키디키디",
+      "category": "유아식",
+      "categories": [
+        "유아식",
+        "외출"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "그로미미 PPSU 빨대컵 200ml, 32,000원→21,800원(32% 할인)",
+      "keywords": [
+        "그로미미",
+        "PPSU",
+        "빨대컵",
+        "200ml",
+        "아기컵"
+      ],
+      "image": "images/54_gromimi_ppsu_cup200.jpg",
+      "imageAlt": "[그로미미] PPSU 빨대컵 200ml (3색 택1) 공식 상품 이미지",
+      "originalPrice": 32000,
+      "price": 21800,
+      "discountRate": 32,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 65,
+      "popularityNote": "[국민템] 그로미미 PPSU 빨대컵 — 리뷰 65건·평점 5.0·BEST 배지(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2306247360&lowerVendNo=LV23037037"
+    },
+    {
+      "id": "gromimi-steel-straw-cup-200",
+      "type": "item",
+      "title": "[그로미미] 원터치 스테인리스 200ml 빨대컵 (돗꼼/체리쉬/올리브 택 1)",
+      "brand": "그로미미 · 키디키디",
+      "category": "유아식",
+      "categories": [
+        "유아식",
+        "외출"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "원터치 스테인리스 200ml 빨대컵, 45,000원→28,900원(36% 할인)",
+      "keywords": [
+        "그로미미",
+        "스테인리스",
+        "원터치",
+        "빨대컵",
+        "200ml"
+      ],
+      "image": "images/55_gromimi_steel_cup200.jpg",
+      "imageAlt": "[그로미미] 원터치 스테인리스 200ml 빨대컵 (돗꼼/체리쉬/올리브 택 1) 공식 상품 이미지",
+      "originalPrice": 45000,
+      "price": 28900,
+      "discountRate": 36,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 27,
+      "popularityNote": "[숨은보석] 그로미미 원터치 스테인리스 빨대컵 — 리뷰 27건·평점 4.9·BEST 배지(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2308502493&lowerVendNo=LV23037037"
+    },
+    {
+      "id": "kidsname-waterproof-sticker",
+      "type": "item",
+      "title": "키즈네임 캐릭터 방수 네임스티커 (이름표 주문제작)",
+      "brand": "키즈네임 · 아이디어스",
+      "category": "생활",
+      "categories": [
+        "생활"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "방수 네임스티커 이름표 주문제작, 13,200원→8,900원(33% 할인) · 2,342명 구매 · 무료배송",
+      "keywords": [
+        "키즈네임",
+        "네임스티커",
+        "이름표",
+        "방수스티커",
+        "주문제작"
+      ],
+      "image": "images/56_kidsname_sticker.jpg",
+      "imageAlt": "키즈네임 캐릭터 방수 네임스티커 (이름표 주문제작) 공식 상품 이미지",
+      "originalPrice": 13200,
+      "price": 8900,
+      "discountRate": 33,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 246,
+      "popularityNote": "[숨은보석] 키즈네임 방수 네임스티커 — 평점 4.9·리뷰 246건·2,342명 구매(아이디어스 2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.idus.com/v2/product/1cc82bd1-c54a-44d0-b3f9-b53fadfe4c90"
+    },
+    {
+      "id": "shupen-kids-square-bag",
+      "type": "groupbuy",
+      "title": "[슈펜키즈] 키즈 스퀘어 보조가방 HPKBMGA23M",
+      "brand": "슈펜키즈 · 키디키디",
+      "category": "외출",
+      "categories": [
+        "외출",
+        "나들이"
+      ],
+      "seasons": [
+        "사계절",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "슈펜키즈 스퀘어 보조가방(실내화·신발주머니 겸용), 25,900원→18,130원(30% 할인) · 12/1~12/31",
+      "keywords": [
+        "슈펜키즈",
+        "보조가방",
+        "신발주머니",
+        "실내화가방",
+        "HPKBMGA23M"
+      ],
+      "image": "images/57_shupen_square_bag.jpg",
+      "imageAlt": "[슈펜키즈] 키즈 스퀘어 보조가방 HPKBMGA23M 공식 상품 이미지",
+      "originalPrice": 25900,
+      "price": 18130,
+      "discountRate": 30,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1,
+      "popularityNote": "[숨은보석] 슈펜키즈 보조가방 — 리뷰 1건·평점 5.0, 12/1~12/31 기간 특가(2026-12-23 확인)",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2601264115&lowerVendNo=LV22035423"
+    },
+    {
+      "id": "spao-kids-corduroy-backpack",
+      "type": "groupbuy",
+      "title": "[스파오키즈] (쿠디) 코듀로이 백팩 SPAKG4TKU1",
+      "brand": "스파오키즈 · 키디키디",
+      "category": "외출",
+      "categories": [
+        "외출",
+        "나들이"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 쿠디 코듀로이 백팩, 39,900원→25,900원(35% 할인) · 12/22~2027.01.04",
+      "keywords": [
+        "스파오키즈",
+        "쿠디",
+        "코듀로이",
+        "백팩",
+        "SPAKG4TKU1"
+      ],
+      "image": "images/58_spao_corduroy_backpack.jpg",
+      "imageAlt": "[스파오키즈] (쿠디) 코듀로이 백팩 SPAKG4TKU1 공식 상품 이미지",
+      "originalPrice": 39900,
+      "price": 25900,
+      "discountRate": 35,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 0,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 BEST·신상 백팩 — 12/22 기간특가 시작, 리뷰 0건(신규)(2026-12-23 확인)",
+      "startDate": "2026-12-22",
+      "endDate": "2027-01-04",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2609587119&lowerVendNo=LV16003579"
+    },
+    {
+      "id": "paperplane-eva-indoor-shoes",
+      "type": "item",
+      "title": "[페이퍼플레인키즈] 유치원·어린이집 EVA 실내화",
+      "brand": "페이퍼플레인키즈 · 키디키디",
+      "category": "신발",
+      "categories": [
+        "신발"
+      ],
+      "seasons": [
+        "사계절",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "유치원·어린이집 EVA 실내화, 14,900원→9,900원(34% 할인) · 무료배송",
+      "keywords": [
+        "페이퍼플레인키즈",
+        "실내화",
+        "EVA",
+        "유치원",
+        "어린이집"
+      ],
+      "image": "images/59_paperplane_indoor_shoes.jpg",
+      "imageAlt": "[페이퍼플레인키즈] 유치원·어린이집 EVA 실내화 공식 상품 이미지",
+      "originalPrice": 14900,
+      "price": 9900,
+      "discountRate": 34,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1,
+      "popularityNote": "[숨은보석] 어린이집·유치원 EVA 실내화 — 리뷰 1건·평점 5.0, 14,900원→9,900원(34% 할인)(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2601267537&lowerVendNo=LV16004427"
+    },
+    {
+      "id": "rototo-stripe-cardigan-set",
+      "type": "groupbuy",
+      "title": "[로토토베베] 골지 스트라이프 가디건 셋업 (2 color)",
+      "brand": "로토토베베 · 키디키디",
+      "category": "가디건",
+      "categories": [
+        "가디건",
+        "상의",
+        "한벌옷"
+      ],
+      "seasons": [
+        "봄",
+        "가을"
+      ],
+      "ageTag": "유아·아동",
+      "point": "골지 스트라이프 가디건 셋업(2컬러), 47,900원→31,920원(33% 할인) · 12/21~12/27",
+      "keywords": [
+        "로토토베베",
+        "가디건",
+        "골지",
+        "스트라이프",
+        "셋업"
+      ],
+      "image": "images/60_rototo_cardigan_set.jpg",
+      "imageAlt": "[로토토베베] 골지 스트라이프 가디건 셋업 (2 color) 공식 상품 이미지",
+      "originalPrice": 47900,
+      "price": 31920,
+      "discountRate": 33,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 21,
+      "popularityNote": "[숨은보석] 로토토베베 가디건 셋업 — 리뷰 21건·평점 5.0·BEST 배지, 12/21~12/27 기간특가(2026-12-23 확인)",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2608523885&lowerVendNo=LV20023344"
+    },
+    {
+      "id": "happyprince-fable-cardigan-set",
+      "type": "groupbuy",
+      "title": "[해피프린스] [size 80-130] 페이블 가디건 세트",
+      "brand": "해피프린스 · 키디키디",
+      "category": "가디건",
+      "categories": [
+        "가디건",
+        "상의"
+      ],
+      "seasons": [
+        "봄",
+        "가을"
+      ],
+      "ageTag": "유아·아동",
+      "point": "해피프린스 페이블 가디건 세트(80~130), 36,000원→14,400원(60% 할인) · 12/14~12/27",
+      "keywords": [
+        "해피프린스",
+        "페이블",
+        "가디건세트",
+        "아기카디건",
+        "봄가디건"
+      ],
+      "image": "images/61_happyprince_fable_cardigan.jpg",
+      "imageAlt": "[해피프린스] [size 80-130] 페이블 가디건 세트 공식 상품 이미지",
+      "originalPrice": 36000,
+      "price": 14400,
+      "discountRate": 60,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 11,
+      "popularityNote": "[숨은보석] 해피프린스 가디건 세트 — 리뷰 11건·평점 5.0, 36,000원→14,400원(60% 할인)·12/14~12/27(2026-12-23 확인)",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2509067599&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "spao-kids-butterbear-cardigan",
+      "type": "groupbuy",
+      "title": "[스파오키즈] (버터베어) 라운드넥 카디건 SPCKG49KU1",
+      "brand": "스파오키즈 · 키디키디",
+      "category": "가디건",
+      "categories": [
+        "가디건",
+        "상의"
+      ],
+      "seasons": [
+        "봄",
+        "가을"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 버터베어 라운드넥 카디건, 49,900원→24,900원(50% 할인) · 12/22~2027.01.04",
+      "keywords": [
+        "스파오키즈",
+        "버터베어",
+        "카디건",
+        "라운드넥",
+        "SPCKG49KU1"
+      ],
+      "image": "images/62_spao_butterbear_cardigan.jpg",
+      "imageAlt": "[스파오키즈] (버터베어) 라운드넥 카디건 SPCKG49KU1 공식 상품 이미지",
+      "originalPrice": 49900,
+      "price": 24900,
+      "discountRate": 50,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 BEST·신상 카디건 — 12/22 기간특가 시작, 리뷰 1건·평점 5.0(2026-12-23 확인)",
+      "startDate": "2026-12-22",
+      "endDate": "2027-01-04",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2608549375&lowerVendNo=LV16003579"
+    },
+    {
+      "id": "spao-kids-light-hood-windbreaker",
+      "type": "item",
+      "title": "[스파오키즈] [판매베스트] 라이트 후드 윈드브레이커 SPJJG25KU2",
+      "brand": "스파오키즈 · 키디키디",
+      "category": "외투",
+      "categories": [
+        "외투",
+        "상의"
+      ],
+      "seasons": [
+        "봄",
+        "가을"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 라이트 후드 윈드브레이커, 29,900원 · '판매베스트' 표기",
+      "keywords": [
+        "스파오키즈",
+        "윈드브레이커",
+        "후드",
+        "바람막이",
+        "SPJJG25KU2"
+      ],
+      "image": "images/63_spao_light_hood_windbreaker.jpg",
+      "imageAlt": "[스파오키즈] [판매베스트] 라이트 후드 윈드브레이커 SPJJG25KU2 공식 상품 이미지",
+      "originalPrice": 29900,
+      "price": 29900,
+      "discountRate": 0,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 69,
+      "popularityNote": "[국민템] 스파오키즈 '판매베스트' 표기 윈드브레이커 — 리뷰 69건·평점 5.0(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2601252373&lowerVendNo=LV16003579"
+    },
+    {
+      "id": "spao-kids-padded-varsity-jumper",
+      "type": "groupbuy",
+      "title": "[스파오키즈] 패디드 바시티 점퍼 SPJAG12KU1",
+      "brand": "스파오키즈 · 키디키디",
+      "category": "외투",
+      "categories": [
+        "외투",
+        "상의"
+      ],
+      "seasons": [
+        "봄",
+        "가을"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 패디드 바시티 점퍼, 69,900원→34,900원(50% 할인) · 12/10~12/31",
+      "keywords": [
+        "스파오키즈",
+        "패디드",
+        "바시티점퍼",
+        "SPJAG12KU1",
+        "간절기"
+      ],
+      "image": "images/64_spao_padded_varsity.jpg",
+      "imageAlt": "[스파오키즈] 패디드 바시티 점퍼 SPJAG12KU1 공식 상품 이미지",
+      "originalPrice": 69900,
+      "price": 34900,
+      "discountRate": 50,
+      "rank": 40,
+      "salesCount": null,
+      "reviewCount": 34,
+      "popularityNote": "[국민템] 스파오키즈 BEST 점퍼 — 리뷰 34건·평점 5.0·키디키디 주니어 실시간 랭킹 40위(2026-12-23 확인)",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2601250603&lowerVendNo=LV16003579"
+    },
+    {
+      "id": "happyprince-shade-bucket-hat",
+      "type": "groupbuy",
+      "title": "[해피프린스] [size 48-52] 셰이드 아기 버킷햇",
+      "brand": "해피프린스 · 키디키디",
+      "category": "모자",
+      "categories": [
+        "모자"
+      ],
+      "seasons": [
+        "봄",
+        "여름"
+      ],
+      "ageTag": "돌 전후",
+      "point": "아기 버킷햇(48~52), 28,800원→5,760원(80% 할인) · 12/14~12/27",
+      "keywords": [
+        "해피프린스",
+        "셰이드",
+        "버킷햇",
+        "아기모자",
+        "벙거지"
+      ],
+      "image": "images/65_happyprince_shade_bucket.jpg",
+      "imageAlt": "[해피프린스] [size 48-52] 셰이드 아기 버킷햇 공식 상품 이미지",
+      "originalPrice": 28800,
+      "price": 5760,
+      "discountRate": 80,
+      "rank": 61,
+      "salesCount": null,
+      "reviewCount": 2,
+      "popularityNote": "[숨은보석] 해피프린스 아기 버킷햇 — 리뷰 2건·평점 5.0·BEST 배지·키디키디 베이비 실시간 랭킹 61위, 28,800원→5,760원(80% 할인)(2026-12-23 확인)",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2602295967&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "happyland-pay-sleeveless-inner",
+      "type": "item",
+      "title": "[해피랜드] 페이 민소매 내의 H2310419",
+      "brand": "해피랜드 · 키디키디",
+      "category": "나시",
+      "categories": [
+        "나시",
+        "상의"
+      ],
+      "seasons": [
+        "봄",
+        "여름"
+      ],
+      "ageTag": "유아·아동",
+      "point": "해피랜드 페이 민소매 내의, 27,000원→24,300원(10% 할인) · 압소바/해피랜드 단독전 30% 적용 시 17,010원",
+      "keywords": [
+        "해피랜드",
+        "페이",
+        "민소매",
+        "내의",
+        "H2310419"
+      ],
+      "image": "images/66_happyland_sleeveless_inner.jpg",
+      "imageAlt": "[해피랜드] 페이 민소매 내의 H2310419 공식 상품 이미지",
+      "originalPrice": 27000,
+      "price": 24300,
+      "discountRate": 10,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 21,
+      "popularityNote": "[숨은보석] 해피랜드 민소매 내의 — 리뷰 21건·평점 5.0(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2504870480&lowerVendNo=LV24008647"
+    },
+    {
+      "id": "cocohoney-mesh-tank-romper",
+      "type": "item",
+      "title": "[코코하니] [5+1/교차가능] 매쉬 와펜곰 나시 여름 실내복",
+      "brand": "코코하니 · 키디키디",
+      "category": "나시",
+      "categories": [
+        "나시",
+        "잠옷"
+      ],
+      "seasons": [
+        "여름"
+      ],
+      "ageTag": "유아·아동",
+      "point": "코코하니 매쉬 와펜곰 나시 실내복(5+1 교차가능), 13,900원→9,900원(29% 할인)",
+      "keywords": [
+        "코코하니",
+        "매쉬",
+        "나시",
+        "실내복",
+        "와펜곰"
+      ],
+      "image": "images/67_cocohoney_mesh_sleeveless.jpg",
+      "imageAlt": "[코코하니] [5+1/교차가능] 매쉬 와펜곰 나시 여름 실내복 공식 상품 이미지",
+      "originalPrice": 13900,
+      "price": 9900,
+      "discountRate": 29,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 218,
+      "popularityNote": "[국민템] 코코하니 매쉬 나시 실내복 — 리뷰 218건·평점 5.0(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2606468973&lowerVendNo=LV26022225"
+    },
+    {
+      "id": "nepa-kids-spring-bomber",
+      "type": "item",
+      "title": "NEPA KIDS 네파키즈 공용 스프링 후드 봄버 자켓 KLC0901",
+      "brand": "네파키즈(NEPA KIDS) · 키디키디",
+      "category": "외투",
+      "categories": [
+        "외투",
+        "상의"
+      ],
+      "seasons": [
+        "봄",
+        "가을"
+      ],
+      "ageTag": "유아·아동",
+      "point": "네파키즈 스프링 후드 봄버 자켓, 179,000원→45,000원(75% 할인) · 최대혜택가 29,250원",
+      "keywords": [
+        "네파키즈",
+        "스프링",
+        "봄버자켓",
+        "후드자켓",
+        "KLC0901"
+      ],
+      "image": "images/68_nepa_spring_bomber.jpg",
+      "imageAlt": "NEPA KIDS 네파키즈 공용 스프링 후드 봄버 자켓 KLC0901 공식 상품 이미지",
+      "originalPrice": 179000,
+      "price": 45000,
+      "discountRate": 75,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 3,
+      "popularityNote": "[급상승 라이징템] 네파키즈 BEST 스프링 신제품 — 리뷰 3건·평점 5.0, 179,000원→45,000원(75% 할인)(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2507993961&lowerVendNo=LV21028210"
+    },
+    {
+      "id": "crocs-handle-it-rain-boots",
+      "type": "item",
+      "title": "[크록스] 핸들 잇 레인 부츠 토들러 211056-410",
+      "brand": "크록스 · 키디키디",
+      "category": "신발",
+      "categories": [
+        "신발"
+      ],
+      "seasons": [
+        "봄",
+        "여름"
+      ],
+      "ageTag": "유아·아동",
+      "point": "크록스 핸들 잇 레인 부츠 토들러, 54,900원→24,000원(56% 할인) · 7% 즉시할인 적용 시 22,320원",
+      "keywords": [
+        "크록스",
+        "레인부츠",
+        "핸들잇",
+        "토들러",
+        "211056-410"
+      ],
+      "image": "images/69_crocs_handle_rainboots.jpg",
+      "imageAlt": "[크록스] 핸들 잇 레인 부츠 토들러 211056-410 공식 상품 이미지",
+      "originalPrice": 54900,
+      "price": 24000,
+      "discountRate": 56,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 2,
+      "popularityNote": "[숨은보석] 크록스 핸들 잇 레인 부츠 토들러 — 리뷰 2건·평점 5.0, 54,900원→24,000원(56% 할인)(2026-12-23 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2603333618&lowerVendNo=LV20020853"
     }
   ]
 }
