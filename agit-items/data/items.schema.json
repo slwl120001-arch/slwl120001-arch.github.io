@@ -1,0 +1,209 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://slwl120001-arch.github.io/agit-items/data/items.schema.json",
+  "title": "아지트 공구·육아템 데이터",
+  "description": "data/items.json 형식. 가짜 날짜·가짜 링크·확인되지 않은 판매량/리뷰 수는 넣지 않습니다.",
+  "type": "object",
+  "required": ["version", "items"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "integer", "const": 1 },
+    "updatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+      "description": "마지막 데이터 갱신일 (Asia/Seoul YYYY-MM-DD)"
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "string",
+      "enum": [
+        "외투", "가디건", "상의", "나시", "하의", "한벌옷", "잠옷", "신발", "모자", "악세사리",
+        "방한", "외출", "나들이", "생활", "위생", "유아식", "간식"
+      ],
+      "description": "단독 품목 카테고리 17종 중 하나 ('전체'는 필터 UI 전용이라 데이터에 쓰지 않음)"
+    },
+    "season": {
+      "type": "string",
+      "enum": ["봄", "여름", "가을", "겨울", "사계절"],
+      "description": "계절 5종 중 하나 ('전체'는 필터 UI 전용). '사계절' 또는 null(미지정)은 사계절 칩에서도 보임"
+    },
+    "dateOrNull": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      ]
+    },
+    "nullableCount": {
+      "anyOf": [
+        { "type": "null" },
+        { "type": "integer", "minimum": 0 }
+      ]
+    },
+    "item": {
+      "type": "object",
+      "required": ["id", "type", "title", "brand", "ageTag", "point", "url"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "고유 slug (예: zara-fleece-jacket-2026-12)"
+        },
+        "type": {
+          "enum": ["groupbuy", "item"],
+          "description": "groupbuy = 공구(기간제), item = 상시 육아템"
+        },
+        "title": { "type": "string", "minLength": 1, "description": "제품명" },
+        "brand": { "type": "string", "minLength": 1, "description": "브랜드명" },
+        "category": {
+          "$ref": "#/$defs/category",
+          "description": "대표 카테고리 (단일 문자열, 선택). categories 배열이 있어도 대표 배지/아이콘은 category 우선. 없으면 categories[0] 사용"
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/category" },
+          "description": "다중 카테고리 배열(선택). 모든 품목 칩 필터에 매칭됨. 없거나 비어 있어도 제외되지 않고 '전체'에서 노출"
+        },
+        "season": {
+          "anyOf": [
+            { "type": "null" },
+            { "$ref": "#/$defs/season" }
+          ],
+          "description": "대표 계절(단일 문자열, 선택). null이면 '전체'·'사계절' 필터에서 노출"
+        },
+        "seasons": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/season" },
+          "description": "다중 계절 배열(선택, 예: [\"겨울\", \"사계절\"]). 비어 있거나 null이면 '전체'·'사계절' 필터에서 노출"
+        },
+        "ageTag": {
+          "type": "string",
+          "description": "월령/연령 태그 (예: 전연령, 돌 전후, 1~3세). 특정 개월수 고정 금지"
+        },
+        "point": { "type": "string", "description": "한 줄 포인트 문구" },
+        "keywords": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "검색 보조 키워드(선택)"
+        },
+        "image": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "string", "minLength": 1 }
+          ],
+          "description": "대표 이미지 경로(assets/...) 또는 https URL. 없으면 null → 카테고리 아이콘 플레이스홀더"
+        },
+        "imageAlt": { "type": "string", "description": "이미지 대체 텍스트(선택, 없으면 title 사용)" },
+        "originalPrice": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 0 }
+          ],
+          "description": "정가(원). 취소선 표시"
+        },
+        "price": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 0 }
+          ],
+          "description": "공구가/최저가(원). 강조 표시"
+        },
+        "discountRate": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 0, "maximum": 100 }
+          ],
+          "description": "할인율(%). 생략하면 originalPrice와 price로 자동 계산"
+        },
+        "rank": {
+          "anyOf": [
+            { "type": "null" },
+            { "type": "integer", "minimum": 1 }
+          ],
+          "description": "인기 순위. 1이 가장 높음. 인기순 정렬에 사용, 카드에 '인기 N위' 배지 표시. 확인된 순위만 입력"
+        },
+        "salesCount": {
+          "$ref": "#/$defs/nullableCount",
+          "description": "판매량/구매수(확인된 경우만). 판매량순 정렬 및 카드 '판매 1,230+' 표시. null이면 미표시·정렬 뒤로"
+        },
+        "reviewCount": {
+          "$ref": "#/$defs/nullableCount",
+          "description": "리뷰 수(확인된 경우만). 리뷰순 정렬 및 카드 '리뷰 482' 표시. null이면 미표시·정렬 뒤로"
+        },
+        "popularityNote": {
+          "type": "string",
+          "description": "인기/판매/리뷰 수치의 선정 근거 1줄 (예: 네이버 쇼핑 베스트 2026-12)"
+        },
+        "startDate": {
+          "$ref": "#/$defs/dateOrNull",
+          "description": "groupbuy 필수. 공구 시작일 YYYY-MM-DD (Asia/Seoul). item은 null"
+        },
+        "endDate": {
+          "$ref": "#/$defs/dateOrNull",
+          "description": "groupbuy 필수. 공구 마감일 YYYY-MM-DD (Asia/Seoul). 마감일 다음 날부터 자동 숨김. item은 null"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://",
+          "description": "공구/상세/제휴 링크 (https). 새 탭으로 열림"
+        },
+        "affiliate": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "required": ["network"],
+              "additionalProperties": false,
+              "properties": {
+                "network": { "enum": ["coupang", "brandconnect", "naver", "other"] },
+                "disclosure": {
+                  "type": "string",
+                  "description": "공정위 문구 직접 지정(선택). 없으면 network별 기본 문구 사용"
+                }
+              }
+            }
+          ],
+          "description": "제휴 링크인 경우 표시. 카드 하단에 공정위 문구 자동 표시"
+        },
+        "createdAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "updatedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "type": { "const": "groupbuy" } },
+            "required": ["type"]
+          },
+          "then": {
+            "required": ["startDate", "endDate"],
+            "properties": {
+              "startDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+              "endDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": { "type": { "const": "item" } },
+            "required": ["type"]
+          },
+          "then": {
+            "properties": {
+              "startDate": { "type": "null" },
+              "endDate": { "type": "null" }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
