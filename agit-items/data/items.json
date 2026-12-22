@@ -1,5 +1,496 @@
 {
   "version": 1,
   "updatedAt": "2026-12-22",
-  "items": []
+  "items": [
+    {
+      "id": "pinpin-fruits-vest-2026-12",
+      "type": "groupbuy",
+      "title": "핀핀X뭉실맘 후르츠 퐁당 누빔조끼 (3종)",
+      "brand": "핀핀(FINFIN) · 키디키디",
+      "category": "외투",
+      "categories": [
+        "외투",
+        "상의",
+        "방한"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "뭉실맘X핀핀 공구 누빔조끼 3종, 12/23 11시 오픈 · 29,900원→14,900원",
+      "keywords": [
+        "핀핀",
+        "뭉실맘",
+        "누빔조끼",
+        "후르츠",
+        "키디키디"
+      ],
+      "image": "images/01_pinpin_vest.jpg",
+      "imageAlt": "핀핀X뭉실맘 후르츠 퐁당 누빔조끼 3종 (과일 패턴 누빔조끼 모델 착용컷)",
+      "originalPrice": 29900,
+      "price": 14900,
+      "discountRate": 50,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 0,
+      "popularityNote": "신규 공구 상품(리뷰 0건, 키디키디 상품페이지 2026-12-22 확인)",
+      "startDate": "2026-12-23",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2612685915&lowerVendNo=LV22036019"
+    },
+    {
+      "id": "pinpin-fruits-cardigan-2026-12",
+      "type": "groupbuy",
+      "title": "핀핀X뭉실맘 후르츠가든 자수 가디건",
+      "brand": "핀핀(FINFIN) · 키디키디",
+      "category": "가디건",
+      "categories": [
+        "가디건",
+        "상의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "자수 포인트 가디건, 뭉실맘X핀핀 공구가 39,900원→26,000원",
+      "keywords": [
+        "핀핀",
+        "뭉실맘",
+        "가디건",
+        "자수",
+        "후르츠가든"
+      ],
+      "image": "images/02_pinpin_cardigan.jpg",
+      "imageAlt": "핀핀X뭉실맘 후르츠가든 자수 가디건 (체리 자수 가디건 모델 착용컷)",
+      "originalPrice": 39900,
+      "price": 26000,
+      "discountRate": 35,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 0,
+      "popularityNote": "신규 공구 상품(리뷰 0건, 키디키디 상품페이지 2026-12-22 확인)",
+      "startDate": "2026-12-23",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2612685925&lowerVendNo=LV22036019"
+    },
+    {
+      "id": "pinpin-fruits-beanie-2026-12",
+      "type": "groupbuy",
+      "title": "핀핀X뭉실맘 후르츠가든 자수 비니",
+      "brand": "핀핀(FINFIN) · 키디키디",
+      "category": "모자",
+      "categories": [
+        "모자",
+        "방한"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "자수 니트 비니, 뭉실맘X핀핀 공구가 19,900원→8,000원",
+      "keywords": [
+        "핀핀",
+        "뭉실맘",
+        "비니",
+        "자수",
+        "후르츠가든"
+      ],
+      "image": "images/03_pinpin_beanie.jpg",
+      "imageAlt": "핀핀X뭉실맘 후르츠가든 자수 비니 (과일 자수 니트 비니 5컬러)",
+      "originalPrice": 19900,
+      "price": 8000,
+      "discountRate": 60,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 0,
+      "popularityNote": "신규 공구 상품(리뷰 0건, 키디키디 상품페이지 2026-12-22 확인)",
+      "startDate": "2026-12-23",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2612685935&lowerVendNo=LV22036019"
+    },
+    {
+      "id": "sangol-roomtemp-meal-30-2026-12",
+      "type": "groupbuy",
+      "title": "[키디단독] 산골이유식 실온이유식 30봉 쟁여팩",
+      "brand": "산골이유식 · 키디키디",
+      "category": "유아식",
+      "categories": [
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "돌 전후",
+      "point": "키디단독 3일 특가, 실온이유식 단계별 30봉 105,000원→60,000원",
+      "keywords": [
+        "산골이유식",
+        "실온이유식",
+        "쟁여팩",
+        "키디단독"
+      ],
+      "image": "images/04_sangol_meal.jpg",
+      "imageAlt": "산골이유식 실온이유식 30봉 쟁여팩 (단계별 이유식 파우치와 식재료)",
+      "originalPrice": 105000,
+      "price": 60000,
+      "discountRate": 43,
+      "rank": 14,
+      "salesCount": null,
+      "reviewCount": 75,
+      "popularityNote": "키디키디 실시간 랭킹 14위·리뷰 75건(2026-12-22 17시대 확인)",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-23",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2504888439&lowerVendNo=LV23036845"
+    },
+    {
+      "id": "bebement-wireless-dryer-2026-12",
+      "type": "groupbuy",
+      "title": "[베베먼트] 아기 무선 드라이기 (치치네 공구)",
+      "brand": "베베먼트",
+      "category": "위생",
+      "categories": [
+        "위생",
+        "생활"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "저소음·3단계 온도·무선 아기 드라이기 공구가 79,000원→69,000원(무료배송)",
+      "keywords": [
+        "베베먼트",
+        "무선드라이기",
+        "아기드라이기",
+        "치치네"
+      ],
+      "image": "images/05_bebement_dryer.jpg",
+      "imageAlt": "베베먼트 아기 무선 드라이기 (베이지 제품 단독컷)",
+      "originalPrice": 79000,
+      "price": 69000,
+      "discountRate": 13,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": null,
+      "popularityNote": "공구 구매페이지 '마감까지 2일' 카운트다운·공구 공지(치치네 블로그) 2026-12-21~24 확인",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-24",
+      "url": "https://itto-8.celebrity.place/m/goods/content.asp?guid=783160&gc=2417"
+    },
+    {
+      "id": "utdun-kids-iron-2026-12",
+      "type": "groupbuy",
+      "title": "[곰이 X UTDUN] 엇던 키즈 리포좀 철분 엽산 비타민C 3상자(90포)",
+      "brand": "UTDUN 엇던",
+      "category": "간식",
+      "categories": [
+        "간식",
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "베리맛 키즈 철분 스틱 3개월분 공구, 정상가 54,000원→39,000원",
+      "keywords": [
+        "엇던",
+        "UTDUN",
+        "키즈철분",
+        "비타민C",
+        "리포좀"
+      ],
+      "image": "images/06_utdun_iron.jpg",
+      "imageAlt": "UTDUN 엇던 키즈 리포좀 철분 엽산 비타민C 3상자(90포) 제품컷",
+      "originalPrice": 54000,
+      "price": 39000,
+      "discountRate": 28,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 0,
+      "popularityNote": "네이버 스마트스토어 상품 리뷰 0건(신규 공구 상품, 2026-12-22 확인)",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-26",
+      "url": "https://smartstore.naver.com/utdunkorea/products/13937812340"
+    },
+    {
+      "id": "pinpin-cherry-duckdown",
+      "type": "item",
+      "title": "[핀핀] 체리토리 후드 헤비 덕다운 (솜털 85%)",
+      "brand": "핀핀(FINFIN) · 키디키디",
+      "category": "외투",
+      "categories": [
+        "외투",
+        "방한"
+      ],
+      "seasons": [
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "솜털 85% 후드 헤비 덕다운, 99,900원→74,900원(브랜드데이 쿠폰 적용 시 69,900원)",
+      "keywords": [
+        "핀핀",
+        "덕다운",
+        "후드패딩",
+        "체리토리",
+        "방한"
+      ],
+      "image": "images/07_pinpin_duckdown.jpg",
+      "imageAlt": "핀핀 체리토리 후드 헤비 덕다운 (체리 프린트 후드 패딩 모델 착용컷)",
+      "originalPrice": 99900,
+      "price": 74900,
+      "discountRate": 25,
+      "rank": 2,
+      "salesCount": null,
+      "reviewCount": 31,
+      "popularityNote": "키디키디 실시간 랭킹 2위·리뷰 31건(2026-12-22 17시대 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2610603463&lowerVendNo=LV22036019"
+    },
+    {
+      "id": "gap-ez-padding-boots",
+      "type": "item",
+      "title": "GAP 이즈 패딩 방한부츠",
+      "brand": "갭 키즈(GAP KIDS) · 키디키디",
+      "category": "신발",
+      "categories": [
+        "신발",
+        "방한"
+      ],
+      "seasons": [
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "기모 안감 패딩 방한부츠, 99,000원→42,900원(쿠폰 적용 시 36,460원)",
+      "keywords": [
+        "GAP",
+        "갭키즈",
+        "방한부츠",
+        "패딩부츠",
+        "겨울신발"
+      ],
+      "image": "images/08_gap_boots.jpg",
+      "imageAlt": "GAP 이즈 패딩 방한부츠 (블랙·핑크·아이보리 3컬러)",
+      "originalPrice": 99000,
+      "price": 42900,
+      "discountRate": 57,
+      "rank": 41,
+      "salesCount": null,
+      "reviewCount": 19,
+      "popularityNote": "키디키디 실시간 랭킹 41위·리뷰 19건(2026-12-22 17시대 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2511155494&lowerVendNo=LV25017634"
+    },
+    {
+      "id": "happyprince-sand-knit-beanie",
+      "type": "item",
+      "title": "[size 48-54] 해피프린스 샌드 니트 아기 비니",
+      "brand": "해피프린스 · 키디키디",
+      "category": "모자",
+      "categories": [
+        "모자",
+        "방한"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "돌 전후",
+      "point": "80% 클리어런스 니트 비니, 13,600원→2,720원",
+      "keywords": [
+        "해피프린스",
+        "니트비니",
+        "아기비니",
+        "클리어런스"
+      ],
+      "image": "images/09_happyprince_beanie.jpg",
+      "imageAlt": "해피프린스 샌드 니트 아기 비니 (브라운 니트 비니 모델 착용컷)",
+      "originalPrice": 13600,
+      "price": 2720,
+      "discountRate": 80,
+      "rank": 146,
+      "salesCount": null,
+      "reviewCount": 50,
+      "popularityNote": "키디키디 실시간 랭킹 146위·리뷰 50건(2026-12-22 17시대 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2212665193&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "cocohoney-mochi-heart-inner",
+      "type": "item",
+      "title": "[재입고][5+1] 코코하니 모찌스판 하트 실내복",
+      "brand": "코코하니 · 키디키디",
+      "category": "잠옷",
+      "categories": [
+        "잠옷"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "5+1 교차가능한 모찌스판 사계절 실내복, 17,900원→13,900원",
+      "keywords": [
+        "코코하니",
+        "실내복",
+        "모찌스판",
+        "하트실내복"
+      ],
+      "image": "images/10_cocohoney_inner.jpg",
+      "imageAlt": "코코하니 모찌스판 하트 실내복 (하트 패턴 실내복 두 아동 착용컷)",
+      "originalPrice": 17900,
+      "price": 13900,
+      "discountRate": 22,
+      "rank": 15,
+      "salesCount": null,
+      "reviewCount": 160,
+      "popularityNote": "키디키디 실시간 랭킹 15위·리뷰 160건(2026-12-22 17시대 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2610606380&lowerVendNo=LV26022225"
+    },
+    {
+      "id": "bebenuvo-heating-stroller-liner",
+      "type": "item",
+      "title": "베베누보 자가 발열 극세사 유모차 라이너",
+      "brand": "베베누보",
+      "category": "외출",
+      "categories": [
+        "외출",
+        "나들이",
+        "방한"
+      ],
+      "seasons": [
+        "겨울"
+      ],
+      "ageTag": "전연령",
+      "point": "겨울 유모차시트용 자가발열 극세사 라이너, 42,900원→29,900원",
+      "keywords": [
+        "베베누보",
+        "유모차라이너",
+        "극세사",
+        "발열",
+        "겨울외출"
+      ],
+      "image": "images/11_bebenuvo_liner.jpg",
+      "imageAlt": "베베누보 자가 발열 극세사 유모차 라이너 (곰·구름 패턴 라이너 단독컷)",
+      "originalPrice": 42900,
+      "price": 29900,
+      "discountRate": 30,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 14,
+      "popularityNote": "베베누보 공식몰 상품 후기 14건(2026-12-22 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.withnstore.com/shop/shopdetail.html?branduid=10722310"
+    },
+    {
+      "id": "duri-safe-shower-handle",
+      "type": "item",
+      "title": "두리 안전 샤워 목욕핸들 (+목욕의자 & 실리콘가드 증정)",
+      "brand": "두리(DURI) · 오늘의집",
+      "category": "생활",
+      "categories": [
+        "생활",
+        "위생"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "전연령",
+      "point": "아기 목욕 보조 안전 핸들, 87,000원→79,900원(목욕의자·실리콘가드 증정)",
+      "keywords": [
+        "두리",
+        "목욕핸들",
+        "샤워핸들",
+        "오늘의집",
+        "목욕의자"
+      ],
+      "image": "images/12_duri_handle.jpg",
+      "imageAlt": "두리 안전 샤워 목욕핸들 (목욕의자에 앉은 아기와 목욕핸들)",
+      "originalPrice": 87000,
+      "price": 79900,
+      "discountRate": 8,
+      "rank": 16,
+      "salesCount": null,
+      "reviewCount": 97,
+      "popularityNote": "오늘의집 목욕용품 랭킹 구매 16위·리뷰 97건(평점 4.9, 2026-12-22 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://store.ohou.se/goods/3107387"
+    },
+    {
+      "id": "stayfree-babycam",
+      "type": "item",
+      "title": "스테이프리 안심 베이비캠 (NO-WiFi 독립형 베이비모니터)",
+      "brand": "스테이프리(stayfree)",
+      "category": "위생",
+      "categories": [
+        "위생",
+        "생활"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "와이파이·앱 없이 전용 모니터로 확인하는 베이비캠, 99,000원→79,000원",
+      "keywords": [
+        "스테이프리",
+        "베이비캠",
+        "베이비모니터",
+        "홈캠",
+        "NO-WiFi"
+      ],
+      "image": "images/13_stayfree_cam.jpg",
+      "imageAlt": "스테이프리 안심 베이비캠 (카메라 본체와 전용 모니터)",
+      "originalPrice": 99000,
+      "price": 79000,
+      "discountRate": 20,
+      "rank": null,
+      "salesCount": 115,
+      "reviewCount": 762,
+      "popularityNote": "네이버 스마트스토어 '최근 1주간 115명 구매'·'최근 3일간 판매 BEST 상품'·리뷰 762건(평점 4.91, 2026-12-22 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://smartstore.naver.com/stay-free/products/13585704583"
+    },
+    {
+      "id": "nucare-mykids-choco-24",
+      "type": "item",
+      "title": "뉴케어 마이키즈 초코맛 150ml (24팩)",
+      "brand": "대상웰라이프 뉴케어",
+      "category": "간식",
+      "categories": [
+        "간식",
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "아이 영양간식 초코맛 24팩, 성장대전 특가 51,000원→32,900원",
+      "keywords": [
+        "뉴케어",
+        "마이키즈",
+        "초코맛",
+        "영양간식",
+        "대상웰라이프"
+      ],
+      "image": "images/14_mykids_drink.png",
+      "imageAlt": "뉴케어 마이키즈 초코맛 150ml 24팩 제품 박스컷",
+      "originalPrice": 51000,
+      "price": 32900,
+      "discountRate": 35,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 336,
+      "popularityNote": "대상웰라이프 공식몰 상품 리뷰 336건(2026-12-22 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.wellife.co.kr/products/view/G2001000246"
+    }
+  ]
 }
