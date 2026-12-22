@@ -4,7 +4,10 @@
 진행 중인 공구(공동구매)와 상시 육아템을 모아 보여주고, **마감일이 지난 공구는 자동으로 숨깁니다.**
 
 - 라이브: https://slwl120001-arch.github.io/agit-items/
-- GitHub: https://github.com/slwl120001-arch/agit-items
+- GitHub 배포 위치: https://github.com/slwl120001-arch/slwl120001-arch.github.io/tree/main/agit-items
+  - 연결된 GitHub App 토큰에 신규 레포 생성 권한이 없어(`403 Resource not accessible by integration`), 같은 GitHub Pages 사이트의 `slwl120001-arch.github.io` 레포 **`agit-items/` 하위 폴더**로 배포했습니다. (라이브 URL은 동일)
+  - 전용 레포 `slwl120001-arch/agit-items`가 열리면 이 폴더의 파일을 그대로 옮겨 `main` / root Pages로 올리면 됩니다.
+- 로컬 작업 사본: `/workspace/repo_agit_items/`
 - 블로그: https://blog.naver.com/ajk15
 - 유지비 0원: GitHub Pages (`main` 브랜치 / root) · 순수 HTML/CSS/JS · 빌드 도구 없음
 - **`meal-lab` 레포와는 완전히 별도**로 동작합니다.
