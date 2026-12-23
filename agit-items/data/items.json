@@ -3535,6 +3535,365 @@
       "startDate": null,
       "endDate": null,
       "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2102587297&lowerVendNo=LV18011357"
+    },
+    {
+      "id": "happyprince-dudu-set-2026-12",
+      "type": "groupbuy",
+      "title": "해피프린스 두두 아기 상하복 (size 80-110)",
+      "brand": "해피프린스 · 키디키디",
+      "category": "한벌옷",
+      "categories": [
+        "한벌옷",
+        "상의",
+        "하의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "해피프린스 두두 아기 상하복(80~110), 36,000원→21,600원(40% 할인) · 12/21~12/27 · 10% 더블쿠폰 중복 시 19,600원",
+      "keywords": [
+        "해피프린스",
+        "두두",
+        "아기상하복",
+        "한벌옷",
+        "키디키디"
+      ],
+      "image": "images/101_happyprince_dudu_set.jpg",
+      "imageAlt": "해피프린스 두두 아기 상하복 (size 80-110) 공식 상품 이미지",
+      "originalPrice": 36000,
+      "price": 21600,
+      "discountRate": 40,
+      "rank": 61,
+      "salesCount": null,
+      "reviewCount": 80,
+      "popularityNote": "[국민템] 해피프린스 두두 아기 상하복 — 리뷰 80건·평점 4.9·BEST·HIT, 키디키디 실시간 랭킹 61위, 12/21~12/27 40% 즉시할인 쿠폰 시 21,600원(2026-12-23 13시대 확인)",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2310653485&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "happyprince-mellow-beloa-set-2026-12",
+      "type": "groupbuy",
+      "title": "해피프린스 멜로우 더블 벨로아 셋업 (size 80-130)",
+      "brand": "해피프린스 · 키디키디",
+      "category": "한벌옷",
+      "categories": [
+        "한벌옷",
+        "상의",
+        "하의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "해피프린스 멜로우 더블 벨로아 셋업(80~130), 36,000원→28,800원(20% 할인) · 12/21~12/27 · 10% 더블쿠폰 중복 시 26,800원",
+      "keywords": [
+        "해피프린스",
+        "멜로우",
+        "벨로아",
+        "셋업",
+        "키디키디"
+      ],
+      "image": "images/102_happyprince_mellow_beloa_set.jpg",
+      "imageAlt": "해피프린스 멜로우 더블 벨로아 셋업 (size 80-130) 공식 상품 이미지",
+      "originalPrice": 36000,
+      "price": 28800,
+      "discountRate": 20,
+      "rank": 85,
+      "salesCount": null,
+      "reviewCount": 61,
+      "popularityNote": "[급상승 라이징템] 해피프린스 멜로우 더블 벨로아 셋업 — NEW, 리뷰 61건·평점 4.9·BEST, 키디키디 실시간 랭킹 143→85위(58계단↑), 20% 즉시할인 쿠폰 시 28,800원(2026-12-23 13시대 확인)",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2510131974&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "happyprince-minkfluffy-balaclava-2026-12",
+      "type": "groupbuy",
+      "title": "해피프린스 밍크플러피 니트 아기 바라클라바 (size 46-52)",
+      "brand": "해피프린스 · 키디키디",
+      "category": "모자",
+      "categories": [
+        "모자",
+        "방한"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "해피프린스 밍크플러피 니트 아기 바라클라바(46~52), 23,800원→22,610원(5% 할인) · 12/14~12/27 · 더블쿠폰 중복 시 20,610원",
+      "keywords": [
+        "해피프린스",
+        "밍크플러피",
+        "바라클라바",
+        "방한모자",
+        "키디키디"
+      ],
+      "image": "images/103_happyprince_mink_fluffy_balaclava.jpg",
+      "imageAlt": "해피프린스 밍크플러피 니트 아기 바라클라바 (size 46-52) 공식 상품 이미지",
+      "originalPrice": 23800,
+      "price": 22610,
+      "discountRate": 5,
+      "rank": 55,
+      "salesCount": null,
+      "reviewCount": 113,
+      "popularityNote": "[국민템] 해피프린스 밍크플러피 니트 아기 바라클라바 — 잔망민주PICK, 리뷰 113건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 55위, 12/14~12/27 5% 즉시할인 쿠폰 시 22,610원(2026-12-23 13시대 확인)",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2510138720&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "pinfin-winter-pokdak-pants-4",
+      "type": "groupbuy",
+      "title": "핀핀 윈터에디션 폭닥 고쟁이팬츠 4종",
+      "brand": "핀핀(FINFIN) · 키디키디",
+      "category": "하의",
+      "categories": [
+        "하의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "핀핀 윈터에디션 폭닥 고쟁이팬츠 4종, 29,900원→15,000원(50% 할인) · 12/03~12/31 · 즉시할인 8,000원",
+      "keywords": [
+        "핀핀",
+        "윈터에디션",
+        "폭닥",
+        "고쟁이팬츠",
+        "키디키디"
+      ],
+      "image": "images/104_pinpin_pokdak_pants.jpg",
+      "imageAlt": "핀핀 윈터에디션 폭닥 고쟁이팬츠 4종 공식 상품 이미지",
+      "originalPrice": 29900,
+      "price": 15000,
+      "discountRate": 50,
+      "rank": 79,
+      "salesCount": null,
+      "reviewCount": 135,
+      "popularityNote": "[숨은보석] 핀핀 윈터에디션 폭닥 고쟁이팬츠 4종 — 라스트사이즈, 리뷰 135건·평점 4.9, 키디키디 실시간 랭킹 79위, 29,900원→15,000원(50% 할인)(2026-12-23 13시대 확인)",
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2609570523&lowerVendNo=LV22036019"
+    },
+    {
+      "id": "spao-soft-corduroy-crop-hoodzip-spmzf4tku2",
+      "type": "groupbuy",
+      "title": "스파오키즈 소프트 코듀로이 크롭 후드집업 SPMZF4TKU2",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "상의",
+      "categories": [
+        "상의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 소프트 코듀로이 크롭 후드집업, 39,900원→9,970원(75% 할인) · 11/30~12/31 · 12월 4주차 더블 20% 쿠폰 시 7,980원",
+      "keywords": [
+        "스파오키즈",
+        "코듀로이",
+        "크롭후드집업",
+        "SPMZF4TKU2",
+        "키디키디"
+      ],
+      "image": "images/105_spao_corduroy_crop_hoodzip.jpg",
+      "imageAlt": "스파오키즈 소프트 코듀로이 크롭 후드집업 SPMZF4TKU2 공식 상품 이미지",
+      "originalPrice": 39900,
+      "price": 9970,
+      "discountRate": 75,
+      "rank": 60,
+      "salesCount": null,
+      "reviewCount": 52,
+      "popularityNote": "[숨은보석] 스파오키즈 소프트 코듀로이 크롭 후드집업 — 리뷰 52건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 60위, 39,900원→9,970원(75% 할인)(2026-12-23 13시대 확인)",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2509091823&lowerVendNo=LV16003626"
+    },
+    {
+      "id": "spao-cut-long-wide-jeans-sptjg49ku3",
+      "type": "groupbuy",
+      "title": "스파오키즈 절개 롱 와이드 진 SPTJG49KU3",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "하의",
+      "categories": [
+        "하의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 절개 롱 와이드 진, 49,900원→24,900원(50% 할인) · 12/22~12/31",
+      "keywords": [
+        "스파오키즈",
+        "절개",
+        "롱와이드진",
+        "SPTJG49KU3",
+        "키디키디"
+      ],
+      "image": "images/106_spao_cut_long_wide_jeans.jpg",
+      "imageAlt": "스파오키즈 절개 롱 와이드 진 SPTJG49KU3 공식 상품 이미지",
+      "originalPrice": 49900,
+      "price": 24900,
+      "discountRate": 50,
+      "rank": 83,
+      "salesCount": null,
+      "reviewCount": 10,
+      "popularityNote": "[숨은보석] 스파오키즈 절개 롱 와이드 진 — 리뷰 10건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 83위, 49,900원→24,900원(50% 할인)(2026-12-23 13시대 확인)",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2608549300&lowerVendNo=LV16003579"
+    },
+    {
+      "id": "nepa-snowpop-short-down-kmf2051",
+      "type": "groupbuy",
+      "title": "NEPA KIDS 네파키즈 공용 스노우팝 숏다운 점퍼 KMF2051",
+      "brand": "네파키즈(NEPA KIDS) · 키디키디",
+      "category": "외투",
+      "categories": [
+        "외투",
+        "방한"
+      ],
+      "seasons": [
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "네파키즈 공용 스노우팝 숏다운 점퍼 KMF2051, 199,000원→60,800원(69% 할인) · 12/22~12/31 · 네파키즈 36% 즉시할인",
+      "keywords": [
+        "네파키즈",
+        "스노우팝",
+        "숏다운",
+        "KMF2051",
+        "키디키디"
+      ],
+      "image": "images/107_nepa_snowpop_short_down.jpg",
+      "imageAlt": "NEPA KIDS 네파키즈 공용 스노우팝 숏다운 점퍼 KMF2051 공식 상품 이미지",
+      "originalPrice": 199000,
+      "price": 60800,
+      "discountRate": 69,
+      "rank": 14,
+      "salesCount": null,
+      "reviewCount": 6,
+      "popularityNote": "[급상승 라이징템] 네파키즈 공용 스노우팝 숏다운 점퍼 KMF2051 — 리뷰 6건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 14위 신규 진입(2026-12-23 00시대 200위 밖→14위), 199,000원→60,800원(69% 할인)(2026-12-23 13시대 확인)",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2611666055&lowerVendNo=LV21028210"
+    },
+    {
+      "id": "modernhouse-kidsbeauty-makeup-box",
+      "type": "item",
+      "title": "모던하우스 키즈뷰티 프로페셔널 메이크업 박스",
+      "brand": "모던하우스 · 키디키디",
+      "category": "생활",
+      "categories": [
+        "생활",
+        "나들이"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "모던하우스 키즈뷰티 프로페셔널 메이크업 박스, 29,900원 · SNS 7천만뷰 대란템 · 12월 4주차 모던 브랜드데이 더블 27% 쿠폰 시 21,830원",
+      "keywords": [
+        "모던하우스",
+        "키즈뷰티",
+        "메이크업박스",
+        "화장놀이",
+        "키디키디"
+      ],
+      "image": "images/108_modernhouse_kidsbeauty_makeup_box.jpg",
+      "imageAlt": "모던하우스 키즈뷰티 프로페셔널 메이크업 박스 공식 상품 이미지",
+      "originalPrice": 29900,
+      "price": 29900,
+      "discountRate": 0,
+      "rank": 86,
+      "salesCount": null,
+      "reviewCount": 407,
+      "popularityNote": "[국민템] 모던하우스 키즈뷰티 프로페셔널 메이크업 박스 — SNS 7천만뷰 대란템, 리뷰 407건·평점 4.9·BEST·HIT, 키디키디 실시간 랭킹 86위, 29,900원(브랜드데이 27% 쿠폰 시 21,830원)(2026-12-23 13시대 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2110820108&lowerVendNo=LV19018124"
+    },
+    {
+      "id": "spao-aurora-lower-grade-backpack-spakga9kg1",
+      "type": "item",
+      "title": "스파오키즈 오로라 저학년 백팩 SPAKGA9KG1",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "외출",
+      "categories": [
+        "외출",
+        "나들이"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 오로라 저학년 백팩, 69,900원 · 12월 4주차 더블 10% 쿠폰 시 62,910원 · 2027 새학기 입학 선점",
+      "keywords": [
+        "스파오키즈",
+        "오로라",
+        "저학년백팩",
+        "SPAKGA9KG1",
+        "키디키디"
+      ],
+      "image": "images/109_spao_aurora_lower_grade_backpack.jpg",
+      "imageAlt": "스파오키즈 오로라 저학년 백팩 SPAKGA9KG1 공식 상품 이미지",
+      "originalPrice": 69900,
+      "price": 69900,
+      "discountRate": 0,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 8,
+      "popularityNote": "[숨은보석] 스파오키즈 오로라 저학년 백팩 — 2027 새학기 입학 선점, 리뷰 8건·평점 5.0·BEST(실시간 랭킹 200위 밖), 69,900원(간절기 더블 10% 쿠폰 시 62,910원)(2026-12-23 13시대 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://link.coupang.com/a/jH02qdBO8a",
+      "affiliate": {
+        "network": "coupang"
+      }
+    },
+    {
+      "id": "spao-thinlight-hood-jacket-spjpg4tku1",
+      "type": "item",
+      "title": "스파오키즈 씬라이트 후드 재킷 SPJPG4TKU1",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "외투",
+      "categories": [
+        "외투",
+        "상의"
+      ],
+      "seasons": [
+        "봄",
+        "여름"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 씬라이트 후드 재킷, 49,900원 · 봄 간절기 선점 · 마지막 물량",
+      "keywords": [
+        "스파오키즈",
+        "씬라이트",
+        "후드재킷",
+        "SPJPG4TKU1",
+        "키디키디"
+      ],
+      "image": "images/110_spao_thinlight_hood_jacket.jpg",
+      "imageAlt": "스파오키즈 씬라이트 후드 재킷 SPJPG4TKU1 공식 상품 이미지",
+      "originalPrice": 49900,
+      "price": 49900,
+      "discountRate": 0,
+      "rank": 78,
+      "salesCount": null,
+      "reviewCount": 110,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 씬라이트 후드 재킷 — 봄 간절기, 리뷰 110건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 148→78위(70계단↑), 49,900원(2026-12-23 13시대 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2607492864&lowerVendNo=LV16003579"
     }
   ]
 }
