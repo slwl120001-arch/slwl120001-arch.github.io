@@ -229,7 +229,8 @@
     chatLoaded: false,
     chatFilter: 'all', // 안건(topic) 필터
     chatKind: 'general',
-    chatReply: null    // { id, from, preview }
+    chatReply: null,   // { id, from, preview }
+    chatShowClosed: false // 완료(🟢 통과) 안건 펼쳐 보기
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -793,6 +794,7 @@
     state.chatFilter = 'all';
     state.chatKind = 'general';
     state.chatReply = null;
+    state.chatShowClosed = false;
     state.remoteLoaded = false;
     state.lastSync = null;
     state.openHandoff = null;
@@ -1811,6 +1813,28 @@
     return last === 'pass';
   }
 
+  // 마감(🟢 통과(종료))된 안건 목록 — 최근 순
+  function chatClosedTopics() {
+    var seen = {}, out = [];
+    for (var i = state.chat.length - 1; i >= 0; i--) {
+      var tp = String(state.chat[i].topic || '').trim();
+      if (!tp || seen[tp]) continue;
+      seen[tp] = true;
+      if (chatTopicClosed(tp)) out.push(tp);
+    }
+    return out;
+  }
+
+  function chatClosedInfo() {
+    var topics = chatClosedTopics();
+    var msgs = 0;
+    state.chat.forEach(function (m) {
+      var tp = String(m.topic || '').trim();
+      if (tp && topics.indexOf(tp) !== -1) msgs++;
+    });
+    return { topics: topics, count: topics.length, msgs: msgs };
+  }
+
   function renderChatBadge() {
     var badge = $('chatBadge');
     if (!badge) return;
@@ -1886,6 +1910,19 @@
         note.textContent = '';
       }
     }
+
+    var cinfo = chatClosedInfo();
+    var bar = $('chatCleanBar');
+    var tgl = $('chatClosedToggle');
+    var clr = $('chatClosedClear');
+    if (bar) bar.hidden = cinfo.count === 0;
+    if (tgl) {
+      tgl.textContent = state.chatShowClosed ? '완료 숨김 ON' : ('완료 ' + cinfo.count + '개 보기');
+      tgl.classList.toggle('is-on', state.chatShowClosed);
+      tgl.setAttribute('aria-pressed', state.chatShowClosed ? 'true' : 'false');
+      tgl.title = state.chatShowClosed ? '완료된 안건 숨기기' : '완료된 안건 펼쳐 보기';
+    }
+    if (clr) clr.title = '완료된 안건 ' + cinfo.count + '개(메시지 ' + cinfo.msgs + '건) 삭제';
 
     var dl = $('chatTopicList');
     if (dl) {
@@ -1984,17 +2021,29 @@
       return;
     }
 
+    var closedTopics = chatClosedTopics();
     var list = state.chat.filter(function (m) {
-      if (state.chatFilter === 'all') return true;
+      if (state.chatFilter === 'all') {
+        if (!state.chatShowClosed) {
+          var tp0 = String(m.topic || '').trim();
+          if (tp0 && closedTopics.indexOf(tp0) !== -1) return false;
+        }
+        return true;
+      }
       return String(m.topic || '').trim() === state.chatFilter;
     });
 
     if (!list.length) {
       var empty = document.createElement('div');
       empty.className = 'chat-empty';
-      empty.textContent = state.chatFilter === 'all'
-        ? '아직 메시지가 없어요. 첫 메시지를 남겨 보세요.'
-        : '「' + state.chatFilter + '」 안건의 메시지가 없어요.';
+      if (state.chatFilter === 'all' && !state.chatShowClosed && closedTopics.length) {
+        var cmsgs = chatClosedInfo().msgs;
+        empty.textContent = '진행 중인 메시지가 없어요. 완료된 안건 ' + closedTopics.length + '개(메시지 ' + cmsgs + '건)는 「완료 ' + closedTopics.length + '개 보기」로 펼쳐 볼 수 있어요.';
+      } else {
+        empty.textContent = state.chatFilter === 'all'
+          ? '아직 메시지가 없어요. 첫 메시지를 남겨 보세요.'
+          : '「' + state.chatFilter + '」 안건의 메시지가 없어요.';
+      }
       log.appendChild(empty);
     } else {
       var frag = document.createDocumentFragment();
@@ -2106,6 +2155,35 @@
     updateChatCount();
     state.chatFilter = topic || 'all';
     renderChat(true);
+  }
+
+  /* 🧹 완료 안건 삭제 — 🟢 통과(종료)된 topic 메시지들만 RTDB /chat/{id}에서 삭제 */
+  function clearClosedChat() {
+    if (!fbDb || !currentDbRoot) { toast('연결을 확인해 주세요'); return; }
+    var info = chatClosedInfo();
+    if (!info.count) { toast('완료된 안건이 없습니다'); return; }
+    askConfirm('완료 안건 삭제', '완료된 안건 ' + info.count + '개(메시지 ' + info.msgs + '건)를 삭제할까요? 되돌릴 수 없어요.').then(function (ok) {
+      if (!ok) return;
+      var updates = {};
+      info.topics.forEach(function (tp) {
+        state.chat.forEach(function (m) {
+          if (String(m.topic || '').trim() === tp) updates[m.id] = null;
+        });
+      });
+      var ids = Object.keys(updates);
+      if (!ids.length) { toast('삭제할 메시지가 없습니다'); return; }
+      fbDb.ref(currentDbRoot + '/chat').update(updates).then(function () {
+        toast('완료된 안건 ' + info.count + '개(메시지 ' + ids.length + '건)를 삭제했습니다');
+        if (state.chatFilter !== 'all' && info.topics.indexOf(state.chatFilter) !== -1) {
+          state.chatFilter = 'all';
+          if ($('chatTopic')) $('chatTopic').value = '';
+        }
+        if (!chatClosedTopics().length) state.chatShowClosed = false;
+        renderChat();
+      }).catch(function (err) {
+        toast('삭제 실패 — ' + (((err && err.code) === 'PERMISSION_DENIED') ? '권한이 없습니다' : '연결을 확인해 주세요'));
+      });
+    });
   }
 
   function deleteChat(cid) {
@@ -2385,6 +2463,11 @@
       sendChat();
     });
     $('chatText').addEventListener('input', updateChatCount);
+    $('chatClosedToggle').addEventListener('click', function () {
+      state.chatShowClosed = !state.chatShowClosed;
+      renderChat();
+    });
+    $('chatClosedClear').addEventListener('click', clearClosedChat);
     $('chatFrom').addEventListener('change', function () {
       state.me = mkey($('chatFrom').value) || state.me;
       lsSet(LS.me, state.me);

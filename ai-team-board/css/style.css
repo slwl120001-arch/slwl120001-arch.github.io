@@ -1410,6 +1410,18 @@ select.input {
 }
 .chat-tip { margin-top: 0; line-height: 1.5; }
 
+.chat-clean-bar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.chat-clean-bar[hidden] { display: none; }
+.chat-clean-toggle, .chat-clean-del {
+  height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: #fbfcfe; color: var(--ink-2); font-size: 11.5px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; cursor: pointer;
+}
+.chat-clean-toggle:hover { background: #f1f3f7; border-color: #d6dae3; }
+.chat-clean-toggle.is-on { background: var(--done-bg); border-color: var(--done-line); color: #1b6b34; }
+.chat-clean-del { color: #a32a2a; border-color: #f3cfcf; background: #fdf6f6; }
+.chat-clean-del:hover { background: #fdecec; border-color: #e9b4b4; }
+
 .chat-topics {
   display: flex; gap: 5px; overflow-x: auto; padding-bottom: 2px;
   scrollbar-width: none; -webkit-overflow-scrolling: touch;
