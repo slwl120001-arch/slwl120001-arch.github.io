@@ -3787,6 +3787,41 @@
       "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2611666055&lowerVendNo=LV21028210"
     },
     {
+      "id": "modernhouse-kidsbeauty-makeup-box",
+      "type": "item",
+      "title": "모던하우스 키즈뷰티 프로페셔널 메이크업 박스",
+      "brand": "모던하우스 · 키디키디",
+      "category": "생활",
+      "categories": [
+        "생활",
+        "나들이"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "모던하우스 키즈뷰티 프로페셔널 메이크업 박스, 29,900원 · SNS 7천만뷰 대란템 · 12월 4주차 모던 브랜드데이 더블 27% 쿠폰 시 21,830원",
+      "keywords": [
+        "모던하우스",
+        "키즈뷰티",
+        "메이크업박스",
+        "화장놀이",
+        "키디키디"
+      ],
+      "image": "images/108_modernhouse_kidsbeauty_makeup_box.jpg",
+      "imageAlt": "모던하우스 키즈뷰티 프로페셔널 메이크업 박스 공식 상품 이미지",
+      "originalPrice": 29900,
+      "price": 29900,
+      "discountRate": 0,
+      "rank": 86,
+      "salesCount": null,
+      "reviewCount": 407,
+      "popularityNote": "[국민템] 모던하우스 키즈뷰티 프로페셔널 메이크업 박스 — SNS 7천만뷰 대란템, 리뷰 407건·평점 4.9·BEST·HIT, 키디키디 실시간 랭킹 86위, 29,900원(브랜드데이 27% 쿠폰 시 21,830원)(2026-12-23 13시대 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2110820108&lowerVendNo=LV19018124"
+    },
+    {
       "id": "spao-aurora-lower-grade-backpack-spakga9kg1",
       "type": "item",
       "title": "스파오키즈 오로라 저학년 백팩 SPAKGA9KG1",
@@ -3823,6 +3858,42 @@
       "affiliate": {
         "network": "coupang"
       }
+    },
+    {
+      "id": "spao-thinlight-hood-jacket-spjpg4tku1",
+      "type": "item",
+      "title": "스파오키즈 씬라이트 후드 재킷 SPJPG4TKU1",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "외투",
+      "categories": [
+        "외투",
+        "상의"
+      ],
+      "seasons": [
+        "봄",
+        "여름"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 씬라이트 후드 재킷, 49,900원 · 봄 간절기 선점 · 마지막 물량",
+      "keywords": [
+        "스파오키즈",
+        "씬라이트",
+        "후드재킷",
+        "SPJPG4TKU1",
+        "키디키디"
+      ],
+      "image": "images/110_spao_thinlight_hood_jacket.jpg",
+      "imageAlt": "스파오키즈 씬라이트 후드 재킷 SPJPG4TKU1 공식 상품 이미지",
+      "originalPrice": 49900,
+      "price": 49900,
+      "discountRate": 0,
+      "rank": 78,
+      "salesCount": null,
+      "reviewCount": 110,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 씬라이트 후드 재킷 — 봄 간절기, 리뷰 110건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 148→78위(70계단↑), 49,900원(2026-12-23 13시대 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2607492864&lowerVendNo=LV16003579"
     }
   ]
 }
