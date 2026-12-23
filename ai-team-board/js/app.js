@@ -1753,7 +1753,7 @@
      메시지·이름·미리보기는 전부 textContent로만 그린다(innerHTML 금지). */
 
   var CHAT_LIMIT = 100;
-  var CHAT_MAX_LEN = 1000;
+  var CHAT_MAX_LEN = 5000;
   var CHAT_KINDS = [
     { id: 'general', label: '일반', mark: '', cls: 'k-general' },
     { id: 'fix',     label: '수정요청', mark: '🔴', cls: 'k-fix' },
