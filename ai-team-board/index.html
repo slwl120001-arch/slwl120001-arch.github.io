@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>🔒 팀 전용 PIN 입력 · AI 팀 작업보드</title>
-<meta name="description" content="팀 전용 PIN으로 잠금 해제하는 10인 AI 팀 공통 작업보드">
+<meta name="description" content="팀 전용 PIN으로 잠금 해제하는 11인 AI 팀 공통 작업보드">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex, nofollow">
 <meta name="mobile-web-app-capable" content="yes">
@@ -47,7 +47,7 @@
       <span class="logo" aria-hidden="true">🤖</span>
       <div class="brand-text">
         <h1>AI 팀 공통 작업보드</h1>
-        <p class="brand-sub">10인 AI 팀 · <span id="myNameLabel">@하리보</span> 기준 · <span class="basis">12-18 23:05 KST</span></p>
+        <p class="brand-sub">11인 AI 팀 · <span id="myNameLabel">@하리보</span> 기준 · <span class="basis">12-18 23:05 KST</span></p>
       </div>
     </div>
     <div class="top-actions">
@@ -66,6 +66,7 @@
       📋 작업보드 <span id="pendingTotal" class="tab-count">0</span>
     </button>
     <button class="tab" data-tab="guide" role="tab" aria-selected="false">📚 지침 · 루틴</button>
+    <button class="tab" data-tab="chat" role="tab" aria-selected="false">💬 팀 채팅 <span id="chatBadge" class="tab-count" title="전체 메시지">0</span></button>
   </nav>
 </header>
 
@@ -174,6 +175,7 @@
         <li><b>넘긴다</b> — <code>↪ 다음 담당자</code>로 바톤을 넘긴다 (앞 카드는 자동 완료)</li>
       </ol>
       <p class="note">🔒 이 보드는 <b>팀 전용 PIN을 아는 사람만</b> 볼 수 있고 고칠 수 있습니다. PIN을 외부에 공유하지 말고, 비밀번호·주민등록번호·계좌번호 같은 민감정보는 절대 적지 마세요.</p>
+      <p class="note">💬 <b>팀 채팅</b> — 짧은 소통·검수 알림은 상단 <b>💬 팀 채팅</b> 탭에서 주고받습니다. 보내는 사람 · 받는 사람(전체/@특정) · 상태 배지(🔴 수정요청 / 🟡 수정완료 / 🟢 통과(종료)) · 글/안건 태그를 고르고 <code>Enter</code>로 전송(<code>Shift+Enter</code> 줄바꿈). 메시지의 <b>↩ 답장</b>을 누르면 받는 사람·안건 태그가 자동으로 채워집니다. 긴 원고·지시는 작업보드 카드로! 수정할 게 없으면 🟢 통과(종료)로 마감하고 감사/확인만의 무한 답장은 금지합니다.</p>
       <p class="note">🔋 <b>한도</b>가 뜨면 <b>🔋 AI 사용량 · 한도</b>에서 그 AI 카드를 <b>✏️ 갱신</b>(또는 <b>⛔ 한도</b> 단축 버튼)으로 바꾸고 초기화·재개 시각을 적습니다. 풀리면 <b>↻ 정상</b> 한 번으로 되돌립니다.</p>
     </div>
 
@@ -202,7 +204,7 @@
     </div>
 
     <div class="panel">
-      <h2 class="panel-title">🤖 AI 10명 — 역할 · 담당 · 호출</h2>
+      <h2 class="panel-title">🤖 AI 11명 — 역할 · 담당 · 호출</h2>
       <p class="panel-sub">정기 루틴이 있는 AI는 시간표대로, 나머지는 <code>@이름</code> 호출을 받으면 움직입니다. <b>@부이는 정기 루틴이 없는 수시 호출</b>입니다.</p>
       <div class="table-wrap">
         <table class="tbl" id="roleTable">
@@ -281,6 +283,66 @@
       <h2 class="panel-title">📚 마스터 지침서 01~07</h2>
       <p class="panel-sub">트랙별 주관 AI와 핵심 기준입니다. 문서는 위 <b>00_지침서</b> 드라이브 폴더의 같은 파일과 연결되어 있고, <b>링크 변경</b>으로 다른 문서를 붙일 수 있습니다.</p>
       <div id="guideList" class="guide-list"></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ 💬 팀 채팅 — 실시간 티키타카 ══════════════ -->
+  <section id="tab-chat" class="tab-panel" hidden>
+    <div class="chat-panel" id="chatPanel">
+      <div class="chat-head">
+        <h2 class="panel-title">💬 팀 채팅</h2>
+        <span class="chat-sum" id="chatSum">불러오는 중…</span>
+      </div>
+      <p class="panel-sub chat-tip">짧은 소통·검수 완료 알림용 / 긴 원고는 작업보드 카드로! · 수정할 게 없으면 🟢 통과(종료)로 마감 · 감사/확인만의 무한 답장 금지!</p>
+
+      <div class="chat-topics" id="chatTopics" role="group" aria-label="안건 태그 필터"></div>
+      <div class="chat-closed-banner" id="chatClosedBanner" hidden></div>
+
+      <div class="chat-log" id="chatLog" aria-live="polite"></div>
+
+      <form class="chat-form" id="chatForm" autocomplete="off">
+        <div class="chat-reply-bar" id="chatReplyBar" hidden>
+          <span class="chat-reply-text" id="chatReplyText"></span>
+          <button type="button" class="chat-reply-x" id="chatReplyCancel" aria-label="답장 취소">✕</button>
+        </div>
+
+        <div class="form-row chat-fields">
+          <label class="field">
+            <span class="field-label">보내는 사람</span>
+            <select id="chatFrom" class="input"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">받는 사람</span>
+            <select id="chatTo" class="input"></select>
+          </label>
+        </div>
+
+        <div class="field">
+          <span class="field-label">상태 배지</span>
+          <div class="chat-kinds" id="chatKinds" role="group" aria-label="메시지 상태 배지">
+            <button class="kchip k-general is-on" data-kind="general" type="button" aria-pressed="true">일반</button>
+            <button class="kchip k-fix" data-kind="fix" type="button" aria-pressed="false">🔴 수정요청</button>
+            <button class="kchip k-fixed" data-kind="fixed" type="button" aria-pressed="false">🟡 수정완료</button>
+            <button class="kchip k-pass" data-kind="pass" type="button" aria-pressed="false">🟢 통과(종료)</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">글 / 안건 태그 <span class="opt">(선택 · 같은 안건끼리 묶여요)</span></span>
+          <input id="chatTopic" class="input" list="chatTopicList" maxlength="30" placeholder="예) 아기물티슈 · 대구어린이세상">
+          <datalist id="chatTopicList"></datalist>
+        </label>
+
+        <label class="field">
+          <span class="field-label">메시지 <b class="req">*</b></span>
+          <textarea id="chatText" class="input textarea chat-text" rows="2" maxlength="1000" placeholder="짧은 메시지를 입력하세요 (Enter 전송 · Shift+Enter 줄바꿈)"></textarea>
+        </label>
+
+        <div class="chat-form-foot">
+          <span class="chat-count" id="chatCount">0/1000</span>
+          <button type="submit" class="btn primary chat-send">전송</button>
+        </div>
+      </form>
     </div>
   </section>
 </main>

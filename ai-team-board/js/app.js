@@ -24,7 +24,7 @@
   };
 
   // PIN도 비밀 경로 키도 코드에 넣지 않는다. PIN 입력값의 SHA-256 해시만 경로 키로 쓴다.
-  var LS = { me: 'atb.v1.me', unlock: 'atb.v2.unlock' };
+  var LS = { me: 'atb.v1.me', unlock: 'atb.v2.unlock', chatRead: 'atb.v1.chatRead' };
 
   var USER = { id: 'user', name: '정규 님', role: '대표', detail: '직접 지시 · 최종 결정', color: '#15171c' };
 
@@ -35,6 +35,7 @@
     { id: 'guknae2', name: '국내비서2', role: 'PC 크롬 · 밑줄쫙 블로그 + 유람이 클립', detail: 'slwl1260 트랙 — 밑줄쫙 · 유람이 제작', color: '#0C8599' },
     { id: 'guknae3', name: '국내비서3', role: '유튜브 「통역관」 전담',           detail: '@통역관-o3f 그리스·로마 신화 · 정규 님 직접 지시', color: '#1098AD' },
     { id: 'kiring',  name: '키링',     role: '블로그 · 스레드 루틴 · 서이추', detail: '루틴 수행', color: '#C2255C' },
+    { id: 'bird',    name: '버드',     role: 'ajk15 발행 전 검수 · 댓글 답글 · 일일보고', detail: '네이버 AI 버드 — 서이추 제외 · 검수 10:30·15:30·20:00 · 일일보고 22:00', color: '#5C940D' },
     { id: 'bui',     name: '부이',     role: '고화질 이미지 제작 (수시 호출)', detail: '정기 루틴 없음 · 필요할 때만 호출', color: '#F08C00' },
     { id: 'gpt',     name: 'GPT',      role: '검수',                 detail: '오타 · 링크 · 기준 검수', color: '#2F9E44' },
     { id: 'claude',  name: '클로드',   role: '글감 · I2V · 자막 프롬프트', detail: '프롬프트 제작', color: '#D9480F' },
@@ -87,6 +88,7 @@
     guknae2: { text: '밑줄쫙(휴지기 12/18~20) · 유람이 11:30·21:45 선작업 (PC 크롬) — 한도 회복 후 I2V', no: false },
     guknae3: { text: '수시 — 정규 님이 직접 지시 (「통역관」 유튜브 전담 · 한도 대기)', no: false },
     kiring:  { text: '수시 — 블로그 · 스레드 · 서이추', no: false },
+    bird:    { text: '매일 10:30 · 15:30 · 20:00 발행 전 검수 · 22:00 일일보고 · 방문자 댓글 답글(수시) · 서이추 제외', no: false },
     bui:     { text: '수시 호출 — 정기 루틴 없음', no: true },
     gpt:     { text: '수시 — 2차 대본·자막·훅 텍스트 검수', no: false },
     claude:  { text: '수시 — 글감 · I2V · 자막 프롬프트', no: false },
@@ -177,8 +179,18 @@
   var PEOPLE = {};
   [USER].concat(MEMBERS).forEach(function (p) { PEOPLE[p.id] = p; });
 
+  // 12-23 이전에 한글 이름('버드')으로 저장된 카드 호환 — 이름으로 들어와도 정식 멤버 id로 찾는다
+  var MEMBER_ALIAS = { '버드': 'bird' };
+  function mkey(v) {
+    var k = String(v == null ? '' : v);
+    if (PEOPLE[k]) return k;
+    if (MEMBER_ALIAS[k]) return MEMBER_ALIAS[k];
+    for (var i = 0; i < MEMBERS.length; i++) if (MEMBERS[i].name === k) return MEMBERS[i].id;
+    return k;
+  }
   function person(id) {
-    return PEOPLE[id] || { id: id, name: id, role: '', color: '#6d7482' };
+    var k = mkey(id);
+    return PEOPLE[k] || { id: id, name: id || '', role: '', color: '#6d7482' };
   }
   function statusLabel(id) {
     for (var i = 0; i < STATUSES.length; i++) if (STATUSES[i].id === id) return STATUSES[i].label;
@@ -212,7 +224,12 @@
     remoteLoaded: false,
     openHandoff: null,
     openBody: {},
-    editingGuide: null
+    editingGuide: null,
+    chat: [],          // 최근 100개 팀 채팅 메시지 (createdAt 오름차순)
+    chatLoaded: false,
+    chatFilter: 'all', // 안건(topic) 필터
+    chatKind: 'general',
+    chatReply: null    // { id, from, preview }
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -587,6 +604,7 @@
 
   var fbApp = null, fbDb = null;
   var boardRef = null;
+  var chatRef = null;
   var currentVaultKey = null;   // SHA-256(pin + PIN_SALT) — 화면·DOM·window에 노출하지 않음
   var currentDbRoot = null;     // vault/<key>/board
   var boardMounted = false;
@@ -762,6 +780,7 @@
 
   function teardownBoard() {
     if (boardRef) { try { boardRef.off(); } catch (e) {} boardRef = null; }
+    if (chatRef) { try { chatRef.off(); } catch (e) {} chatRef = null; }
     if (usageTimer) { clearInterval(usageTimer); usageTimer = null; }
     state.tasks = {};
     state.guides = {};
@@ -769,6 +788,11 @@
     state.checks = {};
     state.notes = {};
     state.meta = {};
+    state.chat = [];
+    state.chatLoaded = false;
+    state.chatFilter = 'all';
+    state.chatKind = 'general';
+    state.chatReply = null;
     state.remoteLoaded = false;
     state.lastSync = null;
     state.openHandoff = null;
@@ -794,10 +818,21 @@
       setSync('error');
       render();
     });
+
+    // 💬 팀 채팅 — 같은 보안 경로 아래 /chat, 최근 100개만 구독
+    chatRef = fbDb.ref(currentDbRoot + '/chat').limitToLast(CHAT_LIMIT);
+    chatRef.on('value', function (snap) {
+      handleChat(snap.val());
+    }, function () {
+      state.chatLoaded = true;
+      renderChat();
+      renderChatBadge();
+    });
   }
 
   function detachDb() {
     if (boardRef) { try { boardRef.off(); } catch (e) {} boardRef = null; }
+    if (chatRef) { try { chatRef.off(); } catch (e) {} chatRef = null; }
   }
 
   function handleRemote(root) {
@@ -967,9 +1002,9 @@
     return c;
   }
 
-  function pendingFor(memberId) {
+  function pendingFor(memberKey) {
     return taskListArray().filter(function (t) {
-      return t.to === memberId && t.status !== 'done';
+      return mkey(t.to) === memberKey && t.status !== 'done';
     }).length;
   }
 
@@ -1008,7 +1043,7 @@
 
   function cardHTML(t) {
     var from = person(t.from), to = person(t.to);
-    var mine = (t.to === state.me);
+    var mine = (mkey(t.to) === state.me);
     var title = t.title || (t.body || '').split('\n')[0].slice(0, 46);
     var body = t.body || '';
     var redundantBody = body.indexOf('\n') === -1 && body.length <= 46;
@@ -1026,7 +1061,7 @@
 
     var handoffOpen = state.openHandoff === t.id;
     var toOpts = MEMBERS.map(function (m) {
-      var def = (m.id === (t.to === 'gpt' ? 'haribo' : 'gpt')) ? ' selected' : '';
+      var def = (m.id === (mkey(t.to) === 'gpt' ? 'haribo' : 'gpt')) ? ' selected' : '';
       return '<option value="' + m.id + '"' + def + '>@' + esc(m.name) + ' · ' + esc(m.role) + '</option>';
     }).join('');
 
@@ -1077,9 +1112,9 @@
       return;
     }
     var list = taskListArray().filter(function (t) {
-      if (state.filterMember !== 'all' && t.to !== state.filterMember) {
+      if (state.filterMember !== 'all' && mkey(t.to) !== state.filterMember) {
         // 내가 보낸 것도 보이게: 필터는 '받는 쪽' 기준이 원칙
-        if (t.from !== state.filterMember) return false;
+        if (mkey(t.from) !== state.filterMember) return false;
       }
       if (state.filterStatus !== 'all' && t.status !== state.filterStatus) return false;
       return true;
@@ -1154,7 +1189,7 @@
     var who = target === 'all' ? '전체' : '@' + person(target).name;
     var list = taskListArray().filter(function (t) {
       if (t.status === 'done') return false;
-      if (target !== 'all' && t.to !== target) return false;
+      if (target !== 'all' && mkey(t.to) !== target) return false;
       return true;
     });
     var order = { wait: 0, doing: 1, review: 2, done: 3 };
@@ -1182,7 +1217,7 @@
       });
     }
     var whoId = target === 'all' ? null : target;
-    var cl = checksArray().filter(function (c) { return !whoId || c.who === whoId; })
+    var cl = checksArray().filter(function (c) { return !whoId || mkey(c.who) === whoId; })
       .sort(function (a, b) { return (a.who || '').localeCompare(b.who || '') || (a.createdAt || 0) - (b.createdAt || 0); });
     if (cl.length) {
       lines.push('■ 오늘 자가 체크 항목 (' + todayYmd() + ') — 마치면 보드에서 내 항목을 직접 체크');
@@ -1557,7 +1592,7 @@
   }
 
   function checksFor(whoId) {
-    return checksArray().filter(function (c) { return c.who === whoId; })
+    return checksArray().filter(function (c) { return mkey(c.who) === whoId; })
       .sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
   }
 
@@ -1607,7 +1642,7 @@
     }
     var core = ['haribo', 'biseo', 'guknae1', 'guknae2', 'guknae3'];
     var whoIds = core.slice();
-    all.forEach(function (c) { if (whoIds.indexOf(c.who) === -1) whoIds.push(c.who); });
+    all.forEach(function (c) { var w = mkey(c.who); if (whoIds.indexOf(w) === -1) whoIds.push(w); });
 
     var html = whoIds.map(function (id) {
       var list = checksFor(id);
@@ -1644,7 +1679,7 @@
     checkModalNew = !c;
     checkEditingId = c ? c.id : null;
     $('cId').value = c ? c.id : '';
-    $('cWho').value = c ? c.who : (state.me === 'user' ? 'haribo' : state.me);
+    $('cWho').value = c ? mkey(c.who) : (state.me === 'user' ? 'haribo' : state.me);
     $('cTitle').value = c ? (c.title || '') : '';
     $('cDetail').value = c ? (c.detail || '') : '';
     $('cEvidence').value = c ? (c.evidence || '') : '';
@@ -1658,7 +1693,7 @@
   }
 
   function saveCheck() {
-    var who = $('cWho').value;
+    var who = mkey($('cWho').value);
     var title = $('cTitle').value.trim();
     var detail = $('cDetail').value.trim();
     var evidence = $('cEvidence').value.trim();
@@ -1713,6 +1748,374 @@
     checkEditingId = null;
   }
 
+  /* ─────────────── 💬 팀 채팅 — 실시간 티키타카 ───────────────
+     Firebase RTDB /vault/{key}/board/chat · 최근 100개(limitToLast)만 구독.
+     메시지·이름·미리보기는 전부 textContent로만 그린다(innerHTML 금지). */
+
+  var CHAT_LIMIT = 100;
+  var CHAT_MAX_LEN = 1000;
+  var CHAT_KINDS = [
+    { id: 'general', label: '일반', mark: '', cls: 'k-general' },
+    { id: 'fix',     label: '수정요청', mark: '🔴', cls: 'k-fix' },
+    { id: 'fixed',   label: '수정완료', mark: '🟡', cls: 'k-fixed' },
+    { id: 'pass',    label: '통과(종료)', mark: '🟢', cls: 'k-pass' }
+  ];
+
+  function chatKind(id) {
+    for (var i = 0; i < CHAT_KINDS.length; i++) if (CHAT_KINDS[i].id === id) return CHAT_KINDS[i];
+    return CHAT_KINDS[0];
+  }
+
+  function handleChat(raw) {
+    var obj = (raw && typeof raw === 'object') ? raw : {};
+    var arr = Object.keys(obj).map(function (k) {
+      var m = obj[k];
+      if (!m || typeof m !== 'object') return null;
+      if (!m.id) m.id = k;
+      return m;
+    }).filter(function (m) { return m && m.id && typeof m.text === 'string'; });
+    arr.sort(function (a, b) {
+      return (a.createdAt || 0) - (b.createdAt || 0) || String(a.id).localeCompare(String(b.id));
+    });
+    state.chat = arr.slice(-CHAT_LIMIT);
+    state.chatLoaded = true;
+    renderChat();
+    renderChatBadge();
+    if (isChatTabOpen()) markChatRead();
+  }
+
+  function isChatTabOpen() {
+    var panel = $('tab-chat');
+    return !!(panel && !panel.hidden);
+  }
+
+  function chatTopics() {
+    var seen = {}, out = [];
+    for (var i = state.chat.length - 1; i >= 0; i--) {
+      var tp = String(state.chat[i].topic || '').trim();
+      if (!tp || seen[tp]) continue;
+      seen[tp] = true;
+      out.push(tp);
+    }
+    return out; // 최근 사용 순
+  }
+
+  // 같은 안건의 마지막 상태 메시지(일반 제외)가 통과(종료)면 마감된 안건
+  function chatTopicClosed(topic) {
+    var last = null;
+    state.chat.forEach(function (m) {
+      if (String(m.topic || '').trim() !== topic) return;
+      var k = m.kind || 'general';
+      if (k !== 'general') last = k;
+    });
+    return last === 'pass';
+  }
+
+  function renderChatBadge() {
+    var badge = $('chatBadge');
+    if (!badge) return;
+    var total = state.chat.length;
+    var lastRead = parseInt(lsGet(LS.chatRead) || '0', 10) || 0;
+    var unread = 0;
+    state.chat.forEach(function (m) {
+      if ((m.createdAt || 0) > lastRead && mkey(m.from) !== state.me) unread++;
+    });
+    badge.textContent = String(unread > 0 ? unread : total);
+    badge.classList.toggle('is-unread', unread > 0);
+    badge.title = unread > 0
+      ? ('안 읽은 메시지 ' + unread + '개 · 전체 ' + total + '개')
+      : ('전체 메시지 ' + total + '개');
+    var sum = $('chatSum');
+    if (sum) {
+      if (!state.chatLoaded) sum.textContent = '불러오는 중…';
+      else sum.textContent = '메시지 ' + total + '개 · 안건 ' + chatTopics().length + '개';
+    }
+  }
+
+  function markChatRead() {
+    if (!state.chat.length) { renderChatBadge(); return; }
+    var newest = 0;
+    state.chat.forEach(function (m) { if ((m.createdAt || 0) > newest) newest = m.createdAt || 0; });
+    var cur = parseInt(lsGet(LS.chatRead) || '0', 10) || 0;
+    if (newest > cur) lsSet(LS.chatRead, String(newest));
+    renderChatBadge();
+  }
+
+  function renderChatTopics() {
+    var box = $('chatTopics');
+    if (!box) return;
+    box.textContent = '';
+    var topics = chatTopics();
+
+    var allBtn = document.createElement('button');
+    allBtn.type = 'button';
+    allBtn.className = 'chip chat-topic-chip' + (state.chatFilter === 'all' ? ' is-on' : '');
+    allBtn.setAttribute('data-topic', 'all');
+    allBtn.setAttribute('aria-pressed', state.chatFilter === 'all' ? 'true' : 'false');
+    allBtn.textContent = '전체 ';
+    var allNum = document.createElement('span');
+    allNum.className = 'num';
+    allNum.textContent = String(state.chat.length);
+    allBtn.appendChild(allNum);
+    box.appendChild(allBtn);
+
+    topics.forEach(function (tp) {
+      var closed = chatTopicClosed(tp);
+      var count = 0;
+      state.chat.forEach(function (m) { if (String(m.topic || '').trim() === tp) count++; });
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip chat-topic-chip' + (state.chatFilter === tp ? ' is-on' : '') + (closed ? ' is-closed' : '');
+      b.setAttribute('data-topic', tp);
+      b.setAttribute('aria-pressed', state.chatFilter === tp ? 'true' : 'false');
+      b.textContent = (closed ? '🟢 ' : '#') + tp + ' ';
+      var n = document.createElement('span');
+      n.className = 'num';
+      n.textContent = String(count);
+      b.appendChild(n);
+      box.appendChild(b);
+    });
+
+    var note = $('chatClosedBanner');
+    if (note) {
+      if (state.chatFilter !== 'all' && chatTopicClosed(state.chatFilter)) {
+        note.hidden = false;
+        note.textContent = '🟢 「' + state.chatFilter + '」 안건은 통과(종료)로 마감됐어요.';
+      } else {
+        note.hidden = true;
+        note.textContent = '';
+      }
+    }
+
+    var dl = $('chatTopicList');
+    if (dl) {
+      dl.textContent = '';
+      topics.forEach(function (tp) {
+        var o = document.createElement('option');
+        o.value = tp;
+        dl.appendChild(o);
+      });
+    }
+  }
+
+  function chatMsgEl(m) {
+    var kind = chatKind(m.kind);
+    var from = person(m.from);
+    var toKey = m.to || 'all';
+    var isMine = mkey(m.from) === state.me;
+    var wrap = document.createElement('div');
+    wrap.className = 'chat-msg ' + kind.cls + (isMine ? ' is-mine' : '');
+    wrap.setAttribute('data-cid', m.id);
+
+    var meta = document.createElement('div');
+    meta.className = 'chat-meta';
+
+    if (kind.id !== 'general') {
+      var kb = document.createElement('span');
+      kb.className = 'chat-kind ' + kind.cls;
+      kb.textContent = kind.mark + ' ' + kind.label;
+      meta.appendChild(kb);
+    }
+
+    var toLabel = (toKey === 'all') ? '전체' : '@' + person(toKey).name;
+    var route = document.createElement('span');
+    route.className = 'chat-route';
+    route.textContent = '@' + from.name + ' → ' + toLabel;
+    meta.appendChild(route);
+
+    var tp = String(m.topic || '').trim();
+    if (tp) {
+      var tc = document.createElement('span');
+      tc.className = 'chat-topic-badge';
+      tc.textContent = '#' + tp;
+      meta.appendChild(tc);
+    }
+
+    var t = document.createElement('span');
+    t.className = 'chat-time';
+    t.textContent = fmtTime(m.createdAt);
+    meta.appendChild(t);
+
+    var acts = document.createElement('span');
+    acts.className = 'chat-acts';
+    var rb = document.createElement('button');
+    rb.type = 'button'; rb.className = 'chat-act'; rb.setAttribute('data-chat-act', 'reply');
+    rb.textContent = '↩ 답장';
+    acts.appendChild(rb);
+    var cp = document.createElement('button');
+    cp.type = 'button'; cp.className = 'chat-act'; cp.setAttribute('data-chat-act', 'copy');
+    cp.textContent = '📋 복사';
+    acts.appendChild(cp);
+    var del = document.createElement('button');
+    del.type = 'button'; del.className = 'chat-act chat-del'; del.setAttribute('data-chat-act', 'delete');
+    del.setAttribute('aria-label', '메시지 삭제'); del.textContent = '×';
+    acts.appendChild(del);
+    meta.appendChild(acts);
+    wrap.appendChild(meta);
+
+    if (m.replyTo) {
+      var rq = document.createElement('div');
+      rq.className = 'chat-quote';
+      var who = m.replyFrom ? '@' + person(m.replyFrom).name : '앞 메시지';
+      rq.textContent = '↩ ' + who + ': "' + String(m.replyPreview || '').slice(0, 60) + '"';
+      wrap.appendChild(rq);
+    }
+
+    var bubble = document.createElement('div');
+    bubble.className = 'chat-bubble';
+    bubble.textContent = String(m.text);
+    wrap.appendChild(bubble);
+    return wrap;
+  }
+
+  function renderChat(forceScroll) {
+    var log = $('chatLog');
+    if (!log) return;
+    renderChatTopics();
+    var atBottom = (log.scrollHeight - log.scrollTop - log.clientHeight) < 70;
+    log.textContent = '';
+
+    if (!state.chatLoaded) {
+      var loading = document.createElement('div');
+      loading.className = 'chat-empty';
+      loading.textContent = '메시지를 불러오는 중…';
+      log.appendChild(loading);
+      renderChatBadge();
+      return;
+    }
+
+    var list = state.chat.filter(function (m) {
+      if (state.chatFilter === 'all') return true;
+      return String(m.topic || '').trim() === state.chatFilter;
+    });
+
+    if (!list.length) {
+      var empty = document.createElement('div');
+      empty.className = 'chat-empty';
+      empty.textContent = state.chatFilter === 'all'
+        ? '아직 메시지가 없어요. 첫 메시지를 남겨 보세요.'
+        : '「' + state.chatFilter + '」 안건의 메시지가 없어요.';
+      log.appendChild(empty);
+    } else {
+      var frag = document.createDocumentFragment();
+      list.forEach(function (m) { frag.appendChild(chatMsgEl(m)); });
+      log.appendChild(frag);
+    }
+
+    if (forceScroll || atBottom) log.scrollTop = log.scrollHeight;
+    syncChatReplyBar();
+    renderChatBadge();
+  }
+
+  function paintChatKinds() {
+    var box = $('chatKinds');
+    if (!box) return;
+    box.querySelectorAll('.kchip').forEach(function (b) {
+      var on = b.getAttribute('data-kind') === state.chatKind;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  }
+
+  function syncChatReplyBar() {
+    var bar = $('chatReplyBar');
+    var txt = $('chatReplyText');
+    var inp = $('chatText');
+    if (!bar || !txt) return;
+    if (!state.chatReply) {
+      bar.hidden = true;
+      txt.textContent = '';
+      if (inp) inp.setAttribute('placeholder', '짧은 메시지를 입력하세요 (Enter 전송 · Shift+Enter 줄바꿈)');
+      return;
+    }
+    bar.hidden = false;
+    txt.textContent = '↩ @' + person(state.chatReply.from).name + ': "' + state.chatReply.preview + '"';
+    if (inp) inp.setAttribute('placeholder', '답장을 입력하세요 (Enter 전송 · Shift+Enter 줄바꿈)');
+  }
+
+  function updateChatCount() {
+    var inp = $('chatText');
+    var el = $('chatCount');
+    if (!inp || !el) return;
+    el.textContent = inp.value.length + '/' + CHAT_MAX_LEN;
+    el.classList.toggle('is-near', inp.value.length >= CHAT_MAX_LEN - 40);
+  }
+
+  function startChatReply(cid) {
+    var m = null;
+    for (var i = 0; i < state.chat.length; i++) if (state.chat[i].id === cid) { m = state.chat[i]; break; }
+    if (!m) return;
+    var preview = String(m.text || '').replace(/\s+/g, ' ').trim();
+    if (preview.length > 40) preview = preview.slice(0, 40) + '…';
+    state.chatReply = { id: m.id, from: m.from, preview: preview };
+
+    // 받는 사람: 상대가 나면 원래 받는 사람에게, 아니면 보낸 사람에게
+    var fromKey = mkey(m.from);
+    var target = (fromKey === state.me)
+      ? ((m.to && m.to !== 'all') ? mkey(m.to) : 'all')
+      : fromKey;
+    if ($('chatTo')) $('chatTo').value = target;
+
+    // 같은 안건으로 묶이도록 topic 자동 채움 + 필터 이동
+    var tp = String(m.topic || '').trim();
+    if (tp) {
+      if ($('chatTopic')) $('chatTopic').value = tp;
+      state.chatFilter = tp;
+    }
+    renderChat();
+    syncChatReplyBar();
+    var inp = $('chatText');
+    if (inp) inp.focus();
+  }
+
+  function sendChat() {
+    if (!fbDb || !currentDbRoot) { toast('연결을 확인해 주세요'); return; }
+    var inp = $('chatText');
+    var text = inp ? inp.value.trim() : '';
+    if (!text) { toast('메시지를 입력해 주세요'); if (inp) inp.focus(); return; }
+    if (text.length > CHAT_MAX_LEN) text = text.slice(0, CHAT_MAX_LEN);
+
+    var from = $('chatFrom') ? mkey($('chatFrom').value) : state.me;
+    if (!from || from === 'all') from = state.me;
+    var to = $('chatTo') ? ($('chatTo').value || 'all') : 'all';
+    var topic = $('chatTopic') ? $('chatTopic').value.trim().replace(/^#+/, '').slice(0, 30) : '';
+    var kind = chatKind(state.chatKind).id;
+
+    var chatBase = fbDb.ref(currentDbRoot + '/chat');
+    var key = chatBase.push().key;
+    var msg = {
+      id: key, from: from, to: to, text: text,
+      kind: kind, topic: topic, createdAt: Date.now()
+    };
+    if (state.chatReply) {
+      msg.replyTo = state.chatReply.id;
+      msg.replyFrom = state.chatReply.from;
+      msg.replyPreview = state.chatReply.preview;
+    }
+    chatBase.child(key).set(msg).then(function () {
+      toast('메시지를 보냈습니다');
+    }).catch(function (err) {
+      toast('전송 실패 — ' + (((err && err.code) === 'PERMISSION_DENIED') ? '권한이 없습니다' : '연결을 확인해 주세요'));
+    });
+
+    if (inp) inp.value = '';
+    state.chatReply = null;
+    state.chatKind = 'general';
+    paintChatKinds();
+    syncChatReplyBar();
+    updateChatCount();
+    state.chatFilter = topic || 'all';
+    renderChat(true);
+  }
+
+  function deleteChat(cid) {
+    askConfirm('메시지 삭제', '이 메시지를 지웁니다. 되돌릴 수 없습니다.').then(function (ok) {
+      if (!ok) return;
+      dbRemove('chat/' + cid);
+      toast('메시지를 삭제했습니다');
+    });
+  }
+
   function render() {
     renderUsage();
     renderUsageMemos();
@@ -1724,6 +2127,10 @@
     renderGuideTables();
     renderPaste();
     $('myNameLabel').textContent = '@' + person(state.me).name;
+    var cf = $('chatFrom');
+    if (cf && cf.value !== state.me) cf.value = state.me;
+    renderChatBadge();
+    if (isChatTabOpen()) renderChat();
   }
 
   /* ─────────────── 토스트 / 확인 ─────────────── */
@@ -1821,6 +2228,16 @@
     $('uBy').innerHTML = [USER].concat(MEMBERS).map(function (p) {
       return '<option value="' + p.id + '">' + esc(p.name) + (p.id === 'user' ? ' (본인)' : ' · ' + esc(p.role)) + '</option>';
     }).join('');
+
+    // 💬 팀 채팅 — 보내는 사람(내 이름 연동) · 받는 사람(전체/특정 AI/정규 님)
+    $('chatFrom').innerHTML = [USER].concat(MEMBERS).map(function (p) {
+      return '<option value="' + p.id + '">@' + esc(p.name) + (p.id === 'user' ? ' (본인)' : ' · ' + esc(p.role)) + '</option>';
+    }).join('');
+    $('chatFrom').value = state.me;
+    $('chatTo').innerHTML = '<option value="all">전체 (모든 팀원)</option>' + MEMBERS.map(function (m) {
+      return '<option value="' + m.id + '">@' + esc(m.name) + ' · ' + esc(m.role) + '</option>';
+    }).join('') + '<option value="user">@정규 님 · 대표</option>';
+    $('chatTo').value = 'all';
   }
 
   function bind() {
@@ -1835,7 +2252,9 @@
         });
         $('tab-board').hidden = tab !== 'board';
         $('tab-guide').hidden = tab !== 'guide';
+        $('tab-chat').hidden = tab !== 'chat';
         if (tab === 'guide') updatePasteBox();
+        if (tab === 'chat') { renderChat(true); markChatRead(); }
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
@@ -1957,6 +2376,59 @@
     $('btnRefreshPaste').addEventListener('click', function () { updatePasteBox(); toast('새로 고쳤습니다'); });
     $('btnCopyAll').addEventListener('click', function () { copyText($('pasteBox').value, 'AI에게 붙여넣을 글을 복사했습니다'); });
 
+    // 💬 팀 채팅 — 전송·답장·안건 필터·상태 배지
+    $('chatForm').addEventListener('submit', function (e) { e.preventDefault(); sendChat(); });
+    $('chatText').addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || e.shiftKey) return;
+      if (e.isComposing || e.keyCode === 229) return; // 한글 입력 조합 중 Enter는 글자 확정만
+      e.preventDefault();
+      sendChat();
+    });
+    $('chatText').addEventListener('input', updateChatCount);
+    $('chatFrom').addEventListener('change', function () {
+      state.me = mkey($('chatFrom').value) || state.me;
+      lsSet(LS.me, state.me);
+      render();
+      renderChat();
+      toast('내 이름을 ' + person(state.me).name + '(으)로 바꿨습니다');
+    });
+    $('chatKinds').addEventListener('click', function (e) {
+      var b = e.target.closest('.kchip');
+      if (!b) return;
+      state.chatKind = chatKind(b.getAttribute('data-kind')).id;
+      paintChatKinds();
+    });
+    $('chatTopics').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-topic]');
+      if (!b) return;
+      var tp = b.getAttribute('data-topic');
+      state.chatFilter = tp;
+      if ($('chatTopic')) $('chatTopic').value = (tp === 'all') ? '' : tp;
+      renderChat(true);
+    });
+    $('chatLog').addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-chat-act]');
+      var msgEl = e.target.closest('.chat-msg');
+      if (!btn || !msgEl) return;
+      var cid = msgEl.getAttribute('data-cid');
+      var act = btn.getAttribute('data-chat-act');
+      if (act === 'reply') startChatReply(cid);
+      else if (act === 'delete') deleteChat(cid);
+      else if (act === 'copy') {
+        var m = null;
+        for (var i = 0; i < state.chat.length; i++) if (state.chat[i].id === cid) { m = state.chat[i]; break; }
+        if (m) copyText(String(m.text || ''), '메시지를 복사했습니다');
+      }
+    });
+    $('chatReplyCancel').addEventListener('click', function () {
+      state.chatReply = null;
+      syncChatReplyBar();
+      var inp = $('chatText');
+      if (inp) inp.focus();
+    });
+    paintChatKinds();
+    updateChatCount();
+
     // 🔋 사용량 현황판
     $('usageGrid').addEventListener('click', function (e) {
       var btn = e.target.closest('[data-act]');
@@ -2022,7 +2494,9 @@
     $('fbMe').addEventListener('change', function () {
       state.me = $('fbMe').value;
       try { localStorage.setItem(LS.me, state.me); } catch (e) {}
+      if ($('chatFrom')) $('chatFrom').value = state.me;
       render();
+      renderChat();
       toast('내 이름을 ' + person(state.me).name + '(으)로 바꿨습니다');
     });
     $('btnReseed').addEventListener('click', function () {
@@ -2088,8 +2562,8 @@
     editingId = t.id;
     $('eId').value = t.id;
     $('eTitle').value = t.title || '';
-    $('eFrom').value = t.from;
-    $('eTo').value = t.to;
+    $('eFrom').value = mkey(t.from);
+    $('eTo').value = mkey(t.to);
     $('eTrack').value = t.track || '';
     $('eBody').value = t.body || '';
     $('eLink').value = t.link || '';
