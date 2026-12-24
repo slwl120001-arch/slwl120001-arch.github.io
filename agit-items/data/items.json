@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "items": [
     {
       "id": "pinpin-fruits-vest-2026-12",
@@ -282,7 +282,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHZYlfk9M4",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "happyprince-sand-knit-beanie",
@@ -387,7 +389,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jG6KPxXRBc",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "duri-safe-shower-handle",
@@ -423,7 +427,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jG6Mnr4Zy0",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "stayfree-babycam",
@@ -459,7 +465,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jG6NRylveS",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "nucare-mykids-choco-24",
@@ -983,7 +991,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHZZCnxdDw",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "spao-kudi-sweater",
@@ -1019,7 +1029,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHZ03xhEFU",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "pinfin-duckdown-snowpants",
@@ -1226,7 +1238,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHZ2gAk0NU",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "ouua-bear-glossy-padding",
@@ -1365,7 +1379,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHwKrzD6RM",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "bebenuvo-fleece-heating-mat",
@@ -1400,7 +1416,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHxhrGSuGW",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "bebenuvo-wide-baby-pillow",
@@ -1434,7 +1452,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHwLJyAr2y",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "bebenuvo-carbon-heating-mat",
@@ -1823,7 +1843,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHwQdF2GT6",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "modernhouse-steel-tray-2p",
@@ -1858,7 +1880,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHwH5dbOmW",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "gromimi-ppsu-straw-cup-200",
@@ -1894,7 +1918,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHwRmqA3Sm",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "gromimi-steel-straw-cup-200",
@@ -1930,7 +1956,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHZ4NyzJYa",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "kidsname-waterproof-sticker",
@@ -1965,7 +1993,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHw0foGkxg",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "shupen-kids-square-bag",
@@ -2217,7 +2247,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHwSzH7XDE",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "spao-kids-padded-varsity-jumper",
@@ -2396,7 +2428,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHZ51ykzIq",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "crocs-handle-it-rain-boots",
@@ -2432,7 +2466,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jHZ7pvFoPI",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "happyprince-devil-beanie-2026-12",
@@ -3180,7 +3216,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jH0aQAjyoK",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "foodcare-cle-vita-fingerpop-3",
@@ -3498,7 +3536,9 @@
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jH0h3g2vHE",
-      "affiliate": { "network": "coupang" }
+      "affiliate": {
+        "network": "coupang"
+      }
     },
     {
       "id": "theye-snowflower-underskirt-3tier",
@@ -3894,6 +3934,496 @@
       "startDate": null,
       "endDate": null,
       "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2607492864&lowerVendNo=LV16003579"
+    },
+    {
+      "id": "spao-warmtech-set-spxvgavku3",
+      "type": "groupbuy",
+      "title": "스파오키즈 WARMTECH 상하세트 SPXVGAVKU3",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "한벌옷",
+      "categories": [
+        "한벌옷",
+        "상의",
+        "하의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 WARMTECH 상하세트 SPXVGAVKU3, 19,900원→15,900원(20% 할인) · 12/24~12/27 · 오늘 11:32 공구 오픈 · 리뷰 29건·평점 5.0 BEST·HIT",
+      "keywords": [
+        "스파오키즈",
+        "WARMTECH",
+        "상하세트",
+        "SPXVGAVKU3",
+        "키디키디"
+      ],
+      "image": "images/111_spao_warmtech_set.jpg",
+      "imageAlt": "스파오키즈 WARMTECH 상하세트 SPXVGAVKU3 공식 상품 이미지",
+      "originalPrice": 19900,
+      "price": 15900,
+      "discountRate": 20,
+      "rank": 56,
+      "salesCount": null,
+      "reviewCount": 29,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 WARMTECH 상하세트 SPXVGAVKU3 — 리뷰 29건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 200위 밖→56위 신규 진입, 12/24 11:32 오픈 19,900원→15,900원(20% 할인)(2026-12-24 13:35 확인)",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2609562362&lowerVendNo=LV16003579"
+    },
+    {
+      "id": "happyprince-dubebe-boots",
+      "type": "groupbuy",
+      "title": "해피프린스 듀베베 아기 방한부츠 (one size)",
+      "brand": "해피프린스 · 키디키디",
+      "category": "신발",
+      "categories": [
+        "신발",
+        "방한"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "해피프린스 듀베베 아기 방한부츠(one size), 11,800원→5,900원(50% 할인) · 12/14~12/27 · 클리어런스 즉시할인 쿠폰",
+      "keywords": [
+        "해피프린스",
+        "듀베베",
+        "방한부츠",
+        "아기부츠",
+        "키디키디"
+      ],
+      "image": "images/112_happyprince_dubebe_boots.jpg",
+      "imageAlt": "해피프린스 듀베베 아기 방한부츠 (one size) 공식 상품 이미지",
+      "originalPrice": 11800,
+      "price": 5900,
+      "discountRate": 50,
+      "rank": 141,
+      "salesCount": null,
+      "reviewCount": 26,
+      "popularityNote": "[급상승 라이징템] 해피프린스 듀베베 아기 방한부츠 — 리뷰 26건·평점 5.0, 키디키디 실시간 랭킹 200위 밖→141위(49계단↑), 12/14~12/27 클리어런스 50% 할인 5,900원(2026-12-24 13:35 확인)",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2411560141&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "happyprince-moment-beanie",
+      "type": "groupbuy",
+      "title": "해피프린스 모먼트 골지 아기 비니 (size 46-52)",
+      "brand": "해피프린스 · 키디키디",
+      "category": "모자",
+      "categories": [
+        "모자",
+        "방한"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "해피프린스 모먼트 골지 아기 비니(46~52), 7,200원→3,600원(50% 할인) · 12/14~12/27 · 클리어런스 즉시할인 쿠폰",
+      "keywords": [
+        "해피프린스",
+        "모먼트",
+        "골지비니",
+        "아기비니",
+        "키디키디"
+      ],
+      "image": "images/113_happyprince_moment_beanie.jpg",
+      "imageAlt": "해피프린스 모먼트 골지 아기 비니 (size 46-52) 공식 상품 이미지",
+      "originalPrice": 7200,
+      "price": 3600,
+      "discountRate": 50,
+      "rank": 119,
+      "salesCount": null,
+      "reviewCount": 31,
+      "popularityNote": "[숨은보석] 해피프린스 모먼트 골지 아기 비니 — 리뷰 31건·평점 4.9·BEST, 키디키디 실시간 랭킹 119위(6계단↑), 7,200원→3,600원(50% 할인)(2026-12-24 13:35 확인)",
+      "startDate": "2026-12-14",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2602272383&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "happyprince-daily-moment-inner",
+      "type": "groupbuy",
+      "title": "해피프린스 데일리 모먼트 실내복 (size 80-130)",
+      "brand": "해피프린스 · 키디키디",
+      "category": "잠옷",
+      "categories": [
+        "잠옷"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "해피프린스 데일리 모먼트 실내복(80~130), 22,000원→13,200원(40% 할인) · 12/21~12/27 · 10% 더블쿠폰 중복 시 11,880원",
+      "keywords": [
+        "해피프린스",
+        "데일리모먼트",
+        "실내복",
+        "아기내복",
+        "키디키디"
+      ],
+      "image": "images/114_happyprince_daily_moment_inner.jpg",
+      "imageAlt": "해피프린스 데일리 모먼트 실내복 (size 80-130) 공식 상품 이미지",
+      "originalPrice": 22000,
+      "price": 13200,
+      "discountRate": 40,
+      "rank": 71,
+      "salesCount": null,
+      "reviewCount": 14,
+      "popularityNote": "[급상승 라이징템] 해피프린스 데일리 모먼트 실내복 — 리뷰 14건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 200위 밖→71위 신규 진입, 22,000원→13,200원(40% 할인)·10% 더블쿠폰 시 11,880원(2026-12-24 13:35 확인)",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2601246493&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "codi-dailywarm-inner",
+      "type": "groupbuy",
+      "title": "코디아이 데일리웜 실내복",
+      "brand": "코디아이 · 키디키디",
+      "category": "잠옷",
+      "categories": [
+        "잠옷"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "코디아이 데일리웜 실내복, 23,900원→11,810원(51% 할인) · 11/27~12/31 · 코디아이 F/W 실내복 15% 즉시할인",
+      "keywords": [
+        "코디아이",
+        "데일리웜",
+        "실내복",
+        "아기내복",
+        "키디키디"
+      ],
+      "image": "images/115_codi_dailywarm_inner.jpg",
+      "imageAlt": "코디아이 데일리웜 실내복 공식 상품 이미지",
+      "originalPrice": 23900,
+      "price": 11810,
+      "discountRate": 51,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 45,
+      "popularityNote": "[숨은보석] 코디아이 데일리웜 실내복 — 리뷰 45건·평점 5.0·BEST, 23,900원→11,810원(51% 할인), 11/27~12/31(실시간 랭킹 200위 밖)(2026-12-24 13:35 확인)",
+      "startDate": "2026-11-27",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2609573685&lowerVendNo=LV22035007"
+    },
+    {
+      "id": "spao-bear-crop-sweat-spmwf49kg1",
+      "type": "groupbuy",
+      "title": "스파오키즈 베어 크롭 스웨트셔츠 SPMWF49KG1",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "상의",
+      "categories": [
+        "상의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 베어 크롭 스웨트셔츠 SPMWF49KG1, 29,900원→7,470원(75% 할인) · 11/30~12/31 · 12월 4주차 더블 20% 쿠폰 시 5,980원",
+      "keywords": [
+        "스파오키즈",
+        "베어",
+        "크롭스웨트셔츠",
+        "SPMWF49KG1",
+        "키디키디"
+      ],
+      "image": "images/116_spao_bear_crop_sweat.jpg",
+      "imageAlt": "스파오키즈 베어 크롭 스웨트셔츠 SPMWF49KG1 공식 상품 이미지",
+      "originalPrice": 29900,
+      "price": 7470,
+      "discountRate": 75,
+      "rank": 79,
+      "salesCount": null,
+      "reviewCount": 29,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 베어 크롭 스웨트셔츠 — 리뷰 29건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 121→79위(42계단↑), 29,900원→7,470원(75% 할인)·더블쿠폰 시 5,980원(2026-12-24 13:35 확인)",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2509084455&lowerVendNo=LV16003579"
+    },
+    {
+      "id": "bebejou-own-turtleneck",
+      "type": "groupbuy",
+      "title": "베베쥬 오운터틀넥티셔츠",
+      "brand": "베베쥬 · 키디키디",
+      "category": "상의",
+      "categories": [
+        "상의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "베베쥬 오운터틀넥티셔츠, 20,600원→4,800원(77% 할인) · 12/24~12/28 06:00 · 무료배송",
+      "keywords": [
+        "베베쥬",
+        "오운",
+        "터틀넥",
+        "아동티셔츠",
+        "키디키디"
+      ],
+      "image": "images/117_bebejou_own_turtleneck.jpg",
+      "imageAlt": "베베쥬 오운터틀넥티셔츠 공식 상품 이미지",
+      "originalPrice": 20600,
+      "price": 4800,
+      "discountRate": 77,
+      "rank": 148,
+      "salesCount": null,
+      "reviewCount": 59,
+      "popularityNote": "[숨은보석] 베베쥬 오운터틀넥티셔츠 — 리뷰 59건·평점 5.0, 키디키디 실시간 랭킹 148위, 20,600원→4,800원(77% 할인), 12/24~12/28 06:00 한정(2026-12-24 13:35 확인)",
+      "startDate": "2026-12-24",
+      "endDate": "2026-12-28",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2609587968&lowerVendNo=LV20025570"
+    },
+    {
+      "id": "musinsa-kids-wide-denim-mkbnp3k04",
+      "type": "item",
+      "title": "무신사 스탠다드 키즈 와이드 데님 팬츠 (라이트 인디고)",
+      "brand": "무신사 스탠다드 키즈 · 무신사",
+      "category": "하의",
+      "categories": [
+        "하의"
+      ],
+      "seasons": [
+        "사계절",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "무신사 스탠다드 키즈 와이드 데님 팬츠 [라이트 인디고], 49,900원→42,390원(15% 할인) · 봄 간절기 데님 · 누적판매 1만 개 이상",
+      "keywords": [
+        "무신사스탠다드키즈",
+        "와이드데님",
+        "데님팬츠",
+        "아동청바지",
+        "무신사"
+      ],
+      "image": "images/118_musinsa_wide_denim.jpg",
+      "imageAlt": "무신사 스탠다드 키즈 와이드 데님 팬츠 (라이트 인디고) 공식 상품 이미지",
+      "originalPrice": 49900,
+      "price": 42390,
+      "discountRate": 15,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1604,
+      "popularityNote": "[국민템] 무신사 스탠다드 키즈 와이드 데님 팬츠 — 무신사 키즈 리뷰순 2위, 리뷰 1,604건·평점 4.9, 누적판매 1만 개 이상·2026년 10월 키즈 바지 월간 3위, 49,900원→42,390원(15% 할인)(2026-12-24 13:33 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/2668360"
+    },
+    {
+      "id": "vans-kids-classic-slipon",
+      "type": "item",
+      "title": "반스 키즈 클래식 슬립온 키즈 (체커보드) 블랙:화이트",
+      "brand": "반스 키즈(VANS KIDS) · 무신사",
+      "category": "신발",
+      "categories": [
+        "신발"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "반스 키즈 클래식 슬립온 키즈(체커보드), 49,000원→29,400원(40% 할인) · 쿠폰 적용 시 26,460원",
+      "keywords": [
+        "반스키즈",
+        "클래식슬립온",
+        "체커보드",
+        "아동신발",
+        "무신사"
+      ],
+      "image": "images/119_vans_classic_slipon.jpg",
+      "imageAlt": "반스 키즈 클래식 슬립온 키즈 (체커보드) 블랙:화이트 공식 상품 이미지",
+      "originalPrice": 49000,
+      "price": 29400,
+      "discountRate": 40,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1078,
+      "popularityNote": "[국민템] 반스 키즈 클래식 슬립온(체커보드) — 무신사 키즈 리뷰순 6위, 리뷰 1,078건·평점 4.9, 49,000원→29,400원(40% 할인)·쿠폰 적용 시 26,460원(2026-12-24 13:33 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/3364692"
+    },
+    {
+      "id": "shirokara-classic-backpack-m",
+      "type": "item",
+      "title": "시로카라 키즈 클래식백팩 M+",
+      "brand": "시로카라 키즈(CILOCALA) · 무신사",
+      "category": "외출",
+      "categories": [
+        "외출",
+        "나들이"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "시로카라 키즈 클래식백팩 M+, 79,000원 · 10% 쿠폰 적용 시 71,100원 · 2027 새학기 책가방 선점",
+      "keywords": [
+        "시로카라",
+        "클래식백팩",
+        "책가방",
+        "아동백팩",
+        "무신사"
+      ],
+      "image": "images/120_shirokara_classic_backpack.jpg",
+      "imageAlt": "시로카라 키즈 클래식백팩 M+ 공식 상품 이미지",
+      "originalPrice": 79000,
+      "price": 79000,
+      "discountRate": 0,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 323,
+      "popularityNote": "[숨은보석] 시로카라 키즈 클래식백팩 M+ — 무신사 키즈 백팩 리뷰순 1위, 리뷰 323건·평점 4.9, 79,000원(10% 쿠폰 시 71,100원), 2027 새학기 입학 선점(2026-12-24 13:33 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/3435362"
+    },
+    {
+      "id": "rms-ceramic-plate-4",
+      "type": "item",
+      "title": "알엠에스 세라믹 플레이트 4구 세트 (유아 식판)",
+      "brand": "알엠에스(RMS) · 29CM",
+      "category": "유아식",
+      "categories": [
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "알엠에스 Ceramic Plate 4 Section 세라믹 플레이트 4구 세트, 52,000원 → 25% 쿠폰 적용 시 39,000원 · 2027 새학기 식판 선점",
+      "keywords": [
+        "알엠에스",
+        "세라믹플레이트",
+        "4구식판",
+        "유아식판",
+        "29CM"
+      ],
+      "image": "images/121_rms_ceramic_plate_4.jpg",
+      "imageAlt": "알엠에스 세라믹 플레이트 4구 세트 (유아 식판) 공식 상품 이미지",
+      "originalPrice": 52000,
+      "price": 52000,
+      "discountRate": 0,
+      "rank": 5,
+      "salesCount": null,
+      "reviewCount": 1273,
+      "popularityNote": "[국민템] 알엠에스 세라믹 플레이트 4구 세트 — 29CM 키즈 실시간 베스트 5위·리뷰 1,273건·평점 5.0·하트 21,490, 52,000원(25% 쿠폰 시 39,000원), 새학기 식판 선점(2026-12-24 13:33 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/3678037"
+    },
+    {
+      "id": "lofa-newyear-ornament",
+      "type": "item",
+      "title": "로파 서울 2027 새해 양 액막이 오너먼트 LUCKY 포니&양 (목도리 증정)",
+      "brand": "로파 서울(LOFA SEOUL) · 29CM",
+      "category": "생활",
+      "categories": [
+        "생활"
+      ],
+      "seasons": [
+        "겨울",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "로파 서울 2027 새해 양 액막이 오너먼트, 25,500원→22,950원(10% 할인) · 5% 쿠폰 적용 시 21,810원 · 2027 정미년(양띠) 새해·설 선점",
+      "keywords": [
+        "로파서울",
+        "액막이",
+        "오너먼트",
+        "양띠",
+        "29CM"
+      ],
+      "image": "images/122_lofa_newyear_ornament.jpg",
+      "imageAlt": "로파 서울 2027 새해 양 액막이 오너먼트 LUCKY 포니&양 (목도리 증정) 공식 상품 이미지",
+      "originalPrice": 25500,
+      "price": 22950,
+      "discountRate": 10,
+      "rank": 22,
+      "salesCount": null,
+      "reviewCount": 646,
+      "popularityNote": "[국민템] 로파 서울 2027 새해 양 액막이 오너먼트 — 29CM 키즈 실시간 베스트 22위·리뷰 646건·평점 5.0·하트 19,170, 25,500원→22,950원(10% 할인)·쿠폰 시 21,810원, 2027 새해 선점(2026-12-24 13:33 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/3644518"
+    },
+    {
+      "id": "bebecook-kids-katsu",
+      "type": "item",
+      "title": "[베베쿡] 바르게 만든 꼬마돈까스",
+      "brand": "베베쿡 · 마켓컬리",
+      "category": "유아식",
+      "categories": [
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "베베쿡 바르게 만든 꼬마돈까스, 8,000원→7,200원(10% 할인) · 마켓컬리 후기 1,865건 · 무항생제 등심",
+      "keywords": [
+        "베베쿡",
+        "꼬마돈까스",
+        "유아간식",
+        "마켓컬리",
+        "냉동"
+      ],
+      "image": "images/123_bebecook_kids_katsu.jpg",
+      "imageAlt": "[베베쿡] 바르게 만든 꼬마돈까스 공식 상품 이미지",
+      "originalPrice": 8000,
+      "price": 7200,
+      "discountRate": 10,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1865,
+      "popularityNote": "[국민템] 베베쿡 바르게 만든 꼬마돈까스 — 마켓컬리 후기 1,865건(평점 표기 없음), 무항생제 등심·유정란·우리밀 빵가루, 8,000원→7,200원(10% 할인), 냉동 간편식(2026-12-24 13:37 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.kurly.com/goods/5095225"
+    },
+    {
+      "id": "putto-panthenol-lotion-200",
+      "type": "item",
+      "title": "퓨토 아기 48시간 고보습 진정 판테놀 로션 200ml",
+      "brand": "퓨토(Putto) · 아가방몰",
+      "category": "위생",
+      "categories": [
+        "위생"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "퓨토 아기 48시간 고보습 진정 판테놀 로션 200ml, 25,900원 · 아가방 공식몰 리뷰 182건·평점 5.0",
+      "keywords": [
+        "퓨토",
+        "판테놀",
+        "로션",
+        "아기로션",
+        "아가방"
+      ],
+      "image": "images/124_putto_panthenol_lotion.jpg",
+      "imageAlt": "퓨토 아기 48시간 고보습 진정 판테놀 로션 200ml 공식 상품 이미지",
+      "originalPrice": 25900,
+      "price": 25900,
+      "discountRate": 0,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 182,
+      "popularityNote": "[숨은보석] 퓨토 아기 48시간 고보습 진정 판테놀 로션 200ml — 아가방 공식몰 리뷰 182건·평점 5.0, 25,900원, 200ml 대용량 보습 로션(2026-12-24 13:39 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.agabangmall.com/product/퓨토-로션-200ml/52399/"
     }
   ]
 }
