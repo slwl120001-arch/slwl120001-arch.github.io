@@ -3,3 +3,4 @@ Allow: /
 
 Sitemap: https://slwl120001-arch.github.io/sitemap.xml
 Sitemap: https://slwl120001-arch.github.io/seoul-pick-lab/sitemap.xml
+Sitemap: https://slwl120001-arch.github.io/agit-items/sitemap.xml
