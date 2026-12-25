@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "items": [
     {
       "id": "pinpin-fruits-vest-2026-12",
@@ -4410,7 +4410,7 @@
         "사계절"
       ],
       "ageTag": "신생아·영아",
-      "point": "퓨토 아기 48시간 고보습 진정 판테놀 로션 200ml, 25,900원 · 아가방 공식몰 리뷰 182건·평점 5.0",
+      "point": "퓨토 아기 48시간 고보습 진정 판테놀 로션 200ml, 25,900원 · 아가방 공식몰 리뷰 393건·평점 5.0",
       "keywords": [
         "퓨토",
         "판테놀",
@@ -4425,14 +4425,540 @@
       "discountRate": 0,
       "rank": null,
       "salesCount": null,
-      "reviewCount": 182,
-      "popularityNote": "[숨은보석] 퓨토 아기 48시간 고보습 진정 판테놀 로션 200ml — 아가방 공식몰 리뷰 182건·평점 5.0, 25,900원, 200ml 대용량 보습 로션(2026-12-24 13:39 확인)",
+      "reviewCount": 393,
+      "popularityNote": "[숨은보석] 퓨토 아기 48시간 고보습 진정 판테놀 로션 200ml — 아가방 공식몰 리뷰 393건·평점 5.0, 25,900원, 200ml 대용량 보습 로션(2026-12-24 13:39 확인)",
       "startDate": null,
       "endDate": null,
       "url": "https://link.coupang.com/a/jJEJhslUxo",
       "affiliate": {
         "network": "coupang"
-      }
+      },
+      "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "happyprince-tene-velour-pants-2026-12",
+      "type": "groupbuy",
+      "title": "해피프린스 테네 더블 벨로아 바지 (size 80-130)",
+      "brand": "해피프린스 · 키디키디",
+      "category": "하의",
+      "categories": [
+        "하의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "해피프린스 테네 더블 벨로아 바지(80~130), 23,000원→13,800원(40% 할인) · 12/21~12/27 단독행사 · 10% 더블쿠폰 적용 시 12,420원",
+      "keywords": [
+        "해피프린스",
+        "테네",
+        "더블벨로아",
+        "벨로아바지",
+        "키디키디"
+      ],
+      "image": "images/125_happyprince_tene_velour_pants.jpg",
+      "imageAlt": "해피프린스 테네 더블 벨로아 바지 (size 80-130) 공식 상품 이미지",
+      "originalPrice": 23000,
+      "price": 13800,
+      "discountRate": 40,
+      "rank": 74,
+      "salesCount": null,
+      "reviewCount": 49,
+      "popularityNote": "[급상승 라이징템] 해피프린스 테네 더블 벨로아 바지 — 리뷰 49건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 90위→74위(16계단↑), 23,000원→13,800원(40% 할인)·10% 더블쿠폰 시 12,420원, 12/21~12/27 단독행사(2026-12-25 13:44 확인)",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-27",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2410536811&lowerVendNo=LV22036647"
+    },
+    {
+      "id": "spao-kudi-cable-sweater-spkwf4tku1",
+      "type": "groupbuy",
+      "title": "스파오키즈 쿠디 케이블 라운드넥 스웨터 SPKWF4TKU1",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "상의",
+      "categories": [
+        "상의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 울블렌드 쿠디 케이블 라운드넥 스웨터 SPKWF4TKU1, 39,900원→9,970원(75% 할인) · 11/30~12/31 · 12월 4주차 더블 20% 쿠폰 적용 시 7,980원",
+      "keywords": [
+        "스파오키즈",
+        "쿠디",
+        "케이블",
+        "스웨터",
+        "키디키디"
+      ],
+      "image": "images/126_spao_kudi_cable_sweater.jpg",
+      "imageAlt": "스파오키즈 쿠디 케이블 라운드넥 스웨터 SPKWF4TKU1 공식 상품 이미지",
+      "originalPrice": 39900,
+      "price": 9970,
+      "discountRate": 75,
+      "rank": 6,
+      "salesCount": null,
+      "reviewCount": 93,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 쿠디 케이블 라운드넥 스웨터 SPKWF4TKU1 — 리뷰 93건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 200위 밖→6위 신규 진입, 39,900원→9,970원(75% 할인)·더블 20% 쿠폰 시 7,980원(2026-12-25 13:44 확인)",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2508024815&lowerVendNo=LV16003626"
+    },
+    {
+      "id": "spao-pleats-skirt-spwhf49kg1",
+      "type": "groupbuy",
+      "title": "스파오키즈 플리츠 스커트 (속바지) SPWHF49KG1",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "하의",
+      "categories": [
+        "하의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 플리츠 스커트(속바지 포함) SPWHF49KG1, 39,900원→9,970원(75% 할인) · 11/30~12/31 · 12월 4주차 더블 20% 쿠폰 적용 시 7,980원",
+      "keywords": [
+        "스파오키즈",
+        "플리츠",
+        "스커트",
+        "속바지",
+        "키디키디"
+      ],
+      "image": "images/127_spao_pleats_skirt.jpg",
+      "imageAlt": "스파오키즈 플리츠 스커트 (속바지) SPWHF49KG1 공식 상품 이미지",
+      "originalPrice": 39900,
+      "price": 9970,
+      "discountRate": 75,
+      "rank": 3,
+      "salesCount": null,
+      "reviewCount": 20,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 플리츠 스커트 SPWHF49KG1 — 리뷰 20건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 200위 밖→3위 신규 진입, 39,900원→9,970원(75% 할인)·더블 20% 쿠폰 시 7,980원(2026-12-25 13:44 확인)",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2502726710&lowerVendNo=LV16003626"
+    },
+    {
+      "id": "codi-maple-modal-inner",
+      "type": "groupbuy",
+      "title": "코디아이 메이플 모달골지실내복",
+      "brand": "코디아이 · 키디키디",
+      "category": "잠옷",
+      "categories": [
+        "잠옷"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "코디아이 메이플 모달골지실내복, 30,900원→17,760원(43% 할인) · 11/27~12/31 · 26 F/W 실내복 15% 즉시할인",
+      "keywords": [
+        "코디아이",
+        "메이플",
+        "모달골지",
+        "실내복",
+        "키디키디"
+      ],
+      "image": "images/128_codi_maple_modal_inner.jpg",
+      "imageAlt": "코디아이 메이플 모달골지실내복 공식 상품 이미지",
+      "originalPrice": 30900,
+      "price": 17760,
+      "discountRate": 43,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 116,
+      "popularityNote": "[국민템] 코디아이 메이플 모달골지실내복 — 리뷰 116건·평점 5.0·BEST, 30,900원→17,760원(43% 할인), 11/27~12/31(실시간 랭킹 200위 밖)(2026-12-25 13:44 확인)",
+      "startDate": "2026-11-27",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2608531674&lowerVendNo=LV22035007"
+    },
+    {
+      "id": "codi-kids-vest-10",
+      "type": "groupbuy",
+      "title": "코디아이 유아 실내조끼 10종 택1",
+      "brand": "코디아이 · 키디키디",
+      "category": "나시",
+      "categories": [
+        "나시"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "코디아이 유아 실내조끼 10종 택1, 27,900원→10,900원(61% 할인) · 12/16~2027-08-31 · 26연말결산특가",
+      "keywords": [
+        "코디아이",
+        "실내조끼",
+        "유아조끼",
+        "10종",
+        "키디키디"
+      ],
+      "image": "images/129_codi_kids_vest_10.jpg",
+      "imageAlt": "코디아이 유아 실내조끼 10종 택1 공식 상품 이미지",
+      "originalPrice": 27900,
+      "price": 10900,
+      "discountRate": 61,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 82,
+      "popularityNote": "[국민템] 코디아이 유아 실내조끼 10종 — 리뷰 82건·평점 5.0·BEST·HIT, 27,900원→10,900원(61% 할인), 12/16~2027-08-31(실시간 랭킹 200위 밖)(2026-12-25 13:44 확인)",
+      "startDate": "2026-12-16",
+      "endDate": "2027-08-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2511152476&lowerVendNo=LV22035007"
+    },
+    {
+      "id": "codi-span-fleece-inner-22",
+      "type": "groupbuy",
+      "title": "코디아이 [기간한정] 스판기모내의 22종 택1",
+      "brand": "코디아이 · 키디키디",
+      "category": "잠옷",
+      "categories": [
+        "잠옷"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "코디아이 [기간한정] 스판기모내의 22종 택1, 29,900원→13,900원(54% 할인) · 12/16~2027-08-31 · 26연말결산특가",
+      "keywords": [
+        "코디아이",
+        "스판기모",
+        "기모내의",
+        "22종",
+        "키디키디"
+      ],
+      "image": "images/130_codi_span_fleece_inner_22.jpg",
+      "imageAlt": "코디아이 [기간한정] 스판기모내의 22종 택1 공식 상품 이미지",
+      "originalPrice": 29900,
+      "price": 13900,
+      "discountRate": 54,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 95,
+      "popularityNote": "[숨은보석] 코디아이 [기간한정] 스판기모내의 22종 — 리뷰 95건·평점 5.0, 29,900원→13,900원(54% 할인), 12/16~2027-08-31(실시간 랭킹 200위 밖)(2026-12-25 13:44 확인)",
+      "startDate": "2026-12-16",
+      "endDate": "2027-08-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2511152479&lowerVendNo=LV22035007"
+    },
+    {
+      "id": "pinpin-bongbong-knit-slipon",
+      "type": "groupbuy",
+      "title": "핀핀 봉봉 플라이니트 슬립온 (135~165)",
+      "brand": "핀핀(FINFIN) · 키디키디",
+      "category": "신발",
+      "categories": [
+        "신발"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "핀핀 봉봉 플라이니트 슬립온(135~165), 25,900원→11,800원(54% 할인) · 9/30~12/31 · 시즌오프 더블할인 50% 쿠폰 적용 시 5,900원",
+      "keywords": [
+        "핀핀",
+        "봉봉",
+        "플라이니트",
+        "슬립온",
+        "키디키디"
+      ],
+      "image": "images/131_pinpin_bongbong_knit_slipon.jpg",
+      "imageAlt": "핀핀 봉봉 플라이니트 슬립온 (135~165) 공식 상품 이미지",
+      "originalPrice": 25900,
+      "price": 11800,
+      "discountRate": 54,
+      "rank": 5,
+      "salesCount": null,
+      "reviewCount": 68,
+      "popularityNote": "[급상승 라이징템] 핀핀 봉봉 플라이니트 슬립온 — 리뷰 68건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 15위→5위(10계단↑), 25,900원→11,800원(54% 할인)·시즌오프 더블할인 50% 쿠폰 시 5,900원(2026-12-25 13:44 확인)",
+      "startDate": "2026-09-30",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2605416092&lowerVendNo=LV22036019"
+    },
+    {
+      "id": "gap-suede-winter-ugg-boots",
+      "type": "item",
+      "title": "GAP 스웨이드 윈터 어그부츠",
+      "brand": "갭 키즈(GAP KIDS) · 무신사",
+      "category": "신발",
+      "categories": [
+        "신발",
+        "방한"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "GAP 스웨이드 윈터 어그부츠, 45,900원→35,900원(22% 할인) · 쿠폰 적용 시 32,310원 · 무신사 키즈 리뷰순 1위",
+      "keywords": [
+        "GAP",
+        "갭키즈",
+        "스웨이드",
+        "어그부츠",
+        "무신사"
+      ],
+      "image": "images/132_gap_suede_winter_ugg_boots.jpg",
+      "imageAlt": "GAP 스웨이드 윈터 어그부츠 공식 상품 이미지",
+      "originalPrice": 45900,
+      "price": 35900,
+      "discountRate": 22,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1688,
+      "popularityNote": "[국민템] GAP 스웨이드 윈터 어그부츠 — 무신사 키즈 리뷰순 1위, 리뷰 1,688건·평점 4.8, 45,900원→35,900원(22% 할인)·쿠폰 적용 시 32,310원(2026-12-25 13:46 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/2915517"
+    },
+    {
+      "id": "musinsa-std-layered-crewneck-2pack",
+      "type": "item",
+      "title": "무신사 스탠다드 키즈 레이어드 크루 넥 티셔츠 2팩",
+      "brand": "무신사 스탠다드 키즈 · 무신사",
+      "category": "상의",
+      "categories": [
+        "상의"
+      ],
+      "seasons": [
+        "사계절",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "무신사 스탠다드 키즈 레이어드 크루 넥 티셔츠 2팩, 27,800원→22,190원(20% 할인) · 봄 간절기·새학기 선점",
+      "keywords": [
+        "무신사스탠다드키즈",
+        "레이어드",
+        "크루넥",
+        "티셔츠2팩",
+        "무신사"
+      ],
+      "image": "images/133_musinsa_std_layered_crewneck_2pack.jpg",
+      "imageAlt": "무신사 스탠다드 키즈 레이어드 크루 넥 티셔츠 2팩 공식 상품 이미지",
+      "originalPrice": 27800,
+      "price": 22190,
+      "discountRate": 20,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1264,
+      "popularityNote": "[숨은보석] 무신사 스탠다드 키즈 레이어드 크루 넥 티셔츠 2팩 — 무신사 키즈 리뷰순 4위, 리뷰 1,264건·평점 4.9, 27,800원→22,190원(20% 할인), 봄 간절기·새학기 선점(2026-12-25 13:46 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/2781308"
+    },
+    {
+      "id": "micro-kickboard-maxi-t-pro-deluxe-led",
+      "type": "item",
+      "title": "마이크로킥보드 맥시T 프로 디럭스 LED (색상선택)",
+      "brand": "마이크로킥보드 · 무신사",
+      "category": "나들이",
+      "categories": [
+        "나들이",
+        "외출"
+      ],
+      "seasons": [
+        "사계절",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "마이크로킥보드 맥시T 프로 디럭스 LED, 261,000원→250,560원(4% 할인) · 리뷰 1,049건·평점 5.0 · 봄 나들이 선점",
+      "keywords": [
+        "마이크로킥보드",
+        "맥시T",
+        "프로",
+        "디럭스LED",
+        "무신사"
+      ],
+      "image": "images/134_micro_kickboard_maxi_t_pro_deluxe_led.jpg",
+      "imageAlt": "마이크로킥보드 맥시T 프로 디럭스 LED (색상선택) 공식 상품 이미지",
+      "originalPrice": 261000,
+      "price": 250560,
+      "discountRate": 4,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 1049,
+      "popularityNote": "[국민템] 마이크로킥보드 맥시T 프로 디럭스 LED — 무신사 리뷰순 7위, 리뷰 1,049건·평점 5.0, 261,000원→250,560원(4% 할인), 봄 나들이 선점(2026-12-25 13:46 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/3252732"
+    },
+    {
+      "id": "dossy-fluffy-bonnie-sleepwear",
+      "type": "item",
+      "title": "[태하 PICK] 도씨 플러피 보니 긴팔 키즈 수면 잠옷 세트",
+      "brand": "도씨(DOSSY) · 29CM",
+      "category": "잠옷",
+      "categories": [
+        "잠옷"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "도씨 플러피 보니 긴팔 키즈 수면 잠옷 세트, 54,900원→25,800원(53% 할인) · 30% 쿠폰 적용 시 16,850원 · 29CM 키즈 실시간 베스트 1위",
+      "keywords": [
+        "도씨",
+        "플러피보니",
+        "수면잠옷",
+        "키즈잠옷",
+        "29CM"
+      ],
+      "image": "images/135_dossy_fluffy_bonnie_sleepwear.jpg",
+      "imageAlt": "[태하 PICK] 도씨 플러피 보니 긴팔 키즈 수면 잠옷 세트 공식 상품 이미지",
+      "originalPrice": 54900,
+      "price": 25800,
+      "discountRate": 53,
+      "rank": 1,
+      "salesCount": null,
+      "reviewCount": 171,
+      "popularityNote": "[급상승 라이징템] 도씨 플러피 보니 긴팔 키즈 수면 잠옷 세트 — 29CM 키즈 실시간 베스트 전일 100위 밖→1위, 리뷰 171건·평점 5.0·하트 797, 54,900원→25,800원(53% 할인)·쿠폰 시 16,850원(2026-12-25 13:46 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/3467006"
+    },
+    {
+      "id": "detamy-cash-logo-beanie",
+      "type": "item",
+      "title": "드타미프로젝트 [11차 프리오더] 캐시로고비니",
+      "brand": "드타미프로젝트(DETAMY PROJECT) · 29CM",
+      "category": "모자",
+      "categories": [
+        "모자"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "드타미프로젝트 [11차 프리오더] 캐시로고비니, 32,800원 · 29CM 키즈 실시간 베스트 3위 · 리뷰 834건",
+      "keywords": [
+        "드타미프로젝트",
+        "캐시로고",
+        "비니",
+        "프리오더",
+        "29CM"
+      ],
+      "image": "images/136_detamy_cash_logo_beanie.jpg",
+      "imageAlt": "드타미프로젝트 [11차 프리오더] 캐시로고비니 공식 상품 이미지",
+      "originalPrice": 32800,
+      "price": 32800,
+      "discountRate": 0,
+      "rank": 3,
+      "salesCount": null,
+      "reviewCount": 834,
+      "popularityNote": "[숨은보석] 드타미프로젝트 [11차 프리오더] 캐시로고비니 — 29CM 키즈 실시간 베스트 3위(전일 2위), 리뷰 834건·평점 5.0·하트 5,457, 32,800원(2026-12-25 13:46 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/4112574"
+    },
+    {
+      "id": "monoleim-organic-hug-lamb",
+      "type": "item",
+      "title": "[2027 양띠][출산/백일] 모노레임 오가닉 애착인형 Organic Hug Lamb(M)",
+      "brand": "모노레임(MONOLEIM) · 29CM",
+      "category": "생활",
+      "categories": [
+        "생활"
+      ],
+      "seasons": [
+        "겨울",
+        "봄"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "모노레임 오가닉 애착인형 Organic Hug Lamb(M), 37,000원 · 29CM 키즈 실시간 베스트 9위 · 2027 양띠 설·출산·백일 선점",
+      "keywords": [
+        "모노레임",
+        "오가닉",
+        "애착인형",
+        "양띠",
+        "29CM"
+      ],
+      "image": "images/137_monoleim_organic_hug_lamb.jpg",
+      "imageAlt": "[2027 양띠][출산/백일] 모노레임 오가닉 애착인형 Organic Hug Lamb(M) 공식 상품 이미지",
+      "originalPrice": 37000,
+      "price": 37000,
+      "discountRate": 0,
+      "rank": 9,
+      "salesCount": null,
+      "reviewCount": 151,
+      "popularityNote": "[급상승 라이징템] 모노레임 [2027 양띠] 오가닉 애착인형 Organic Hug Lamb(M) — 29CM 키즈 실시간 베스트 전일 100위 밖→9위, 리뷰 151건·평점 5.0·하트 2,099, 37,000원, 2027 양띠 설·출산·백일 선점(2026-12-25 13:46 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/3007466"
+    },
+    {
+      "id": "putto-shampoo-bath-300ml",
+      "type": "item",
+      "title": "퓨토 신생아 약산성 저자극 올인원 샴푸앤바스 300ml",
+      "brand": "퓨토(Putto) · 아가방몰",
+      "category": "위생",
+      "categories": [
+        "위생"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "퓨토 신생아 약산성 저자극 올인원 샴푸앤바스 300ml, 26,800원→24,100원(10% 할인) · 아가방 공식몰 리뷰 458건·평점 4.9",
+      "keywords": [
+        "퓨토",
+        "샴푸앤바스",
+        "올인원",
+        "신생아",
+        "아가방"
+      ],
+      "image": "images/138_putto_shampoo_bath_300ml.jpg",
+      "imageAlt": "퓨토 신생아 약산성 저자극 올인원 샴푸앤바스 300ml 공식 상품 이미지",
+      "originalPrice": 26800,
+      "price": 24100,
+      "discountRate": 10,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 458,
+      "popularityNote": "[숨은보석] 퓨토 신생아 약산성 저자극 올인원 샴푸앤바스 300ml — 아가방 공식몰 리뷰 458건·평점 4.9, 26,800원→24,100원(10% 할인), 재구매 후기 다수(2026-12-25 13:44 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.agabangmall.com/product/퓨토-샴푸앤바스-300ml/52411/"
+    },
+    {
+      "id": "mijasister-kids-side-dish-7",
+      "type": "item",
+      "title": "[미자언니네 아이식탁] 아이를 위한 밑반찬 7종 (택1)",
+      "brand": "미자언니네 아이식탁 · 마켓컬리",
+      "category": "유아식",
+      "categories": [
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "[미자언니네 아이식탁] 아이를 위한 밑반찬 7종(택1), 4,000원~ · 마켓컬리 후기 913건 · 옵션별 가격 상이",
+      "keywords": [
+        "미자언니네",
+        "아이식탁",
+        "밑반찬",
+        "유아식",
+        "마켓컬리"
+      ],
+      "image": "images/139_mijasister_kids_side_dish_7.jpg",
+      "imageAlt": "[미자언니네 아이식탁] 아이를 위한 밑반찬 7종 (택1) 공식 상품 이미지",
+      "originalPrice": 4000,
+      "price": 4000,
+      "discountRate": 0,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 913,
+      "popularityNote": "[국민템] 미자언니네 아이식탁 아이를 위한 밑반찬 7종 — 마켓컬리 후기 913건(평점 표기 없음), 4,000원~, 옵션 선택 구매(2026-12-25 13:44 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.kurly.com/goods/1002398263"
     }
   ]
 }
