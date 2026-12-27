@@ -15,7 +15,7 @@
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./css/style.css?v=20261227">
+<link rel="stylesheet" href="./css/style.css?v=20261227c">
 </head>
 <body>
 
@@ -83,7 +83,7 @@
         <span class="usage-sum" id="usageSum">불러오는 중…</span>
         <span class="usage-updated" id="usageUpdated"></span>
       </div>
-      <p class="panel-sub"><b>하리보 · 비서 · 국내비서 · 국내비서2 · 국내비서3 · 국내비서4</b>의 <b>영상(I2V) 한도 · 토큰/크레딧 · 일일 조회 한도 · 초기화 시각</b>입니다. 각 담당(또는 분담한 하리보·비서)이 <b>✏️ 갱신</b>으로 고치면 Firebase에 저장되고 모든 기기에 바로 반영됩니다.</p>
+      <p class="panel-sub"><b>국내비서 1~4</b>는 <b>I2V 잔여 컷</b> 게이지가 메인입니다. 주간 무료·토큰·리셋은 한 줄 요약, 긴 설명·이력과 <b>✏️ 갱신</b>은 카드의 <b>세부 보기</b>에 접혀 있습니다.</p>
       <div class="usage-grid" id="usageGrid" aria-live="polite"></div>
       <details class="usage-memo" id="usageMemoBox">
         <summary>
@@ -301,6 +301,7 @@
         <button type="button" class="chat-clean-del" id="chatClosedClear">🧹 완료 삭제</button>
       </div>
 
+      <div class="chat-rooms" id="chatRooms" role="group" aria-label="방(채널) 필터"></div>
       <div class="chat-topics" id="chatTopics" role="group" aria-label="안건 태그 필터"></div>
       <div class="chat-closed-banner" id="chatClosedBanner" hidden></div>
 
@@ -470,7 +471,7 @@
         </div>
       </div>
       <div class="field">
-        <span class="field-label">잔여율 <span class="opt">(비우면 ‘미입력’으로 표시)</span></span>
+        <span class="field-label" id="uRemainLabel">잔여율 <span class="opt">(비우면 ‘미입력’으로 표시)</span></span>
         <div class="pct-row">
           <input id="uRemaining" class="input" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="—">
           <span class="range-unit">%</span>
@@ -484,6 +485,26 @@
           <button class="pct-chip" data-pct="25" type="button">25</button>
           <button class="pct-chip" data-pct="0" type="button">0</button>
           <button class="pct-chip" data-pct="" type="button">미입력</button>
+        </div>
+      </div>
+      <div class="field" id="uWeeklyField" hidden>
+        <span class="field-label">주간 무료 잔여율 <span class="opt">(%) — I2V 게이지와 별도로 저장</span></span>
+        <div class="pct-row">
+          <input id="uWeeklyRemain" class="input" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="—">
+          <span class="range-unit">%</span>
+        </div>
+      </div>
+      <div class="field" id="uBriefField" hidden>
+        <span class="field-label">한 줄 요약 표시 <span class="opt">(토큰 · 리셋 M/D)</span></span>
+        <div class="form-row">
+          <label class="field">
+            <span class="field-label">토큰 짧게</span>
+            <input id="uTokenShort" class="input" maxlength="20" placeholder="예) 16억">
+          </label>
+          <label class="field">
+            <span class="field-label">리셋 표시 (M/D)</span>
+            <input id="uResetShort" class="input" maxlength="10" placeholder="예) 1/1">
+          </label>
         </div>
       </div>
       <div class="field">
@@ -588,6 +609,6 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="./js/app.js?v=20261227b"></script>
+<script src="./js/app.js?v=20261227c"></script>
 </body>
 </html>

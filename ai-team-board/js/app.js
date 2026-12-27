@@ -113,7 +113,55 @@
   // 2026-12-18 h:m KST 타임스탬프
   function kstTs(y, mo, d, h, mi) { return Date.UTC(y, mo - 1, d, h - 9, mi || 0, 0); }
 
+  // 2026-12-27 22:38 KST 실측 기준 — 국내비서 1~4 카드가 메인(I2V 잔여 컷 게이지).
+  // · remaining = I2V 잔여율(%), i2vRemain/i2vMax = I2V 남은 컷/맥스 컷 (게이지·큰 숫자 기준)
+  // · weeklyRemain = 주간 무료 잔여율(%), tokenShort = 추가 토큰 한 줄 표기, resetShort = 리셋 M/D 표기
+  // · 주간 무료 %는 절대 I2V 게이지(remaining/i2vRemain)를 덮어쓰지 않는다.
   var USAGE_ACCOUNTS = [
+    {
+      id: 'guknae1', name: '국내비서', role: 'PC 크롬 · ajk15 블로그 + 멍냥이 제작·클립',
+      status: 'warn', remaining: 14, i2vRemain: 2, i2vMax: 14, weeklyRemain: 49, tokenShort: '16억', resetShort: '1/1',
+      resetAt: 1798788300000,
+      video: '제작 12컷 / 맥스 14컷 (남은 2컷) · 막힘 12/18(12/19) → 풀림 12/26', videoTone: 'warn',
+      credit: '추가 토큰 20% 사용 · 16억 개 남음', creditTone: 'ok',
+      daily: '무료 주간 51% 사용 (49% 남음) · 리셋 1월 1일', dailyTone: 'warn',
+      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '주간 무료 한도' },
+      note: '2026-12-27 22:38 실측 · 제작 12컷 / 맥스 14컷 (남은 2컷) · 막힘 12/18(12/19) → 풀림 12/26 11:26 · EP.09~EP.12 각 3컷 성공(실패 0) · 무료 주간 51% 사용(49% 남음) · 추가 토큰 20%(16억 개 남음) · 리셋 1월 1일',
+      updatedBy: 'haribo'
+    },
+    {
+      id: 'guknae2', name: '국내비서2', role: 'PC 크롬 · 밑줄쫙 블로그 + 유람이 클립',
+      status: 'ok', remaining: 100, i2vRemain: 14, i2vMax: 14, weeklyRemain: 37, tokenShort: '14억', resetShort: '12/29',
+      resetAt: 1798586940000,
+      video: '제작 0컷 / 맥스 14컷 (남은 14컷) · 막힘 12/23 → 풀림 12/24', videoTone: 'ok',
+      credit: '추가 토큰 27% 사용 · 14억 개 남음', creditTone: 'ok',
+      daily: '무료 주간 63% 사용 (37% 남음) · 리셋 12/29 (12/30 08:29)', dailyTone: 'warn',
+      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '주간 무료 한도' },
+      note: '2026-12-27 22:38 실측 · 제작 0컷 / 맥스 14컷 (남은 14컷, 기록상 신규 생성 없음 · EP.08 조립분 외) · 막힘 12/23 → 풀림 12/24 · 무료 주간 63% 사용(37% 남음) · 추가 토큰 27%(14억 개 남음) · 리셋 12/29 (KST 12/30 08:29)',
+      updatedBy: 'haribo'
+    },
+    {
+      id: 'guknae3', name: '국내비서3', role: '유튜브 「통역관」 전담 (@통역관-o3f)',
+      status: 'limit', remaining: 0, i2vRemain: 0, i2vMax: 14, weeklyRemain: 96, tokenShort: '6.7억', resetShort: '1/2',
+      resetAt: 1798815600000,
+      video: '제작 14컷 / 맥스 14컷 (남은 0컷) · 막힘 12/18~ → 풀림 12/24 (EP.15 9컷 + EP.16 5컷)', videoTone: 'limit',
+      credit: '추가 토큰 33% 사용 · 6.7억 개 남음', creditTone: 'ok',
+      daily: '무료 주간 4% 사용 (96% 남음) · 리셋 1월 2일', dailyTone: 'ok',
+      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '주간 무료 한도' },
+      note: '2026-12-27 22:38 실측 · 제작 14컷 / 맥스 14컷 (남은 0컷) · 막힘 12/18~ → 풀림 12/24 12:01 · EP.15 9컷 + EP.16 5컷 완료 · 무료 주간 4% 사용(96% 남음) · 추가 토큰 33%(6.7억 개 남음) · 리셋 1월 2일',
+      updatedBy: 'haribo'
+    },
+    {
+      id: 'guknae4', name: '국내비서4', role: '@mbh3926 말랑말랑경제 · 임시저장 전용',
+      status: 'ok', remaining: 100, i2vRemain: 14, i2vMax: 14, weeklyRemain: 70, tokenShort: '10억', resetShort: '1/2',
+      resetAt: 1798815600000,
+      video: '제작 0컷 / 맥스 14컷 (남은 14컷) · I2V 미사용', videoTone: 'ok',
+      credit: '추가 토큰 0% 사용 · 10억 개 남음', creditTone: 'ok',
+      daily: '무료 주간 30% 사용 (70% 남음) · 리셋 1월 2일', dailyTone: 'ok',
+      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '주간 무료 한도' },
+      note: '2026-12-27 22:38 실측 · 말랑말랑경제(mbh3926) · 제작 0컷 / 맥스 14컷 (남은 14컷) · I2V 미사용(제작 이력 0건 · 동영상 라이브러리 없음) · 무료 주간 30% 사용(70% 남음) · 추가 토큰 0%(10억 개 남음, 만료일 없음) · 리셋 1월 2일',
+      updatedBy: 'haribo'
+    },
     {
       id: 'haribo', name: '하리보', role: '총괄 · 검수 · Publer · ajk15 트랙',
       status: 'ok', remaining: -1, resetAt: 0,
@@ -133,46 +181,6 @@
       labels: { video: '영상(I2V) 한도', credit: '크레딧', daily: '일일 한도' },
       note: '비서·국내비서2 자가 체크·사용량 갱신 담당 (@halibo24)',
       updatedBy: 'biseo'
-    },
-    {
-      id: 'guknae1', name: '국내비서', role: 'PC 크롬 · ajk15 블로그 + 멍냥이 제작·클립',
-      status: 'limit', remaining: 0, resetAt: MUSE_RESET_AT,
-      video: '7일 동영상 한도 소진 · 12/22~23 재설정 대기', videoTone: 'limit',
-      credit: '블로그·텍스트 작업 정상 (오늘 독감 글 발행)', creditTone: 'ok',
-      daily: '선작업 모드 — 멍냥이 EP.08 기제작분 보관', dailyTone: 'ok',
-      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '주간 무료 한도' },
-      note: 'Your video limit for the last 7 days has been reached. — 한도 회복까지 대본·스틸·음성만 비축',
-      updatedBy: 'haribo'
-    },
-    {
-      id: 'guknae2', name: '국내비서2', role: 'PC 크롬 · 밑줄쫙 블로그 + 유람이 클립',
-      status: 'limit', remaining: 0, resetAt: MUSE_RESET_AT,
-      video: '7일 동영상 한도 소진 · 12/22~23 재설정 대기', videoTone: 'limit',
-      credit: '48% · 5.2억 남음', creditTone: 'ok',
-      daily: '100% 소진 · 리셋 12/22~23', dailyTone: 'limit',
-      labels: { video: '영상(I2V) 한도', credit: '추가 토큰', daily: '주간 무료 한도' },
-      note: '선작업 모드 — 대본·3D 스틸·나레이션 비축만 · 유람이 21:45 독도 토너 v4 수정 중',
-      updatedBy: 'biseo'
-    },
-    {
-      id: 'guknae3', name: '국내비서3', role: '유튜브 「통역관」 전담 (@통역관-o3f)',
-      status: 'limit', remaining: 0, resetAt: MUSE_RESET_AT,
-      video: '7일 동영상 한도 소진 · 12/22~23 재설정 대기', videoTone: 'limit',
-      credit: '추가 토큰 확인 전 (정규 님 직접 계정)', creditTone: 'warn',
-      daily: '한도 대기 — 「통역관」 티탄전쟁 4편', dailyTone: 'warn',
-      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '주간 무료 한도' },
-      note: '08_유튜브_통역관 폴더 + 추가사항*.md 전부 열람 완료 · 12/22~23 회복 후 재개',
-      updatedBy: 'user'
-    },
-    {
-      id: 'guknae4', name: '국내비서4', role: '@mbh3926 말랑말랑경제 · 임시저장 전용',
-      status: 'ok', remaining: 70, resetAt: 1798815600000,
-      video: '제작 0컷 / 맥스 14컷 (남은 14컷) · I2V 미사용', videoTone: 'ok',
-      credit: '추가 토큰 0% 사용 · 10억 개 남음', creditTone: 'ok',
-      daily: '무료 주간 30% 사용 (70% 남음) · 리셋 1월 2일', dailyTone: 'ok',
-      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '주간 무료 한도' },
-      note: '2026-12-27 22:38 실측 · 말랑말랑경제(mbh3926) · I2V 미사용',
-      updatedBy: 'haribo'
     }
   ];
 
@@ -237,6 +245,7 @@
     editingGuide: null,
     chat: [],          // 최근 100개 팀 채팅 메시지 (createdAt 오름차순)
     chatLoaded: false,
+    chatRoom: null,    // 방(채널) 필터 — null = 첫 로드 때 최근 활성 방으로 자동 선택 · 'all' = 전체
     chatFilter: 'all', // 안건(topic) 필터
     chatKind: 'general',
     chatReply: null,   // { id, from, preview }
@@ -573,6 +582,9 @@
         resetAt: d.resetAt || 0, note: d.note || '',
         updatedAt: stamp, updatedBy: d.updatedBy || 'user'
       };
+      ['i2vRemain', 'i2vMax', 'weeklyRemain', 'tokenShort', 'resetShort'].forEach(function (k) {
+        if (d[k] !== undefined) out[d.id][k] = d[k];
+      });
     });
     return out;
   }
@@ -804,6 +816,7 @@
     state.meta = {};
     state.chat = [];
     state.chatLoaded = false;
+    state.chatRoom = null;
     state.chatFilter = 'all';
     state.chatKind = 'general';
     state.chatReply = null;
@@ -1358,10 +1371,43 @@
     return id === 'user' ? '정규 님' : '@' + person(id).name;
   }
 
+  // 리셋 짧은 표시 (M/D) — KST 기준
+  function shortResetLabel(ts) {
+    if (!ts) return '';
+    var d = new Date(Number(ts) + 9 * 3600 * 1000);
+    if (isNaN(d.getTime())) return '';
+    return (d.getUTCMonth() + 1) + '/' + d.getUTCDate();
+  }
+
+  // I2V(영상) 잔여 컷 기준 게이지 정보 — i2vRemain/i2vMax가 없으면 I2V 기준 remaining(%)에서 환산
+  function i2vInfo(u) {
+    var maxN = Number(u.i2vMax);
+    if (u.i2vMax === undefined || u.i2vMax === null || u.i2vMax === '' || !isFinite(maxN) || maxN <= 0) return { has: false };
+    var m = Math.round(maxN);
+    var remN = Number(u.i2vRemain);
+    if (u.i2vRemain === undefined || u.i2vRemain === null || u.i2vRemain === '' || !isFinite(remN)) {
+      var p0 = hasPct(u) ? Math.max(0, Math.min(100, Number(u.remaining))) : 0;
+      remN = Math.round(p0 / 100 * m);
+    }
+    var r = Math.max(0, Math.min(m, Math.round(remN)));
+    return { has: true, remain: r, max: m, pct: Math.round(r / m * 100) };
+  }
+
+  // 메인 게이지 바 아래 한 줄 요약 — 주간 무료 · 토큰 · 리셋 (I2V 게이지와 별도)
+  function usageBriefLine(u) {
+    var parts = [];
+    if (u.weeklyRemain !== undefined && u.weeklyRemain !== null && u.weeklyRemain !== '' && isFinite(Number(u.weeklyRemain))) {
+      parts.push('주간 ' + Math.round(Number(u.weeklyRemain)) + '% 남음');
+    }
+    if (u.tokenShort) parts.push('토큰 ' + String(u.tokenShort).trim());
+    var rs = String(u.resetShort || '').trim() || shortResetLabel(u.resetAt);
+    if (rs) parts.push('리셋 ' + rs);
+    return parts.join(' · ');
+  }
+
   function usageCardHTML(u) {
     var key = usageStatusKey(u);
     var st = USAGE_STATUS[key];
-    var pct = hasPct(u) ? Math.max(0, Math.min(100, Math.round(Number(u.remaining)))) : null;
     var ri = resetInfo(u.resetAt);
     var lb = u.labels || {};
     var toggle = key === 'limit'
@@ -1374,26 +1420,50 @@
       usageMetricHTML(lb.credit || '토큰·크레딧', u.credit, u.creditTone) +
       usageMetricHTML(lb.daily || '일일 조회·한도', u.daily, u.dailyTone);
 
-    return '' +
-      '<article class="usage-card is-' + key + '" data-uid="' + esc(u.id) + '">' +
-        '<div class="usage-top">' +
-          '<div class="usage-who"><b>' + esc(u.name) + '</b><span>' + esc(u.role || '') + '</span></div>' +
-          '<span class="usage-badge is-' + key + '">' + st.mark + ' ' + esc(st.label) + '</span>' +
-        '</div>' +
-        '<div class="usage-gauge' + (pct === null ? ' is-empty' : '') + '">' +
-          '<div class="usage-bar"><i style="width:' + (pct === null ? 0 : pct) + '%"></i></div>' +
-          '<span class="usage-pct">' + (pct === null ? '잔여 미입력' : pct + '%') + '</span>' +
-        '</div>' +
-        '<ul class="usage-metrics">' + (metrics || '<li class="um is-none"><span class="um-v">표시할 한도 정보 없음</span></li>') + '</ul>' +
-        '<div class="usage-rows">' +
-          '<span class="usage-reset' + (ri.past ? ' is-past' : '') + '">' + esc(ri.text) + '</span>' +
-        '</div>' +
+    var top = '<div class="usage-top">' +
+        '<div class="usage-who"><b>' + esc(u.name) + '</b><span>' + esc(u.role || '') + '</span></div>' +
+        '<span class="usage-badge is-' + key + '">' + st.mark + ' ' + esc(st.label) + '</span>' +
+      '</div>';
+    var moreBody = '<ul class="usage-metrics">' + (metrics || '<li class="um is-none"><span class="um-v">표시할 한도 정보 없음</span></li>') + '</ul>' +
+        '<div class="usage-rows"><span class="usage-reset' + (ri.past ? ' is-past' : '') + '">' + esc(ri.text) + '</span></div>' +
         note +
         '<div class="usage-foot">' +
           '<span class="usage-time">' + (u.updatedAt ? fmtTime(u.updatedAt) + ' 갱신' + (u.updatedBy ? ' · ' + displayUpdater(u.updatedBy) : '') : '기본값') + '</span>' +
           toggle +
           '<button class="btn ghost sm" data-act="usage-edit" type="button">✏️ 갱신</button>' +
-        '</div>' +
+        '</div>';
+
+    var iv = i2vInfo(u);
+    if (iv.has) {
+      var brief = usageBriefLine(u);
+      return '' +
+        '<article class="usage-card usage-card--i2v is-' + key + '" data-uid="' + esc(u.id) + '">' +
+          top +
+          '<div class="i2v-block">' +
+            '<div class="i2v-head">' +
+              '<span class="i2v-count"><b>남은 ' + iv.remain + '컷</b><span> / ' + iv.max + '컷</span></span>' +
+              '<span class="i2v-pct">' + iv.pct + '%</span>' +
+            '</div>' +
+            '<div class="i2v-bar" role="img" aria-label="I2V 잔여 ' + iv.remain + '컷 / ' + iv.max + '컷 (' + iv.pct + '%)"><i style="width:' + iv.pct + '%"></i></div>' +
+          '</div>' +
+          (brief ? '<p class="usage-brief">' + esc(brief) + '</p>' : '') +
+          '<details class="usage-more">' +
+            '<summary>세부 보기</summary>' +
+            '<div class="usage-more-body">' + moreBody + '</div>' +
+          '</details>' +
+        '</article>';
+    }
+
+    // 하리보·비서 — I2V 컷 수 없음: 핵심 1줄만 노출, 나머지 긴 정보는 세부 보기
+    var keyLine = String(u.daily || '').trim();
+    return '' +
+      '<article class="usage-card usage-card--simple is-' + key + '" data-uid="' + esc(u.id) + '">' +
+        top +
+        (keyLine ? '<p class="usage-keyline" title="' + esc(keyLine) + '">' + esc(keyLine) + '</p>' : '') +
+        '<details class="usage-more">' +
+          '<summary>세부 보기</summary>' +
+          '<div class="usage-more-body">' + moreBody + '</div>' +
+        '</details>' +
       '</article>';
   }
 
@@ -1401,7 +1471,17 @@
     var grid = document.getElementById('usageGrid');
     if (!grid) return;
     var list = usageList();
+    // 30초 시계·갱신으로 다시 그려도 펼쳐 둔 '세부 보기'는 그대로 유지
+    var openMap = {};
+    grid.querySelectorAll('.usage-card').forEach(function (card) {
+      var det = card.querySelector('details.usage-more');
+      if (det && det.open) openMap[card.getAttribute('data-uid')] = true;
+    });
     grid.innerHTML = list.map(usageCardHTML).join('');
+    grid.querySelectorAll('.usage-card').forEach(function (card) {
+      var det = card.querySelector('details.usage-more');
+      if (det && openMap[card.getAttribute('data-uid')]) det.open = true;
+    });
 
     var cnt = { ok: 0, warn: 0, limit: 0 };
     list.forEach(function (u) {
@@ -1487,9 +1567,22 @@
     if (!u) return;
     usageEditing = { id: id, status: usageStatusKey(u) };
     var lb = u.labels || {};
+    var iv = i2vInfo(u);
     $('uId').value = id;
     $('uWho').textContent = u.name + ' · ' + (u.role || '') + ' — 고치고 저장하면 모든 기기에 바로 반영됩니다.';
-    $('uRemaining').value = hasPct(u) ? String(Math.round(Number(u.remaining))) : '';
+    if ($('uRemainLabel')) {
+      $('uRemainLabel').innerHTML = iv.has
+        ? 'I2V 잔여율 <span class="opt">(0~100% · 게이지 바 기준)</span>'
+        : '잔여율 <span class="opt">(비우면 ‘미입력’으로 표시)</span>';
+    }
+    $('uRemaining').value = iv.has ? String(iv.pct) : (hasPct(u) ? String(Math.round(Number(u.remaining))) : '');
+    if ($('uWeeklyField')) $('uWeeklyField').hidden = !iv.has;
+    if ($('uBriefField')) $('uBriefField').hidden = !iv.has;
+    if (iv.has) {
+      $('uWeeklyRemain').value = (u.weeklyRemain === undefined || u.weeklyRemain === null || u.weeklyRemain === '') ? '' : String(Math.round(Number(u.weeklyRemain)));
+      $('uTokenShort').value = u.tokenShort || '';
+      $('uResetShort').value = u.resetShort || shortResetLabel(u.resetAt);
+    }
     $('uVideoLabel').textContent = lb.video || '영상(I2V) 한도';
     $('uCreditLabel').textContent = lb.credit || '토큰·크레딧';
     $('uDailyLabel').textContent = lb.daily || '일일 조회·한도';
@@ -1513,15 +1606,17 @@
   function saveUsage() {
     if (!usageEditing) return;
     var id = usageEditing.id;
-    var def = null;
+    var def = null, cur = null;
     USAGE_ACCOUNTS.forEach(function (d) { if (d.id === id) def = d; });
-    if (!def) return;
+    usageList().forEach(function (x) { if (x.id === id) cur = x; });
+    if (!def || !cur) return;
+    var iv = i2vInfo(cur);
 
     var raw = String($('uRemaining').value).trim();
     var pct = null;
     if (raw !== '') {
       var n = Number(raw);
-      if (!isFinite(n) || n < 0 || n > 100) { toast('잔여율은 0~100 사이 숫자로 넣어 주세요'); return; }
+      if (!isFinite(n) || n < 0 || n > 100) { toast(iv.has ? 'I2V 잔여율은 0~100 사이 숫자로 넣어 주세요' : '잔여율은 0~100 사이 숫자로 넣어 주세요'); return; }
       pct = Math.round(n);
     }
     if (usageEditing.status === 'limit' && pct === null) pct = 0;
@@ -1546,6 +1641,27 @@
       updatedAt: Date.now(),
       updatedBy: by
     };
+
+    if (iv.has) {
+      // I2V 게이지 기준: remaining(%) = I2V 잔여율, i2vRemain = 환산한 남은 컷. 주간 무료 %는 weeklyRemain에 따로 저장
+      obj.i2vMax = iv.max;
+      obj.remaining = pct === null ? -1 : pct;
+      obj.i2vRemain = pct === null ? 0 : Math.round(pct * iv.max / 100);
+      var wrRaw = $('uWeeklyRemain') ? String($('uWeeklyRemain').value).trim() : '';
+      if (wrRaw !== '') {
+        var wr = Number(wrRaw);
+        if (!isFinite(wr) || wr < 0 || wr > 100) { toast('주간 무료 잔여율은 0~100 사이 숫자로 넣어 주세요'); return; }
+        obj.weeklyRemain = Math.round(wr);
+      }
+      obj.tokenShort = $('uTokenShort') ? String($('uTokenShort').value).trim() : (cur.tokenShort || '');
+      var rsInput = $('uResetShort') ? String($('uResetShort').value).trim() : '';
+      obj.resetShort = rsInput || shortResetLabel(resetAt);
+    } else {
+      ['i2vRemain', 'i2vMax', 'weeklyRemain', 'tokenShort', 'resetShort'].forEach(function (k) {
+        if (cur[k] !== undefined) obj[k] = cur[k];
+      });
+    }
+
     state.usage[id] = obj;
     dbSet('usage/' + id, obj);
     $('usageModal').hidden = true;
@@ -1558,24 +1674,22 @@
   function quickUsageStatus(id, status) {
     var u = usageList().filter(function (x) { return x.id === id; })[0];
     if (!u) return;
+    var iv = i2vInfo(u);
+    var obj = {};
+    Object.keys(u).forEach(function (k) { obj[k] = u[k]; });
     var pct = hasPct(u) ? Math.round(Number(u.remaining)) : -1;
-    if (status === 'limit') pct = 0;
-    else if (pct === 0) pct = -1;
-    var obj = {
-      id: id,
-      status: status,
-      remaining: pct,
-      video: u.video || '',
-      videoTone: status === 'limit' ? 'limit' : (u.videoTone === 'limit' ? 'ok' : toneKey(u.videoTone)),
-      credit: u.credit || '',
-      creditTone: toneKey(u.creditTone),
-      daily: u.daily || '',
-      dailyTone: toneKey(u.dailyTone),
-      resetAt: u.resetAt || 0,
-      note: u.note || '',
-      updatedAt: Date.now(),
-      updatedBy: state.me
-    };
+    if (status === 'limit') {
+      pct = 0;
+      if (iv.has) obj.i2vRemain = 0;
+    } else if (pct === 0 && !iv.has) {
+      pct = -1;
+    }
+    obj.id = id;
+    obj.status = status;
+    obj.remaining = pct;
+    obj.videoTone = status === 'limit' ? 'limit' : (u.videoTone === 'limit' ? 'ok' : toneKey(u.videoTone));
+    obj.updatedAt = Date.now();
+    obj.updatedBy = state.me;
     state.usage[id] = obj;
     dbSet('usage/' + id, obj);
     renderUsage();
@@ -1780,10 +1894,62 @@
     { id: 'pass',    label: '통과(종료)', mark: '🟢', cls: 'k-pass' }
   ];
 
+  // 💬 방(채널) — 메시지의 room 필드, 없으면 topic·내용으로 분류한다
+  var CHAT_ROOMS = [
+    { id: 'threads',  label: '스레드운영', color: '#6d3ee8', bg: '#f1ecff', bd: '#d5c8fa' },
+    { id: 'blog',     label: '블로그',     color: '#1c6fd6', bg: '#e8f2ff', bd: '#bcd6fb' },
+    { id: 'tongyeok', label: '통역관',     color: '#0b7f93', bg: '#e3f6f9', bd: '#b5e3ea' },
+    { id: 'notice',   label: '공지',       color: '#8a5a00', bg: '#fff6e2', bd: '#f0dcae' },
+    { id: 'test',     label: '테스트',     color: '#5c6675', bg: '#f1f3f7', bd: '#dfe3ec' },
+    { id: 'general',  label: '일반',       color: '#6d7482', bg: '#f1f3f7', bd: '#dfe3ec' }
+  ];
+  var CHAT_ROOM_BY_ID = {};
+  CHAT_ROOMS.forEach(function (r) { CHAT_ROOM_BY_ID[r.id] = r; });
+
+  function chatRoomDef(id) {
+    return CHAT_ROOM_BY_ID[id] || CHAT_ROOM_BY_ID.general;
+  }
+
+  function normalizeRoomId(v) {
+    var s = String(v || '').trim();
+    if (!s) return '';
+    for (var i = 0; i < CHAT_ROOMS.length; i++) {
+      if (CHAT_ROOMS[i].id === s || CHAT_ROOMS[i].label === s) return CHAT_ROOMS[i].id;
+    }
+    return '';
+  }
+
+  function roomIdFromTopic(tp) {
+    tp = String(tp || '').trim();
+    if (!tp) return '';
+    if (tp.indexOf('스레드') !== -1 || tp.indexOf('스하리') !== -1 || tp.indexOf('홍보') !== -1) return 'threads';
+    if (tp.indexOf('통역관') !== -1 || tp.indexOf('유튜브') !== -1) return 'tongyeok';
+    if (tp.indexOf('공지') !== -1 || tp.indexOf('일정') !== -1) return 'notice';
+    if (tp.indexOf('테스트') !== -1) return 'test';
+    return 'blog'; // 블로그 검수·안건 기본
+  }
+
   function chatKind(id) {
     for (var i = 0; i < CHAT_KINDS.length; i++) if (CHAT_KINDS[i].id === id) return CHAT_KINDS[i];
     return CHAT_KINDS[0];
   }
+
+  function chatMsgTs(m) { return Number((m.createdAt || m.ts || 0)) || 0; }
+  function chatKstDate(ts) { return new Date(Number(ts) + 9 * 3600 * 1000); }
+  function chatDateKey(ts) {
+    var d = chatKstDate(ts);
+    return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate());
+  }
+  function chatDateLabel(ts) {
+    var d = chatKstDate(ts);
+    var wd = ['일', '월', '화', '수', '목', '금', '토'][d.getUTCDay()];
+    return chatDateKey(ts) + ' ' + wd + '요일';
+  }
+  function chatClock(ts) {
+    var d = chatKstDate(ts);
+    return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes());
+  }
+  function chatInRoom(m) { return state.chatRoom === 'all' || !state.chatRoom || m.room === state.chatRoom; }
 
   function handleChat(raw) {
     var obj = (raw && typeof raw === 'object') ? raw : {};
@@ -1793,11 +1959,38 @@
       if (!m.id) m.id = k;
       return m;
     }).filter(function (m) { return m && m.id && typeof m.text === 'string'; });
+    // createdAt이 없는 메시지(ts만 있는 메시지)도 시간순으로 정렬되도록 통일
+    arr.forEach(function (m) { m.createdAt = chatMsgTs(m); });
     arr.sort(function (a, b) {
-      return (a.createdAt || 0) - (b.createdAt || 0) || String(a.id).localeCompare(String(b.id));
+      return a.createdAt - b.createdAt || String(a.id).localeCompare(String(b.id));
     });
+
+    // 방(채널) 분류 — room 필드 → topic → (topic 없는 후속 메시지는 직전 메시지 방 상속, 3시간 이내)
+    var prev = null;
+    arr.forEach(function (m) {
+      var r = normalizeRoomId(m.room);
+      if (!r) r = roomIdFromTopic(m.topic);
+      if (!r) {
+        if (prev && (m.createdAt - prev.createdAt) <= 3 * 3600 * 1000) r = prev.room;
+        else r = 'general';
+      }
+      m.room = r;
+      prev = m;
+    });
+
     state.chat = arr.slice(-CHAT_LIMIT);
     state.chatLoaded = true;
+
+    // 기본 방 = 최근 활성 방 (전체보다 최근 대화방을 먼저 보여준다)
+    var latestRoom = state.chat.length ? state.chat[state.chat.length - 1].room : 'general';
+    if (state.chatRoom === null) {
+      state.chatRoom = latestRoom;
+    } else if (state.chatRoom !== 'all') {
+      var still = false;
+      state.chat.forEach(function (m) { if (m.room === state.chatRoom) still = true; });
+      if (!still) state.chatRoom = latestRoom;
+    }
+
     renderChat();
     renderChatBadge();
     if (isChatTabOpen()) markChatRead();
@@ -1808,6 +2001,14 @@
     return !!(panel && !panel.hidden);
   }
 
+  function chatRoomsPresent() {
+    var counts = {};
+    state.chat.forEach(function (m) { var r = m.room || 'general'; counts[r] = (counts[r] || 0) + 1; });
+    var out = [];
+    CHAT_ROOMS.forEach(function (def) { if (counts[def.id]) out.push({ def: def, count: counts[def.id] }); });
+    return out;
+  }
+
   function chatTopics() {
     var seen = {}, out = [];
     for (var i = state.chat.length - 1; i >= 0; i--) {
@@ -1816,7 +2017,19 @@
       seen[tp] = true;
       out.push(tp);
     }
-    return out; // 최근 사용 순
+    return out; // 최근 사용 순 (전체 방)
+  }
+
+  function chatTopicsInRoom() {
+    var seen = {}, out = [];
+    for (var i = state.chat.length - 1; i >= 0; i--) {
+      if (!chatInRoom(state.chat[i])) continue;
+      var tp = String(state.chat[i].topic || '').trim();
+      if (!tp || seen[tp]) continue;
+      seen[tp] = true;
+      out.push(tp);
+    }
+    return out; // 현재 방의 안건 — 최근 사용 순
   }
 
   // 같은 안건의 마지막 상태 메시지(일반 제외)가 통과(종료)면 마감된 안건
@@ -1830,10 +2043,11 @@
     return last === 'pass';
   }
 
-  // 마감(🟢 통과(종료))된 안건 목록 — 최근 순
+  // 마감(🟢 통과(종료))된 안건 목록 — 현재 방 기준 · 최근 순
   function chatClosedTopics() {
     var seen = {}, out = [];
     for (var i = state.chat.length - 1; i >= 0; i--) {
+      if (!chatInRoom(state.chat[i])) continue;
       var tp = String(state.chat[i].topic || '').trim();
       if (!tp || seen[tp]) continue;
       seen[tp] = true;
@@ -1846,6 +2060,7 @@
     var topics = chatClosedTopics();
     var msgs = 0;
     state.chat.forEach(function (m) {
+      if (!chatInRoom(m)) return;
       var tp = String(m.topic || '').trim();
       if (tp && topics.indexOf(tp) !== -1) msgs++;
     });
@@ -1859,7 +2074,7 @@
     var lastRead = parseInt(lsGet(LS.chatRead) || '0', 10) || 0;
     var unread = 0;
     state.chat.forEach(function (m) {
-      if ((m.createdAt || 0) > lastRead && mkey(m.from) !== state.me) unread++;
+      if (m.createdAt > lastRead && mkey(m.from) !== state.me) unread++;
     });
     badge.textContent = String(unread > 0 ? unread : total);
     badge.classList.toggle('is-unread', unread > 0);
@@ -1869,41 +2084,74 @@
     var sum = $('chatSum');
     if (sum) {
       if (!state.chatLoaded) sum.textContent = '불러오는 중…';
-      else sum.textContent = '메시지 ' + total + '개 · 안건 ' + chatTopics().length + '개';
+      else sum.textContent = '메시지 ' + total + '개 · 방 ' + chatRoomsPresent().length + '개 · 안건 ' + chatTopics().length + '개';
     }
   }
 
   function markChatRead() {
     if (!state.chat.length) { renderChatBadge(); return; }
     var newest = 0;
-    state.chat.forEach(function (m) { if ((m.createdAt || 0) > newest) newest = m.createdAt || 0; });
+    state.chat.forEach(function (m) { if (m.createdAt > newest) newest = m.createdAt; });
     var cur = parseInt(lsGet(LS.chatRead) || '0', 10) || 0;
     if (newest > cur) lsSet(LS.chatRead, String(newest));
     renderChatBadge();
+  }
+
+  function chatRoomChip(id, def, count) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'chat-room-chip room-' + id + (state.chatRoom === id ? ' is-on' : '');
+    b.setAttribute('data-room', id);
+    b.setAttribute('aria-pressed', state.chatRoom === id ? 'true' : 'false');
+    var dot = document.createElement('span');
+    dot.className = 'dot'; dot.setAttribute('aria-hidden', 'true');
+    b.appendChild(dot);
+    var lbl = document.createElement('span');
+    lbl.className = 'lbl';
+    lbl.textContent = def ? def.label : '전체';
+    b.appendChild(lbl);
+    var n = document.createElement('span');
+    n.className = 'num';
+    n.textContent = String(count);
+    b.appendChild(n);
+    return b;
+  }
+
+  function renderChatRooms() {
+    var box = $('chatRooms');
+    if (!box) return;
+    box.textContent = '';
+    if (state.chatRoom === null) state.chatRoom = 'all';
+    box.appendChild(chatRoomChip('all', null, state.chat.length));
+    chatRoomsPresent().forEach(function (p) {
+      box.appendChild(chatRoomChip(p.def.id, p.def, p.count));
+    });
   }
 
   function renderChatTopics() {
     var box = $('chatTopics');
     if (!box) return;
     box.textContent = '';
-    var topics = chatTopics();
+    var topics = chatTopicsInRoom();
+    if (state.chatFilter !== 'all' && topics.indexOf(state.chatFilter) === -1) state.chatFilter = 'all';
 
+    var roomMsgs = state.chat.filter(chatInRoom).length;
     var allBtn = document.createElement('button');
     allBtn.type = 'button';
     allBtn.className = 'chip chat-topic-chip' + (state.chatFilter === 'all' ? ' is-on' : '');
     allBtn.setAttribute('data-topic', 'all');
     allBtn.setAttribute('aria-pressed', state.chatFilter === 'all' ? 'true' : 'false');
-    allBtn.textContent = '전체 ';
+    allBtn.textContent = '안건 전체 ';
     var allNum = document.createElement('span');
     allNum.className = 'num';
-    allNum.textContent = String(state.chat.length);
+    allNum.textContent = String(roomMsgs);
     allBtn.appendChild(allNum);
     box.appendChild(allBtn);
 
     topics.forEach(function (tp) {
       var closed = chatTopicClosed(tp);
       var count = 0;
-      state.chat.forEach(function (m) { if (String(m.topic || '').trim() === tp) count++; });
+      state.chat.forEach(function (m) { if (chatInRoom(m) && String(m.topic || '').trim() === tp) count++; });
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'chip chat-topic-chip' + (state.chatFilter === tp ? ' is-on' : '') + (closed ? ' is-closed' : '');
@@ -1944,7 +2192,7 @@
     var dl = $('chatTopicList');
     if (dl) {
       dl.textContent = '';
-      topics.forEach(function (tp) {
+      chatTopics().forEach(function (tp) {
         var o = document.createElement('option');
         o.value = tp;
         dl.appendChild(o);
@@ -1957,38 +2205,66 @@
     var from = person(m.from);
     var toKey = m.to || 'all';
     var isMine = mkey(m.from) === state.me;
+    var room = chatRoomDef(m.room || 'general');
     var wrap = document.createElement('div');
-    wrap.className = 'chat-msg ' + kind.cls + (isMine ? ' is-mine' : '');
+    wrap.className = 'chat-msg ' + kind.cls + ' room-' + room.id + (isMine ? ' is-mine' : '');
     wrap.setAttribute('data-cid', m.id);
+    wrap.setAttribute('data-room', room.id);
 
-    var meta = document.createElement('div');
-    meta.className = 'chat-meta';
+    // 헤더 — 발신자 컬러 아바타 + 방 컬러 태그 + 안건/상태 배지 + 시각 + 액션
+    var head = document.createElement('div');
+    head.className = 'chat-msg-head';
+    var av = document.createElement('span');
+    av.className = 'chat-avatar';
+    av.setAttribute('aria-hidden', 'true');
+    av.style.background = from.color || '#6d7482';
+    av.textContent = String(from.name || '?').slice(0, 1);
+    head.appendChild(av);
 
+    var main = document.createElement('div');
+    main.className = 'chat-msg-main';
+    var who = document.createElement('div');
+    who.className = 'chat-who';
+    var sender = document.createElement('span');
+    sender.className = 'chat-sender';
+    sender.style.color = from.color || '#3d4350';
+    sender.textContent = '@' + from.name;
+    who.appendChild(sender);
+    var arrow = document.createElement('span');
+    arrow.className = 'chat-arrow';
+    arrow.textContent = '→';
+    who.appendChild(arrow);
+    var recv = document.createElement('span');
+    recv.className = 'chat-receiver';
+    recv.textContent = (toKey === 'all') ? '전체' : '@' + person(toKey).name;
+    who.appendChild(recv);
+    var t = document.createElement('span');
+    t.className = 'chat-time';
+    t.textContent = chatClock(m.createdAt);
+    who.appendChild(t);
+    main.appendChild(who);
+
+    var tags = document.createElement('div');
+    tags.className = 'chat-tags';
+    var rtag = document.createElement('span');
+    rtag.className = 'chat-room-tag room-' + room.id;
+    rtag.textContent = '[' + room.label + ']';
+    tags.appendChild(rtag);
+    var tp = String(m.topic || '').trim();
+    if (tp && tp !== room.label) {
+      var tc = document.createElement('span');
+      tc.className = 'chat-topic-badge';
+      tc.textContent = '#' + tp;
+      tags.appendChild(tc);
+    }
     if (kind.id !== 'general') {
       var kb = document.createElement('span');
       kb.className = 'chat-kind ' + kind.cls;
       kb.textContent = kind.mark + ' ' + kind.label;
-      meta.appendChild(kb);
+      tags.appendChild(kb);
     }
-
-    var toLabel = (toKey === 'all') ? '전체' : '@' + person(toKey).name;
-    var route = document.createElement('span');
-    route.className = 'chat-route';
-    route.textContent = '@' + from.name + ' → ' + toLabel;
-    meta.appendChild(route);
-
-    var tp = String(m.topic || '').trim();
-    if (tp) {
-      var tc = document.createElement('span');
-      tc.className = 'chat-topic-badge';
-      tc.textContent = '#' + tp;
-      meta.appendChild(tc);
-    }
-
-    var t = document.createElement('span');
-    t.className = 'chat-time';
-    t.textContent = fmtTime(m.createdAt);
-    meta.appendChild(t);
+    main.appendChild(tags);
+    head.appendChild(main);
 
     var acts = document.createElement('span');
     acts.className = 'chat-acts';
@@ -2004,14 +2280,14 @@
     del.type = 'button'; del.className = 'chat-act chat-del'; del.setAttribute('data-chat-act', 'delete');
     del.setAttribute('aria-label', '메시지 삭제'); del.textContent = '×';
     acts.appendChild(del);
-    meta.appendChild(acts);
-    wrap.appendChild(meta);
+    head.appendChild(acts);
+    wrap.appendChild(head);
 
     if (m.replyTo) {
       var rq = document.createElement('div');
       rq.className = 'chat-quote';
-      var who = m.replyFrom ? '@' + person(m.replyFrom).name : '앞 메시지';
-      rq.textContent = '↩ ' + who + ': "' + String(m.replyPreview || '').slice(0, 60) + '"';
+      var who2 = m.replyFrom ? '@' + person(m.replyFrom).name : '앞 메시지';
+      rq.textContent = '↩ ' + who2 + ': "' + String(m.replyPreview || '').slice(0, 60) + '"';
       wrap.appendChild(rq);
     }
 
@@ -2025,6 +2301,7 @@
   function renderChat(forceScroll) {
     var log = $('chatLog');
     if (!log) return;
+    renderChatRooms();
     renderChatTopics();
     var atBottom = (log.scrollHeight - log.scrollTop - log.clientHeight) < 70;
     log.textContent = '';
@@ -2040,6 +2317,7 @@
 
     var closedTopics = chatClosedTopics();
     var list = state.chat.filter(function (m) {
+      if (!chatInRoom(m)) return false;
       if (state.chatFilter === 'all') {
         if (!state.chatShowClosed) {
           var tp0 = String(m.topic || '').trim();
@@ -2056,15 +2334,30 @@
       if (state.chatFilter === 'all' && !state.chatShowClosed && closedTopics.length) {
         var cmsgs = chatClosedInfo().msgs;
         empty.textContent = '진행 중인 메시지가 없어요. 완료된 안건 ' + closedTopics.length + '개(메시지 ' + cmsgs + '건)는 「완료 ' + closedTopics.length + '개 보기」로 펼쳐 볼 수 있어요.';
+      } else if (state.chatFilter !== 'all') {
+        empty.textContent = '「' + state.chatFilter + '」 안건의 메시지가 없어요.';
+      } else if (state.chatRoom && state.chatRoom !== 'all') {
+        empty.textContent = '「' + chatRoomDef(state.chatRoom).label + '」 방에 메시지가 없어요.';
       } else {
-        empty.textContent = state.chatFilter === 'all'
-          ? '아직 메시지가 없어요. 첫 메시지를 남겨 보세요.'
-          : '「' + state.chatFilter + '」 안건의 메시지가 없어요.';
+        empty.textContent = '아직 메시지가 없어요. 첫 메시지를 남겨 보세요.';
       }
       log.appendChild(empty);
     } else {
       var frag = document.createDocumentFragment();
-      list.forEach(function (m) { frag.appendChild(chatMsgEl(m)); });
+      var lastDay = '';
+      list.forEach(function (m) {
+        var dk = chatDateKey(m.createdAt);
+        if (dk !== lastDay) {
+          lastDay = dk;
+          var sep = document.createElement('div');
+          sep.className = 'chat-date-sep';
+          var sp = document.createElement('span');
+          sp.textContent = chatDateLabel(m.createdAt);
+          sep.appendChild(sp);
+          frag.appendChild(sep);
+        }
+        frag.appendChild(chatMsgEl(m));
+      });
       log.appendChild(frag);
     }
 
@@ -2147,11 +2440,14 @@
     var topic = $('chatTopic') ? $('chatTopic').value.trim().replace(/^#+/, '').slice(0, 30) : '';
     var kind = chatKind(state.chatKind).id;
 
+    var room = topic ? roomIdFromTopic(topic) : '';
+    if (!room) room = (state.chatRoom && state.chatRoom !== 'all') ? state.chatRoom : 'general';
+
     var chatBase = fbDb.ref(currentDbRoot + '/chat');
     var key = chatBase.push().key;
     var msg = {
       id: key, from: from, to: to, text: text,
-      kind: kind, topic: topic, createdAt: Date.now()
+      kind: kind, topic: topic, room: room, createdAt: Date.now()
     };
     if (state.chatReply) {
       msg.replyTo = state.chatReply.id;
@@ -2720,6 +3016,14 @@
       state.chatKind = chatKind(b.getAttribute('data-kind')).id;
       paintChatKinds();
     });
+    $('chatRooms').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-room]');
+      if (!b) return;
+      state.chatRoom = b.getAttribute('data-room');
+      state.chatFilter = 'all';
+      if ($('chatTopic')) $('chatTopic').value = '';
+      renderChat(true);
+    });
     $('chatTopics').addEventListener('click', function (e) {
       var b = e.target.closest('[data-topic]');
       if (!b) return;
@@ -2801,6 +3105,17 @@
       paintPctChips();
     });
     $('uRemaining').addEventListener('input', paintPctChips);
+    $('uReset').addEventListener('change', function () {
+      if (!usageEditing || !$('uResetShort')) return;
+      var u = usageList().filter(function (x) { return x.id === usageEditing.id; })[0];
+      if (!u || !i2vInfo(u).has) return;
+      var oldShort = u.resetShort || shortResetLabel(u.resetAt);
+      var curVal = $('uResetShort').value.trim();
+      if (!curVal || curVal === oldShort) {
+        var raw = $('uReset').value;
+        $('uResetShort').value = raw ? shortResetLabel(new Date(raw).getTime()) : '';
+      }
+    });
 
     // 계정 · 설정 모달
     var openSettings = function () {
