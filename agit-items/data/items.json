@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "items": [
     {
       "id": "pinpin-fruits-vest-2026-12",
@@ -5487,6 +5487,529 @@
       "startDate": null,
       "endDate": null,
       "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2608529010&lowerVendNo=LV20023778"
+    },
+    {
+      "id": "bebejou-winter-best-set-2026-12",
+      "type": "groupbuy",
+      "title": "베베쥬 [무료배송] 겨울 베스트 전복종 특가모음",
+      "brand": "베베쥬 · 키디키디",
+      "category": "한벌옷",
+      "categories": [
+        "한벌옷"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "베베쥬 겨울 베스트 전복종 특가모음, 20,600원→6,300원(69% 할인) · 12/21~12/29 연말 깜짝 5% 쿠폰 적용 시 5,980원 · 무료배송 · D-2 마감임박",
+      "keywords": [
+        "베베쥬",
+        "겨울",
+        "전복종",
+        "상하세트",
+        "키디키디"
+      ],
+      "image": "images/155_bebejou_winter_suit.jpg",
+      "imageAlt": "베베쥬 [무료배송] 겨울 베스트 전복종 특가모음 공식 상품 이미지",
+      "originalPrice": 20600,
+      "price": 6300,
+      "discountRate": 69,
+      "rank": 40,
+      "salesCount": null,
+      "reviewCount": 123,
+      "popularityNote": "[숨은보석] 베베쥬 겨울 베스트 전복종 특가모음 — 리뷰 123건·평점 5.0·HIT, 키디키디 실시간 랭킹 46위→40위(6계단↑), 20,600원→6,300원(69% 할인)·무료배송, 12/21~12/29 5% 쿠폰 시 5,980원(2026-12-27 13:32 확인)",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-29",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2611640751&lowerVendNo=LV20025570"
+    },
+    {
+      "id": "pinpin-fruits-knit-set-2026-12",
+      "type": "groupbuy",
+      "title": "핀핀 *세트특가* 후르츠가든 니트 가디건+비니 세트",
+      "brand": "핀핀(FINFIN) · 키디키디",
+      "category": "가디건",
+      "categories": [
+        "가디건",
+        "모자"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "핀핀 후르츠가든 니트 가디건+비니 세트, 59,800원→46,000원(23% 할인) · 주말 더블쿠폰 적용 시 최대혜택가 35,000원(41% 할인, 12/27까지)",
+      "keywords": [
+        "핀핀",
+        "후르츠가든",
+        "니트가디건",
+        "비니세트",
+        "키디키디"
+      ],
+      "image": "images/156_pinpin_fruits_knit_set.jpg",
+      "imageAlt": "핀핀 *세트특가* 후르츠가든 니트 가디건+비니 세트 공식 상품 이미지",
+      "originalPrice": 59800,
+      "price": 46000,
+      "discountRate": 23,
+      "rank": 9,
+      "salesCount": null,
+      "reviewCount": 91,
+      "popularityNote": "[급상승 라이징템] 핀핀 후르츠가든 니트 가디건+비니 세트 — 리뷰 91건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 117위→9위(108계단↑), 59,800원→46,000원(23% 할인)·쿠폰 적용 최대혜택가 35,000원(2026-12-27 13:32 확인)",
+      "startDate": "2026-09-20",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2610621173&lowerVendNo=LV22036019"
+    },
+    {
+      "id": "spao-lettering-set-spsmg49ku2-2026-12",
+      "type": "groupbuy",
+      "title": "스파오키즈 [키즈] 루즈핏 레터링 상하세트 SPSMG49KU2",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "한벌옷",
+      "categories": [
+        "한벌옷"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 루즈핏 레터링 상하세트 SPSMG49KU2, 49,900원→24,900원(50% 할인) · 12/22~12/31",
+      "keywords": [
+        "스파오키즈",
+        "루즈핏",
+        "레터링",
+        "상하세트",
+        "SPSMG49KU2"
+      ],
+      "image": "images/157_spao_lettering_set.jpg",
+      "imageAlt": "스파오키즈 [키즈] 루즈핏 레터링 상하세트 SPSMG49KU2 공식 상품 이미지",
+      "originalPrice": 49900,
+      "price": 24900,
+      "discountRate": 50,
+      "rank": 68,
+      "salesCount": null,
+      "reviewCount": 11,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 루즈핏 레터링 상하세트 SPSMG49KU2 — 리뷰 11건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 135위→68위(67계단↑), 49,900원→24,900원(50% 할인), 12/22~12/31(2026-12-27 13:32 확인)",
+      "startDate": "2026-12-22",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2608540834&lowerVendNo=LV16003579"
+    },
+    {
+      "id": "spao-stripe-collar-sweater-spkwg11ku2-2026-12",
+      "type": "groupbuy",
+      "title": "스파오키즈 [키즈] 코튼블렌드 스트라이프 칼라넥 스웨터 SPKWG11KU2",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "상의",
+      "categories": [
+        "상의"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 코튼블렌드 스트라이프 칼라넥 스웨터 SPKWG11KU2, 39,900원→19,900원(50% 할인) · 주간 더블쿠폰 20% 적용 시 15,920원(12/27까지)",
+      "keywords": [
+        "스파오키즈",
+        "코튼블렌드",
+        "스트라이프",
+        "칼라넥스웨터",
+        "SPKWG11KU2"
+      ],
+      "image": "images/158_spao_stripe_collar_sweater.jpg",
+      "imageAlt": "스파오키즈 [키즈] 코튼블렌드 스트라이프 칼라넥 스웨터 SPKWG11KU2 공식 상품 이미지",
+      "originalPrice": 39900,
+      "price": 19900,
+      "discountRate": 50,
+      "rank": 84,
+      "salesCount": null,
+      "reviewCount": 6,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 코튼블렌드 스트라이프 칼라넥 스웨터 SPKWG11KU2 — 리뷰 6건·평점 5.0·BEST·HIT·무료배송, 키디키디 실시간 랭킹 200위 밖→84위 신규 진입, 39,900원→19,900원(50% 할인)·쿠폰 적용 시 15,920원(2026-12-27 13:32 확인)",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2511175623&lowerVendNo=LV16003579"
+    },
+    {
+      "id": "redroot-stain-remover-500-3-2026-12",
+      "type": "groupbuy",
+      "title": "레드루트 얼룩제거제 500mL 3개 (아기 얼룩제거제)",
+      "brand": "레드루트(REDROOT) · 꿀공구",
+      "category": "위생",
+      "categories": [
+        "위생",
+        "생활"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "레드루트 얼룩제거제 500mL 3개, 소비자가 54,000원→35,900원(34% 할인) · 12/21~12/28 연말결산 공구특가 · D-1 마감임박(공식몰 로그인 회원가 31,900원 별도)",
+      "keywords": [
+        "레드루트",
+        "얼룩제거제",
+        "아기얼룩제거제",
+        "500ml",
+        "꿀공구"
+      ],
+      "image": "images/159_redroot_stain_remover.png",
+      "imageAlt": "레드루트 얼룩제거제 500mL 3개 (아기 얼룩제거제) 공식 상품 이미지",
+      "originalPrice": 54000,
+      "price": 35900,
+      "discountRate": 34,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 4,
+      "popularityNote": "[숨은보석] 레드루트 얼룩제거제 500mL 3개 — 레드루트 공식몰 리뷰 4건·평점 5.0(표본 적음), 소비자가 54,000원→공구가 35,900원(34% 할인), 꿀공구 마감임박 D-1(12/21~12/28), 공식몰 로그인 회원가 31,900원 별도(2026-12-27 13:42 확인)",
+      "startDate": "2026-12-21",
+      "endDate": "2026-12-28",
+      "url": "https://www.redroot.co.kr/surl/p/53"
+    },
+    {
+      "id": "musinsa-std-stripe-crewneck-ls-2pack-2026-12",
+      "type": "item",
+      "title": "무신사 스탠다드 키즈 스트라이프 크루 넥 긴소매 티셔츠 2팩 [블랙/블루]",
+      "brand": "무신사 스탠다드 키즈 · 무신사",
+      "category": "상의",
+      "categories": [
+        "상의"
+      ],
+      "seasons": [
+        "사계절",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "무신사 스탠다드 키즈 스트라이프 크루 넥 긴소매 티셔츠 2팩 [블랙/블루], 43,800원→30,660원(30% 할인) · 새학기 등원룩·봄 간절기 선점",
+      "keywords": [
+        "무신사스탠다드키즈",
+        "스트라이프",
+        "크루넥",
+        "긴소매티셔츠",
+        "2팩"
+      ],
+      "image": "images/160_musinsa_std_stripe_ls_2pack.jpg",
+      "imageAlt": "무신사 스탠다드 키즈 스트라이프 크루 넥 긴소매 티셔츠 2팩 [블랙/블루] 공식 상품 이미지",
+      "originalPrice": 43800,
+      "price": 30660,
+      "discountRate": 30,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 620,
+      "popularityNote": "[국민템] 무신사 스탠다드 키즈 스트라이프 크루 넥 긴소매 티셔츠 2팩 — 무신사 키즈 리뷰순 27위, 리뷰 620건·평점 4.9, 43,800원→30,660원(30% 할인), 봄 간절기·새학기 등원룩 선점(2026-12-27 13:31 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/5804168"
+    },
+    {
+      "id": "musinsa-std-varsity-jacket-2026-12",
+      "type": "item",
+      "title": "무신사 스탠다드 키즈 오버사이즈 스웨트 바시티 재킷 [블랙]",
+      "brand": "무신사 스탠다드 키즈 · 무신사",
+      "category": "외투",
+      "categories": [
+        "외투"
+      ],
+      "seasons": [
+        "가을",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "무신사 스탠다드 키즈 오버사이즈 스웨트 바시티 재킷 [블랙], 59,900원→29,890원(50% 할인) · 봄 간절기 아우터 선점",
+      "keywords": [
+        "무신사스탠다드키즈",
+        "바시티",
+        "재킷",
+        "스웨트재킷",
+        "블랙"
+      ],
+      "image": "images/161_musinsa_std_varsity_jacket.jpg",
+      "imageAlt": "무신사 스탠다드 키즈 오버사이즈 스웨트 바시티 재킷 [블랙] 공식 상품 이미지",
+      "originalPrice": 59900,
+      "price": 29890,
+      "discountRate": 50,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 637,
+      "popularityNote": "[국민템] 무신사 스탠다드 키즈 오버사이즈 스웨트 바시티 재킷 — 무신사 키즈 리뷰순 24위, 리뷰 637건·평점 4.8, 59,900원→29,890원(50% 할인), 봄 간절기 아우터 선점(2026-12-27 13:31 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/3034257"
+    },
+    {
+      "id": "musinsa-std-cargo-sweatpants-2pack-2026-12",
+      "type": "item",
+      "title": "무신사 스탠다드 키즈 카고 스웨트 팬츠 2팩 [미디엄 그레이/블랙]",
+      "brand": "무신사 스탠다드 키즈 · 무신사",
+      "category": "하의",
+      "categories": [
+        "하의"
+      ],
+      "seasons": [
+        "사계절",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "무신사 스탠다드 키즈 카고 스웨트 팬츠 2팩 [미디엄 그레이/블랙], 63,800원→39,990원(37% 할인) · 새학기 등원룩 선점",
+      "keywords": [
+        "무신사스탠다드키즈",
+        "카고",
+        "스웨트팬츠",
+        "2팩",
+        "등원룩"
+      ],
+      "image": "images/162_musinsa_std_cargo_pants_2pack.jpg",
+      "imageAlt": "무신사 스탠다드 키즈 카고 스웨트 팬츠 2팩 [미디엄 그레이/블랙] 공식 상품 이미지",
+      "originalPrice": 63800,
+      "price": 39990,
+      "discountRate": 37,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 770,
+      "popularityNote": "[국민템] 무신사 스탠다드 키즈 카고 스웨트 팬츠 2팩 — 무신사 키즈 리뷰순 16위, 리뷰 770건·평점 4.9, 63,800원→39,990원(37% 할인), 봄·새학기 등원룩 선점(2026-12-27 13:31 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/5804169"
+    },
+    {
+      "id": "elephant-melamine-tray-set-2026-12",
+      "type": "item",
+      "title": "엘리펀트멜라민 [set] 유아 멜라민 식판+국그릇세트 (2colors)",
+      "brand": "엘리펀트멜라민 · 29CM",
+      "category": "유아식",
+      "categories": [
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "엘리펀트멜라민 멜라민 식판+국그릇세트(2colors), 10,750원→10,700원 · 25% 쿠폰 적용 시 7,900원(27% 할인) · 새학기 식판 선점",
+      "keywords": [
+        "엘리펀트멜라민",
+        "멜라민",
+        "식판",
+        "국그릇",
+        "세트"
+      ],
+      "image": "images/163_elephant_melamine_tray_set.jpg",
+      "imageAlt": "엘리펀트멜라민 [set] 유아 멜라민 식판+국그릇세트 (2colors) 공식 상품 이미지",
+      "originalPrice": 10750,
+      "price": 10700,
+      "discountRate": 0,
+      "rank": 84,
+      "salesCount": null,
+      "reviewCount": 147,
+      "popularityNote": "[숨은보석] 엘리펀트멜라민 멜라민 식판+국그릇세트 — 리뷰 147건·평점 5.0·하트 9,259, 29CM 키즈 실시간 베스트 84위, 10,700원·25% 쿠폰 적용 시 7,900원, 블루마블 옵션 판매중(핑크마블 일시품절), 새학기 식판 선점(2026-12-27 13:33 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/2968441"
+    },
+    {
+      "id": "pigrony-mini-pouch-2026-12",
+      "type": "item",
+      "title": "피그로니 씨씨 미니 파우치 (어린이집 약파우치·유치원 준비물)",
+      "brand": "피그로니(PIGRONY) · 29CM",
+      "category": "외출",
+      "categories": [
+        "외출",
+        "생활"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "피그로니 씨씨 미니 파우치 어린이집 약파우치 방수 유치원 준비물, 10,900원 · 29CM 키즈 실시간 베스트 19위 · 새학기 유치원 준비물 선점",
+      "keywords": [
+        "피그로니",
+        "씨씨",
+        "미니파우치",
+        "약파우치",
+        "유치원준비물"
+      ],
+      "image": "images/164_pigrony_mini_pouch.png",
+      "imageAlt": "피그로니 씨씨 미니 파우치 (어린이집 약파우치·유치원 준비물) 공식 상품 이미지",
+      "originalPrice": 10900,
+      "price": 10900,
+      "discountRate": 0,
+      "rank": 19,
+      "salesCount": null,
+      "reviewCount": 189,
+      "popularityNote": "[숨은보석] 피그로니 씨씨 미니 파우치 — 리뷰 189건·평점 5.0·하트 7,404, 29CM 키즈 실시간 베스트 19위, 10,900원, 어린이집·유치원 약파우치로 새학기 준비물 선점(2026-12-27 13:33 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/2958650"
+    },
+    {
+      "id": "dossy-silkfit-chloe-pajama-2026-12",
+      "type": "item",
+      "title": "도씨 실크핏 클로에 긴팔 키즈 잠옷 세트",
+      "brand": "도씨(DOSSY) · 29CM",
+      "category": "잠옷",
+      "categories": [
+        "잠옷"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "도씨 실크핏 클로에 긴팔 키즈 잠옷 세트, 49,900원→24,300원(51% 할인) · 30% 쿠폰 적용 시 17,010원(66% 할인) · 29CM 키즈 실시간 베스트 6위",
+      "keywords": [
+        "도씨",
+        "실크핏",
+        "클로에",
+        "키즈잠옷",
+        "잠옷세트"
+      ],
+      "image": "images/165_dossy_silkfit_chloe_pajama.jpg",
+      "imageAlt": "도씨 실크핏 클로에 긴팔 키즈 잠옷 세트 공식 상품 이미지",
+      "originalPrice": 49900,
+      "price": 24300,
+      "discountRate": 51,
+      "rank": 6,
+      "salesCount": null,
+      "reviewCount": 174,
+      "popularityNote": "[급상승 라이징템] 도씨 실크핏 클로에 긴팔 키즈 잠옷 세트 — 29CM 키즈 실시간 베스트 전일 55위→6위(49계단↑), 리뷰 174건·평점 5.0·하트 806, 49,900원→24,300원·30% 쿠폰 적용 시 17,010원(2026-12-27 13:33 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/3466968"
+    },
+    {
+      "id": "kkonder-worry-doll-bujeok-52-2026-12",
+      "type": "item",
+      "title": "꽁떼르씨엘 과테말라 걱정인형 행운부적 52가지",
+      "brand": "꽁떼르씨엘 · 29CM",
+      "category": "생활",
+      "categories": [
+        "생활"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "꽁떼르씨엘 과테말라 걱정인형 행운부적 52가지, 7,000원 · 29CM 키즈 실시간 베스트 8위 · 2027 새해·설 명절 소원 선물 선점",
+      "keywords": [
+        "꽁떼르씨엘",
+        "걱정인형",
+        "행운부적",
+        "과테말라",
+        "52가지"
+      ],
+      "image": "images/166_kkondder_wworry_doll_bujeok.jpg",
+      "imageAlt": "꽁떼르씨엘 과테말라 걱정인형 행운부적 52가지 공식 상품 이미지",
+      "originalPrice": 7000,
+      "price": 7000,
+      "discountRate": 0,
+      "rank": 8,
+      "salesCount": null,
+      "reviewCount": 239,
+      "popularityNote": "[급상승 라이징템] 꽁떼르씨엘 과테말라 걱정인형 행운부적 52가지 — 29CM 키즈 실시간 베스트 전일 99위→8위(91계단↑), 리뷰 239건·평점 5.0·하트 4,209, 7,000원, 2027 새해·설 명절 행운 선물 선점(2026-12-27 13:33 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/3356363"
+    },
+    {
+      "id": "putto-atobam-30ml-2026-12",
+      "type": "item",
+      "title": "퓨토 아토밤 30ml",
+      "brand": "퓨토(Putto) · 아가방몰",
+      "category": "위생",
+      "categories": [
+        "위생"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "퓨토 아토밤 30ml, 21,800원→19,600원(10% 할인) · 건조한 겨울 아기 피부 고보습 진정 밤",
+      "keywords": [
+        "퓨토",
+        "아토밤",
+        "시크릿아토밤",
+        "고보습밤",
+        "아가방몰"
+      ],
+      "image": "images/167_putto_atobam_30ml.jpg",
+      "imageAlt": "퓨토 아토밤 30ml 공식 상품 이미지",
+      "originalPrice": 21800,
+      "price": 19600,
+      "discountRate": 10,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 112,
+      "popularityNote": "[숨은보석] 퓨토 아토밤 30ml — 아가방 공식몰 리뷰 112건·평점 5.0, 21,800원→19,600원(10% 할인), 건조한 겨울철 아기 피부 진정 고보습 밤(2026-12-27 13:40 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.agabangmall.com/product/퓨토-아토밤-30ml/48495/"
+    },
+    {
+      "id": "ghckkim-pinkfong-kids-gim-2026-12",
+      "type": "item",
+      "title": "[광천김] 핑크퐁 키즈김 미니도시락김 2종, 택1",
+      "brand": "광천김 · 마켓컬리",
+      "category": "간식",
+      "categories": [
+        "간식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "[광천김] 핑크퐁 키즈김 미니도시락김 2종(택1), 4,900원→4,410원(10% 할인) · 후기 6,194건 · 새학기 어린이집 도시락김 선점",
+      "keywords": [
+        "광천김",
+        "핑크퐁",
+        "키즈김",
+        "미니도시락김",
+        "마켓컬리"
+      ],
+      "image": "images/168_ghckkim_pinkfong_kids_gim.jpg",
+      "imageAlt": "[광천김] 핑크퐁 키즈김 미니도시락김 2종, 택1 공식 상품 이미지",
+      "originalPrice": 4900,
+      "price": 4410,
+      "discountRate": 10,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 6194,
+      "popularityNote": "[국민템] 광천김 핑크퐁 키즈김 미니도시락김 2종 — 마켓컬리 후기 6,194건(평점 표기 없음), 4,900원→4,410원(10% 할인), 작은 크기 미니 도시락김으로 새학기 도시락 선점(2026-12-27 13:41 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.kurly.com/goods/5045274"
+    },
+    {
+      "id": "cocohoney-modal-inner-2026-12",
+      "type": "item",
+      "title": "코코하니 [5+1/교차가능] 모달골지 하니곰 긴팔 실내복",
+      "brand": "코코하니 · 키디키디",
+      "category": "잠옷",
+      "categories": [
+        "잠옷"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "코코하니 모달골지 하니곰 긴팔 실내복, 17,900원→12,900원(28% 할인) · 5+1 교차가능 · 키디키디 실시간 랭킹 90위",
+      "keywords": [
+        "코코하니",
+        "모달골지",
+        "하니곰",
+        "긴팔실내복",
+        "키디키디"
+      ],
+      "image": "images/169_cocohoney_modal_inner.jpg",
+      "imageAlt": "코코하니 [5+1/교차가능] 모달골지 하니곰 긴팔 실내복 공식 상품 이미지",
+      "originalPrice": 17900,
+      "price": 12900,
+      "discountRate": 28,
+      "rank": 90,
+      "salesCount": null,
+      "reviewCount": 84,
+      "popularityNote": "[숨은보석] 코코하니 모달골지 하니곰 긴팔 실내복 — 리뷰 84건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 90위(전일 61위), 17,900원→12,900원(28% 할인), 5+1 교차가능(2026-12-27 13:32 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2610608271&lowerVendNo=LV26022225"
     }
   ]
 }
