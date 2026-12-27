@@ -230,7 +230,10 @@
     chatFilter: 'all', // 안건(topic) 필터
     chatKind: 'general',
     chatReply: null,   // { id, from, preview }
-    chatShowClosed: false // 완료(🟢 통과) 안건 펼쳐 보기
+    chatShowClosed: false, // 완료(🟢 통과) 안건 펼쳐 보기
+    trends: null,      // 🔥 홈판·트렌드 — board/trends (없으면 null)
+    trendsCat: 'economy', // 선택한 블로그: economy | beauty | parenting
+    trendsPeriod: { economy: 'daily', beauty: 'daily', parenting: 'daily' }
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -795,6 +798,9 @@
     state.chatKind = 'general';
     state.chatReply = null;
     state.chatShowClosed = false;
+    state.trends = null;
+    state.trendsCat = 'economy';
+    state.trendsPeriod = { economy: 'daily', beauty: 'daily', parenting: 'daily' };
     state.remoteLoaded = false;
     state.lastSync = null;
     state.openHandoff = null;
@@ -849,6 +855,7 @@
     state.checks = remoteChecks;
     state.notes = remoteNotes;
     state.meta = (root.meta && typeof root.meta === 'object') ? root.meta : {};
+    state.trends = (root.trends && typeof root.trends === 'object') ? root.trends : null;
     state.remoteLoaded = true;
     state.lastSync = Date.now();
     render();
@@ -2194,6 +2201,210 @@
     });
   }
 
+  /* ─────────────── 🔥 홈판·트렌드 — 3개 블로그 글감 대시보드 ───────────────
+     Firebase RTDB /vault/{key}/board/trends 를 board/value 구독으로 그대로 받아 그린다(추가 읽기 없음).
+     구조: trends/{economy|beauty|parenting}/{homepanTop10, advisorDaily, advisorWeekly}
+       · items: { "1": { rank, title|keyword, section?, keyword?, move?, delta?, note? } }
+       · RTDB가 1부터 연속 정수 키를 배열로 돌려줄 수 있어 배열·객체 둘 다 받는다.
+       · 수집 전 카테고리는 status: "pending" (+ message) → 빈 상태 안내(가짜 데이터 금지).
+       · 모든 문자열은 esc()로만 그린다. */
+
+  var TREND_CATS = [
+    { id: 'economy',   chip: '경제 (말랑말랑)', blog: '말랑말랑경제', blogId: 'mbh3926',  collector: '국내비서2' },
+    { id: 'beauty',    chip: '뷰티 (밑줄쫙)',   blog: '밑줄쫙',      blogId: 'slwl1260', collector: '국내비서2' },
+    { id: 'parenting', chip: '육아 (아지트)',   blog: '아지트',      blogId: 'ajk15',    collector: '국내비서2' }
+  ];
+
+  function isTrendsTabOpen() {
+    var panel = $('tab-trends');
+    return !!(panel && !panel.hidden);
+  }
+
+  function trendCatDef(id) {
+    for (var i = 0; i < TREND_CATS.length; i++) if (TREND_CATS[i].id === id) return TREND_CATS[i];
+    return TREND_CATS[0];
+  }
+
+  function trendItems(container) {
+    if (!container || typeof container !== 'object') return [];
+    var raw = (container.items && typeof container.items === 'object') ? container.items : container;
+    var arr = [];
+    if (Array.isArray(raw)) {
+      raw.forEach(function (it) { if (it && typeof it === 'object') arr.push(it); });
+    } else {
+      Object.keys(raw).forEach(function (k) {
+        var it = raw[k];
+        if (it && typeof it === 'object' && (it.title || it.keyword)) arr.push(it);
+      });
+    }
+    arr = arr.filter(function (it) { return !!(it.title || it.keyword); });
+    arr.sort(function (a, b) {
+      return (Number(a.rank) || 999) - (Number(b.rank) || 999);
+    });
+    arr.forEach(function (it, i) { if (!it.rank) it.rank = i + 1; });
+    return arr;
+  }
+
+  function trendMove(it) {
+    var raw = String(it.move == null ? '' : it.move).trim();
+    if (it.badge != null && String(it.badge).trim()) raw = String(it.badge).trim();
+    var low = raw.toLowerCase();
+    var d = Math.abs(Number(it.delta != null ? it.delta : it.change)) || 0;
+    if (!raw) return null;
+    if (low.indexOf('new') === 0) return { kind: 'new', label: 'new' };
+    if (low === 'same' || low === 'none' || raw === '-' || raw === '–' || raw === '—') return { kind: 'same', label: '—' };
+    var m = raw.match(/^([▲▼△▽+\-])\s*(\d+)/);
+    if (m) {
+      var n = Number(m[2]) || d || 1;
+      var upK = (m[1] === '▲' || m[1] === '△' || m[1] === '+');
+      return { kind: upK ? 'up' : 'down', label: (upK ? '▲' : '▼') + n };
+    }
+    if (low === 'up' || low === 'rise') return { kind: 'up', label: '▲' + (d || 1) };
+    if (low === 'down' || low === 'fall') return { kind: 'down', label: '▼' + (d || 1) };
+    var num = Number(raw);
+    if (!isNaN(num) && num !== 0) return { kind: num > 0 ? 'up' : 'down', label: (num > 0 ? '▲' : '▼') + Math.abs(num) };
+    return null;
+  }
+
+  function trendMoveHTML(it) {
+    var mv = trendMove(it);
+    if (!mv) return '';
+    return '<span class="tmove is-' + mv.kind + '">' + esc(mv.label) + '</span>';
+  }
+
+  function trendCatReady(d) {
+    if (!d || typeof d !== 'object' || d.status === 'pending') return false;
+    return !!(trendItems(d.homepanTop10).length || trendItems(d.advisorDaily).length || trendItems(d.advisorWeekly).length);
+  }
+
+  function trendsReadyCount(tr) {
+    if (!tr) return 0;
+    var n = 0;
+    TREND_CATS.forEach(function (c) { if (trendCatReady(tr[c.id])) n++; });
+    return n;
+  }
+
+  function renderTrendsCats() {
+    var box = $('trendCats');
+    if (!box) return;
+    var tr = state.trends || {};
+    box.innerHTML = TREND_CATS.map(function (c) {
+      var ready = trendCatReady(tr[c.id]);
+      var on = state.trendsCat === c.id;
+      return '<button type="button" class="chip trends-cat' + (on ? ' is-on' : '') + '" data-cat="' + c.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        esc(c.chip) +
+        '<span class="num' + (ready ? ' is-ready' : '') + '">' + (ready ? 'ON' : '대기') + '</span></button>';
+    }).join('');
+  }
+
+  function trendHomepanHTML(hp) {
+    var items = trendItems(hp);
+    if (!items.length) return '<p class="trend-sec-empty">⏳ 대기 중 — 수집 후 자동 표시</p>';
+    var rows = items.map(function (it) {
+      var rank = Number(it.rank) || 1;
+      var meta = [];
+      if (it.section) meta.push('<span class="hometop-section">' + esc(it.section) + '</span>');
+      if (it.keyword) meta.push('<span class="hometop-kw">＋ ' + esc(it.keyword) + '</span>');
+      if (it.note) meta.push('<span class="hometop-note">※ ' + esc(it.note) + '</span>');
+      return '<li class="hometop-item r' + rank + '">' +
+        '<span class="hometop-rank">TOP ' + esc(rank) + '</span>' +
+        '<div class="hometop-body">' +
+          '<p class="hometop-title">' + esc(it.title || '') + '</p>' +
+          (meta.length ? '<div class="hometop-meta">' + meta.join('') + '</div>' : '') +
+        '</div></li>';
+    }).join('');
+    return '<ol class="hometop">' + rows + '</ol>';
+  }
+
+  function trendAdvisorHTML(adv) {
+    var items = trendItems(adv);
+    if (!items.length) return '<p class="trend-sec-empty">⏳ 대기 중 — 수집 후 자동 표시</p>';
+    return '<ol class="advisor-list">' + items.map(function (it) {
+      return '<li class="advisor-item">' +
+        '<span class="advisor-rank">' + esc(Number(it.rank) || '') + '</span>' +
+        '<span class="advisor-kw">' + esc(it.keyword || it.title || '') + '</span>' +
+        trendMoveHTML(it) + '</li>';
+    }).join('') + '</ol>';
+  }
+
+  function renderTrends() {
+    if (!$('trendsPanel')) return;
+    renderTrendsCats();
+    var def = trendCatDef(state.trendsCat);
+    var tr = state.trends;
+    var cat = (tr && tr[def.id] && typeof tr[def.id] === 'object') ? tr[def.id] : null;
+    var sum = $('trendsSum'), upd = $('trendsUpdated');
+    var readyN = trendsReadyCount(tr);
+    if (sum) sum.textContent = tr ? ('3개 블로그 중 ' + readyN + '개 수집') : (state.remoteLoaded ? '등록된 트렌드 없음' : '불러오는 중…');
+    if (upd) upd.textContent = (tr && tr.updatedAt) ? ('전체 갱신 ' + fmtTime(tr.updatedAt)) : '';
+
+    var body = $('trendBody');
+    if (!body) return;
+    var blog = (cat && cat.blog) || def.blog;
+    var blogId = (cat && cat.blogId) || def.blogId;
+    var hp = cat ? cat.homepanTop10 : null;
+    var advD = cat ? cat.advisorDaily : null;
+    var advW = cat ? cat.advisorWeekly : null;
+    var hasAny = trendCatReady(cat) || !!(cat && cat.status !== 'pending' && (trendItems(hp).length || trendItems(advD).length || trendItems(advW).length));
+
+    if (!hasAny) {
+      var msg = (cat && (cat.message || cat.note)) ? String(cat.message || cat.note) : '대기 중 — 수집 후 자동 표시';
+      body.innerHTML =
+        '<div class="trend-card">' +
+          '<header class="trend-blog-head">' +
+            '<h3 class="trend-blog-name">' + esc(blog) + '<span class="trend-blog-id">' + esc(blogId) + '</span></h3>' +
+            '<span class="trend-status is-pending">⏳ 대기 중</span>' +
+          '</header>' +
+          '<div class="trend-empty">' +
+            '<div class="trend-empty-ico" aria-hidden="true">⏳</div>' +
+            '<p class="trend-empty-title">' + esc(msg) + '</p>' +
+            '<p class="trend-empty-desc">' + esc(blog) + '(' + esc(blogId) + ')의 <b>홈판 노출 TOP 10</b> · <b>Creator Advisor 인기유입검색어</b>는 아직 수집 전입니다.<br>수집 담당(' + esc((cat && cat.owner) || def.collector) + ')이 매일 오전·오후 갱신하면 이 화면에 자동으로 표시됩니다.</p>' +
+          '</div>' +
+        '</div>';
+      return;
+    }
+
+    var period = state.trendsPeriod[def.id] === 'weekly' ? 'weekly' : 'daily';
+    var adv = period === 'weekly' ? advW : advD;
+    var advMeta = '';
+    if (adv) {
+      if (period === 'weekly') { if (adv.range) advMeta += esc(adv.range); }
+      else if (adv.date) advMeta += esc(adv.date);
+      if (adv.measuredAt) advMeta += (advMeta ? ' · ' : '') + esc(adv.measuredAt);
+    }
+    var hpMeta = hp && hp.updatedAt ? esc(hp.updatedAt) : '';
+    var statusMeta = (adv && adv.measuredAt) ? adv.measuredAt : (hp && hp.updatedAt ? hp.updatedAt : '');
+
+    body.innerHTML =
+      '<div class="trend-card">' +
+        '<header class="trend-blog-head">' +
+          '<h3 class="trend-blog-name">' + esc(blog) + '<span class="trend-blog-id">' + esc(blogId) + '</span></h3>' +
+          '<span class="trend-status is-ready">● 수집됨' + (statusMeta ? ' · ' + esc(statusMeta) : '') + '</span>' +
+        '</header>' +
+
+        '<section class="trend-sec" aria-label="홈판 노출 TOP 10">' +
+          '<div class="trend-sec-head">' +
+            '<h4 class="trend-sec-title">🏠 홈판 노출 TOP 10</h4>' +
+            (hpMeta ? '<span class="trend-sec-meta">' + hpMeta + '</span>' : '') +
+          '</div>' +
+          trendHomepanHTML(hp) +
+        '</section>' +
+
+        '<section class="trend-sec" aria-label="Creator Advisor 인기유입검색어">' +
+          '<div class="trend-sec-head">' +
+            '<h4 class="trend-sec-title">📈 Creator Advisor 인기유입검색어</h4>' +
+            '<div class="trend-period" role="group" aria-label="일간·주간 전환">' +
+              '<button type="button" class="tperiod' + (period === 'daily' ? ' is-on' : '') + '" data-period="daily" aria-pressed="' + (period === 'daily' ? 'true' : 'false') + '">일간 TOP 20</button>' +
+              '<button type="button" class="tperiod' + (period === 'weekly' ? ' is-on' : '') + '" data-period="weekly" aria-pressed="' + (period === 'weekly' ? 'true' : 'false') + '">주간 TOP 20</button>' +
+            '</div>' +
+          '</div>' +
+          (advMeta ? '<p class="trend-sec-note">' + advMeta + '</p>' : '') +
+          trendAdvisorHTML(adv) +
+          (adv && adv.note ? '<p class="trend-sec-note">※ ' + esc(adv.note) + '</p>' : '') +
+        '</section>' +
+      '</div>';
+  }
+
   function render() {
     renderUsage();
     renderUsageMemos();
@@ -2209,6 +2420,7 @@
     if (cf && cf.value !== state.me) cf.value = state.me;
     renderChatBadge();
     if (isChatTabOpen()) renderChat();
+    if (isTrendsTabOpen()) renderTrends();
   }
 
   /* ─────────────── 토스트 / 확인 ─────────────── */
@@ -2331,10 +2543,27 @@
         $('tab-board').hidden = tab !== 'board';
         $('tab-guide').hidden = tab !== 'guide';
         $('tab-chat').hidden = tab !== 'chat';
+        $('tab-trends').hidden = tab !== 'trends';
         if (tab === 'guide') updatePasteBox();
         if (tab === 'chat') { renderChat(true); markChatRead(); }
+        if (tab === 'trends') renderTrends();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
+    });
+
+    // 🔥 홈판·트렌드 — 블로그 필터 칩 · 일간/주간 전환 (이벤트 위임)
+    $('trendCats').addEventListener('click', function (e) {
+      var chip = e.target.closest('.trends-cat');
+      if (!chip) return;
+      state.trendsCat = chip.getAttribute('data-cat') || 'economy';
+      renderTrends();
+    });
+    $('trendBody').addEventListener('click', function (e) {
+      var btn = e.target.closest('.tperiod');
+      if (!btn) return;
+      var per = btn.getAttribute('data-period') === 'weekly' ? 'weekly' : 'daily';
+      state.trendsPeriod[state.trendsCat] = per;
+      renderTrends();
     });
 
     // 칩 (이벤트 위임)
@@ -2723,6 +2952,7 @@
     tasks: function () { return taskListArray(); },
     usage: usageList,
     checks: checksArray,
+    trends: function () { return state.trends; },
     seeds: function () { return { tasks: seedTasks(), guides: seedGuides(), checks: seedChecks(), usage: seedUsage() }; },
     state: state
   };

@@ -67,6 +67,7 @@
     </button>
     <button class="tab" data-tab="guide" role="tab" aria-selected="false">📚 지침 · 루틴</button>
     <button class="tab" data-tab="chat" role="tab" aria-selected="false">💬 팀 채팅 <span id="chatBadge" class="tab-count" title="전체 메시지">0</span></button>
+    <button class="tab" data-tab="trends" role="tab" aria-selected="false">🔥 홈판·트렌드</button>
   </nav>
 </header>
 
@@ -348,6 +349,21 @@
           <button type="submit" class="btn primary chat-send">전송</button>
         </div>
       </form>
+    </div>
+  </section>
+
+  <!-- ══════════════ 🔥 홈판·트렌드 — 3개 블로그 글감 대시보드 ══════════════ -->
+  <section id="tab-trends" class="tab-panel" hidden>
+    <div class="trends-panel" id="trendsPanel">
+      <div class="trends-head">
+        <h2 class="panel-title">🔥 홈판·트렌드</h2>
+        <span class="trends-sum" id="trendsSum">불러오는 중…</span>
+        <span class="trends-updated" id="trendsUpdated"></span>
+      </div>
+      <p class="panel-sub trends-tip">경제 · 뷰티 · 육아 3개 블로그의 <b>네이버 홈판 노출 TOP 10</b>과 <b>Creator Advisor 인기유입검색어</b>를 한 화면에서 봅니다. 세션 담당(<b>국내비서2</b>)이 매일 오전·오후 갱신합니다.</p>
+      <div class="chips trends-cats" id="trendCats" role="group" aria-label="블로그 선택"></div>
+      <div id="trendBody" class="trends-body" aria-live="polite"></div>
+      <p class="trends-notice">※ 주제·후킹 패턴만 벤치마킹! 제목 변주 + 공식 출처 팩트 + 자체 다꾸 카드로 신규 작성 (유사 문서 방지)</p>
     </div>
   </section>
 </main>

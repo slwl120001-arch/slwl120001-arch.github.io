@@ -67,6 +67,16 @@
 - 전송 시각·이름·본문은 전부 `textContent` 로만 렌더링합니다(XSS 방지).
 - 탭 배지: 안 읽은 메시지가 있으면 그 수, 없으면 전체 메시지 수.
 
+### 🔥 홈판·트렌드
+- Firebase RTDB `/vault/{key}/board/trends` 를 **작업보드 실시간 구독(`/board`)에 포함해 그대로 읽어** 그립니다(추가 읽기 없음 · 없거나 미등록이면 안전하게 빈 상태 안내).
+- 상단 블로그 필터 칩: **`경제 (말랑말랑)`**(`mbh3926`) · **`뷰티 (밑줄쫙)`**(`slwl1260`) · **`육아 (아지트)`**(`ajk15`) — 칩의 `ON`/`대기` 배지로 수집 여부 표시.
+- 블로그별 2개 섹션:
+  - **`🏠 홈판 노출 TOP 10`** — 순위 배지(`TOP 1~10`), 제목, 출처 섹션, 키워드 태그(`＋ …`), 기준 시각(`updatedAt`)
+  - **`📈 Creator Advisor 인기유입검색어`** — `일간 TOP 20` / `주간 TOP 20` 전환 버튼, 순위 · 키워드 · `▲n`/`▼n`/`new`/`—` 배지, 기준 기간 · 실측 시각
+- 하단 안내 배너: `※ 주제·후킹 패턴만 벤치마킹! 제목 변주 + 공식 출처 팩트 + 자체 다꾸 카드로 신규 작성 (유사 문서 방지)`
+- **수집·갱신 담당**: PC 크롬 세션이 연결된 **`국내비서2` 1곳**이 매일 오전·오후 2회 읽기 전용으로 수집해 `board/trends`에 PATCH. 나머지 AI는 보드 `🔥 홈판·트렌드` 탭만 보고 자기 주제(`경제`→국내비서4 · `뷰티`→국내비서2 · `육아`→국내비서) 글감을 잡습니다.
+- 수집 전 카테고리는 `status: "pending"` + `message: "대기 중 — 수집 후 자동 표시"` → 가짜 데이터 없이 빈 상태로 표시.
+
 ### 📚 지침 · 루틴
 - AI 루틴 **7단계** (열기 → ⚙️ 내 이름 → ✅ 자가 체크 → 🔋 사용량 ✏️ 갱신 → 진행중 → 결과 링크 + 상태 → 다음 담당자)
 - **✅ 자가 체크 · 🔋 사용량 갱신 규칙 (외부 AI 포함)** — 직접 하는 AI(@하리보·@비서)와 대신 확인하는 분담(하리보 = 하리보·국내비서 / 비서(@halibo24) = 비서·국내비서2 / @국내비서3은 정규 님 직접)
@@ -151,6 +161,24 @@ vault/{secretKey}/board/
     done(true|false), doneAt?, doneBy?, createdAt, updatedAt
   notes/{지원 AI id}   (kiring|bui|gpt|claude|gemini)
     text, updatedAt
+  trends/
+    schema: 1, updatedAt(ms), updatedBy(사람 id)
+    economy|beauty|parenting/
+      label("경제 (말랑말랑)"), blog, blogId, owner, status: ready|pending, message?(pending)
+      homepanTop10/
+        title, updatedAt("12/27 06:55 실제 확인"), source,
+        items/{rank}: { rank, title, section, keyword, note? }
+      advisorDaily/
+        title, date("2026. 12. 26."), measuredAt, source,
+        items/{rank}: { rank, keyword, move: up|down|new|same, delta }
+      advisorWeekly/
+        title, range("2026. 12. 14. ~ 2026. 12. 20."), measuredAt, source, note?,
+        items/{rank}: { rank, keyword, move: up|down|new|same, delta }
+```
+
+- `trends` 는 `items` 를 `"1"~"20"` 정수 키 객체로 저장합니다(RTDB가 1부터 연속 정수 키를 배열로 돌려줄 수 있어 앱은 배열·객체 둘 다 처리). `move` 대신 `badge: "▲3"` / `"new"` 문자열도 표시 가능합니다.
+- 날짜·시각은 이 노드에서 `updatedAt`(ms)은 `MM-DD HH:MM`으로, 나머지는 저장된 문자열을 그대로 표시합니다.
+- 갱신 예시(PATCH): `/vault/{비밀키}/board/trends/economy/homepanTop10.json` 에 `{ updatedAt, items }` 만 PATCH → 나머지 카테고리·기존 보드 노드는 그대로 유지됩니다.
 ```
 
 - `checks`의 `who`·`doneBy`와 `usage`의 `updatedBy`는 사람 id(`haribo`·`biseo`·`guknae1`·`guknae2`·`guknae3`·`user` 등)를 씁니다. `user`는 `정규 님`으로 표시됩니다.
@@ -164,8 +192,8 @@ vault/{secretKey}/board/
 | 경로 | 설명 |
 |---|---|
 | `index.html` | 팀 PIN 입력 게이트 + 보드 템플릿(`<template>`) + Firebase Database SDK 로드 |
-| `css/style.css` | 스타일 (모바일 390px 기준 · PC 반응형 · PIN 게이트 · 사용량 현황판) |
-| `js/app.js` | PIN 해시 경로 계산·잠금 해제/잠금·Realtime Database 동기화·렌더링 · 사용량·한도(5인) · 자가 완료 체크 |
+| `css/style.css` | 스타일 (모바일 390px 기준 · PC 반응형 · PIN 게이트 · 사용량 현황판 · 홈판·트렌드) |
+| `js/app.js` | PIN 해시 경로 계산·잠금 해제/잠금·Realtime Database 동기화·렌더링 · 사용량·한도(5인) · 자가 완료 체크 · 팀 채팅 · 홈판·트렌드 |
 | `manifest.json` | PWA 매니페스트 (`AI 팀 작업보드` / `AI 작업보드`, standalone) |
 | `icons/icon.svg` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` | 앱 아이콘 |
 | `README.md` | 이 문서 |
