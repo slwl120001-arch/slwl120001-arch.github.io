@@ -151,6 +151,10 @@
           "$ref": "#/$defs/dateOrNull",
           "description": "groupbuy 필수. 공구 마감일 YYYY-MM-DD (Asia/Seoul). 마감일 다음 날부터 자동 숨김. item은 null"
         },
+        "soldOut": {
+          "type": "boolean",
+          "description": "품절·판매종료로 화면에서 자동 숨김(데이터는 유지). true면 마감일과 무관하게 노출하지 않음"
+        },
         "url": {
           "type": "string",
           "pattern": "^https?://",

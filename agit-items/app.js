@@ -285,6 +285,7 @@
       _order: index,
       id: str(raw.id) || `item-${index}`,
       type,
+      soldOut: raw.soldOut === true,
       title,
       url,
       brand,
@@ -335,6 +336,8 @@
 
   /* ---------- Status (auto-expire is the core rule) ---------- */
   function computeStatus(item, todayMs) {
+    // 품절·판매종료 플래그(soldOut)는 데이터를 지우지 않고 화면에서만 자동 숨김 (마감 공구와 동일하게 데이터 유지)
+    if (item.soldOut) return { visible: false, code: 'soldout', days: null, label: '' };
     if (item.type === 'item') {
       return { visible: true, code: 'item', days: null, label: '육아템' };
     }

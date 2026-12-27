@@ -32,7 +32,7 @@ ALLOWED_ITEM_KEYS = {
     "id", "type", "title", "brand", "category", "categories", "season", "seasons", "ageTag", "point", "keywords",
     "image", "imageAlt", "originalPrice", "price", "discountRate",
     "rank", "salesCount", "reviewCount", "popularityNote",
-    "startDate", "endDate", "url", "affiliate", "createdAt", "updatedAt", "addedAt",
+    "startDate", "endDate", "soldOut", "url", "affiliate", "createdAt", "updatedAt", "addedAt",
 }
 
 
@@ -230,6 +230,13 @@ def validate(data_path: Path) -> tuple[list[str], list[str], dict]:
         else:  # item
             if sd is not None or ed is not None:
                 errors.append(f"{p}: type='item'은 startDate/endDate가 null이어야 합니다.")
+
+        # soldOut (선택 — 품절·판매종료로 화면에서만 자동 숨김, 데이터는 유지)
+        if "soldOut" in it:
+            if not isinstance(it["soldOut"], bool):
+                errors.append(f"{p}: soldOut은 true/false여야 합니다.")
+            elif it["soldOut"]:
+                warns.append(f"{p}: soldOut=true라 화면에서 자동 숨김 처리됩니다.")
 
         # affiliate
         aff = it.get("affiliate")

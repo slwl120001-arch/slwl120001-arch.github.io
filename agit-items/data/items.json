@@ -891,7 +891,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "26 리오더 코지 허그 키즈소파(2컬러), 89,900원→69,900원(22% 할인) · 12/23~12/31",
+      "point": "26 리오더 코지 허그 키즈소파(2컬러), 89,900원→59,900원(33% 할인) · 12/23~12/31",
       "keywords": [
         "핀핀",
         "키즈소파",
@@ -901,8 +901,8 @@
       "image": "images/25_pinfin_cozy_hug_sofa.jpg",
       "imageAlt": "[핀핀] 26 리오더 코지 허그 키즈소파 (2컬러) 공식 상품 이미지",
       "originalPrice": 89900,
-      "price": 69900,
-      "discountRate": 22,
+      "price": 59900,
+      "discountRate": 33,
       "rank": 111,
       "salesCount": null,
       "reviewCount": 34,
@@ -1096,7 +1096,8 @@
       "startDate": null,
       "endDate": null,
       "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2511158379&lowerVendNo=LV22036019",
-      "addedAt": "2026-12-23"
+      "addedAt": "2026-12-23",
+      "soldOut": true
     },
     {
       "id": "spao-kudi-set",
@@ -2701,7 +2702,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "베베쥬 포그니넥워머 3종, 25,700원→8,900원(65% 할인)",
+      "point": "베베쥬 포그니넥워머 3종, 25,700원→6,900원(73% 할인)",
       "keywords": [
         "베베쥬",
         "포그니",
@@ -2712,8 +2713,8 @@
       "image": "images/74_bebejou_neckwarmer.jpg",
       "imageAlt": "[베베쥬] 포그니넥워머 3종 공식 상품 이미지",
       "originalPrice": 25700,
-      "price": 8900,
-      "discountRate": 65,
+      "price": 6900,
+      "discountRate": 73,
       "rank": null,
       "salesCount": null,
       "reviewCount": 11,
@@ -3013,7 +3014,8 @@
       "startDate": "2026-12-14",
       "endDate": "2026-12-27",
       "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2510149136&lowerVendNo=LV22036647",
-      "addedAt": "2026-12-23"
+      "addedAt": "2026-12-23",
+      "soldOut": true
     },
     {
       "id": "pinfin-petit-wrestler-tights-pants",
@@ -3102,7 +3104,7 @@
         "가을"
       ],
       "ageTag": "유아·아동",
-      "point": "베베쥬 빅드림조거팬츠, 36,700원→9,900원(73% 할인)",
+      "point": "베베쥬 빅드림조거팬츠, 36,700원→7,900원(78% 할인)",
       "keywords": [
         "베베쥬",
         "빅드림",
@@ -3113,8 +3115,8 @@
       "image": "images/85_bebejou_bigdream_jogger.jpg",
       "imageAlt": "[베베쥬] 빅드림조거팬츠 공식 상품 이미지",
       "originalPrice": 36700,
-      "price": 9900,
-      "discountRate": 73,
+      "price": 7900,
+      "discountRate": 78,
       "rank": null,
       "salesCount": null,
       "reviewCount": 22,
@@ -3467,7 +3469,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "브리드케어 슈팅스타 캐치티니핑 시즌5 마스크 20매(깡총핑), 25,000원 · 7% 더블쿠폰 시 23,250원 · 12/21~12/31",
+      "point": "브리드케어 슈팅스타 캐치티니핑 시즌5 마스크 20매(깡총핑), 28,400원 · 최대혜택가 26,410원 · 12/21~12/31",
       "keywords": [
         "브리드케어",
         "캐치티니핑",
@@ -3477,8 +3479,8 @@
       ],
       "image": "images/95_bridecare_teenieping_mask.jpg",
       "imageAlt": "슈팅스타 캐치티니핑 시즌5 유아 어린이 마스크 20매 (깡총핑) 공식 상품 이미지",
-      "originalPrice": 25000,
-      "price": 25000,
+      "originalPrice": 28400,
+      "price": 28400,
       "discountRate": 0,
       "rank": 6,
       "salesCount": null,
@@ -4207,7 +4209,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "코디아이 데일리웜 실내복, 23,900원→11,810원(51% 할인) · 11/27~12/31 · 코디아이 F/W 실내복 15% 즉시할인",
+      "point": "코디아이 데일리웜 실내복, 23,900원→11,120원(53% 할인) · 11/27~12/31 · 코디아이 26 FW 브랜드데이 단독 20% 즉시할인",
       "keywords": [
         "코디아이",
         "데일리웜",
@@ -4218,8 +4220,8 @@
       "image": "images/115_codi_dailywarm_inner.jpg",
       "imageAlt": "코디아이 데일리웜 실내복 공식 상품 이미지",
       "originalPrice": 23900,
-      "price": 11810,
-      "discountRate": 51,
+      "price": 11120,
+      "discountRate": 53,
       "rank": null,
       "salesCount": null,
       "reviewCount": 45,
@@ -4350,7 +4352,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "반스 키즈 클래식 슬립온 키즈(체커보드), 49,000원→29,400원(40% 할인) · 쿠폰 적용 시 26,460원",
+      "point": "반스 키즈 클래식 슬립온 키즈(체커보드), 49,000원→26,460원(46% 할인)",
       "keywords": [
         "반스키즈",
         "클래식슬립온",
@@ -4361,8 +4363,8 @@
       "image": "images/119_vans_classic_slipon.jpg",
       "imageAlt": "반스 키즈 클래식 슬립온 키즈 (체커보드) 블랙:화이트 공식 상품 이미지",
       "originalPrice": 49000,
-      "price": 29400,
-      "discountRate": 40,
+      "price": 26460,
+      "discountRate": 46,
       "rank": null,
       "salesCount": null,
       "reviewCount": 1078,
@@ -4681,7 +4683,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "코디아이 메이플 모달골지실내복, 30,900원→17,760원(43% 할인) · 11/27~12/31 · 26 F/W 실내복 15% 즉시할인",
+      "point": "코디아이 메이플 모달골지실내복, 30,900원→16,720원(46% 할인) · 11/27~12/31 · 코디아이 26 FW 브랜드데이 단독 20% 즉시할인 · 최대혜택가 15,880원",
       "keywords": [
         "코디아이",
         "메이플",
@@ -4692,8 +4694,8 @@
       "image": "images/128_codi_maple_modal_inner.jpg",
       "imageAlt": "코디아이 메이플 모달골지실내복 공식 상품 이미지",
       "originalPrice": 30900,
-      "price": 17760,
-      "discountRate": 43,
+      "price": 16720,
+      "discountRate": 46,
       "rank": null,
       "salesCount": null,
       "reviewCount": 116,
@@ -4826,7 +4828,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "GAP 스웨이드 윈터 어그부츠, 45,900원→35,900원(22% 할인) · 쿠폰 적용 시 32,310원 · 무신사 키즈 리뷰순 1위",
+      "point": "GAP 스웨이드 윈터 어그부츠, 45,900원→32,310원(30% 할인) · 무신사 키즈 리뷰순 1위",
       "keywords": [
         "GAP",
         "갭키즈",
@@ -4837,8 +4839,8 @@
       "image": "images/132_gap_suede_winter_ugg_boots.jpg",
       "imageAlt": "GAP 스웨이드 윈터 어그부츠 공식 상품 이미지",
       "originalPrice": 45900,
-      "price": 35900,
-      "discountRate": 22,
+      "price": 32310,
+      "discountRate": 30,
       "rank": null,
       "salesCount": null,
       "reviewCount": 1688,
@@ -5259,7 +5261,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "코디아이 스탈릿 모달골지실내복(키디단독), 28,900원→16,060원(44% 할인) · 11/27~12/31 26 F/W 실내복 15% 즉시할인",
+      "point": "코디아이 스탈릿 모달골지실내복(키디단독), 28,900원→14,170원(51% 할인) · 11/27~12/31 · 코디아이 26 FW 브랜드데이 단독 25% 즉시할인 · 최대혜택가 13,460원",
       "keywords": [
         "코디아이",
         "스탈릿",
@@ -5270,8 +5272,8 @@
       "image": "images/144_codi_starry_modal_inner.jpg",
       "imageAlt": "코디아이 [*26연말결산특가*] [키디단독] 스탈릿 모달골지실내복 공식 상품 이미지",
       "originalPrice": 28900,
-      "price": 16060,
-      "discountRate": 44,
+      "price": 14170,
+      "discountRate": 51,
       "rank": 161,
       "salesCount": null,
       "reviewCount": 14,
@@ -5474,7 +5476,7 @@
         "봄"
       ],
       "ageTag": "유아·아동",
-      "point": "반스 키즈 올드스쿨 V 토들러 블랙:트루 화이트, 55,000원→37,950원(31% 할인) · 쿠폰 적용 시 34,160원 · 새학기 등원화 선점",
+      "point": "반스 키즈 올드스쿨 V 토들러 블랙:트루 화이트, 55,000원→34,160원(38% 할인) · 새학기 등원화 선점",
       "keywords": [
         "반스",
         "올드스쿨V",
@@ -5485,8 +5487,8 @@
       "image": "images/150_vans_oldskool_v_toddler.jpg",
       "imageAlt": "반스 키즈 올드스쿨 V 토들러 - 블랙:트루 화이트 공식 상품 이미지",
       "originalPrice": 55000,
-      "price": 37950,
-      "discountRate": 31,
+      "price": 34160,
+      "discountRate": 38,
       "rank": null,
       "salesCount": null,
       "reviewCount": 712,
@@ -5509,7 +5511,7 @@
         "사계절"
       ],
       "ageTag": "신생아·영아",
-      "point": "루비락 골든그램 1단계 800g 3개, 135,000원 · 무신사 최종혜택가 124,070원(8% 추가 할인) · 무신사 리뷰순 8위",
+      "point": "루비락 골든그램 1단계 800g 3개, 135,000원→124,070원(8% 할인) · 무신사 리뷰순 8위",
       "keywords": [
         "루비락",
         "골든그램",
@@ -5520,8 +5522,8 @@
       "image": "images/151_rubylac_goldengram_step1.jpg",
       "imageAlt": "루비락 골든그램 1단계 800g 3개 공식 상품 이미지",
       "originalPrice": 135000,
-      "price": 135000,
-      "discountRate": 0,
+      "price": 124070,
+      "discountRate": 8,
       "rank": null,
       "salesCount": null,
       "reviewCount": 979,
