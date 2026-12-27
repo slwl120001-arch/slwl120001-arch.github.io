@@ -12,6 +12,11 @@
   const URGENT_MIN = 6;
   const URGENT_MAX = 8;
 
+  // NEW 배지 기준: addedAt이 오늘(KST)로부터 NEW_WINDOW_DAYS일 이내 (1 = 오늘 추가분만)
+  const NEW_WINDOW_DAYS = 1;
+  // 페이지네이션: 한 페이지에 최대 10개
+  const PAGE_SIZE = 10;
+
   // 계절 필터 (바텀시트) — data/items.schema.json 의 season enum 과 동기화
   const SEASONS = ['전체', '봄', '여름', '가을', '겨울', '사계절'];
   const DATA_SEASONS = SEASONS.filter((s) => s !== '전체');
@@ -54,22 +59,25 @@
     '공식몰': 'official',
   };
 
-  // 정렬 옵션 (탭별). 기본값: 전체=추천(제휴 상품 우선 + 공구 마감임박 + 육아템 인기), 공구=마감임박순, 육아템=인기순.
+  // 정렬 옵션 (탭별). 기본값: 전체=추천(NEW 우선 + 제휴 상품 우선 + 공구 마감임박 + 육아템 인기), 공구=마감임박순, 육아템=인기순.
   const SORT_OPTIONS = {
     all: [
       { value: 'default', label: '추천순' },
+      { value: 'newest', label: '최신순' },
       { value: 'popular', label: '인기순' },
       { value: 'sales', label: '판매량순' },
       { value: 'reviews', label: '리뷰순' },
     ],
     groupbuy: [
       { value: 'deadline', label: '마감임박순' },
+      { value: 'newest', label: '최신순' },
       { value: 'popular', label: '인기순' },
       { value: 'sales', label: '판매량순' },
       { value: 'reviews', label: '리뷰순' },
     ],
     item: [
       { value: 'popular', label: '인기순' },
+      { value: 'newest', label: '최신순' },
       { value: 'sales', label: '판매량순' },
       { value: 'reviews', label: '리뷰순' },
     ],
@@ -101,6 +109,8 @@
     onlyWish: false,
     wish: new Set(),
     urgent: [],
+    page: 1,
+    _lastViewSig: '',
   };
 
   // 바텀시트에서 편집 중인 임시 선택 (적용하기를 눌러야 state에 반영)
@@ -296,6 +306,7 @@
       popularityNote: str(raw.popularityNote),
       startDate: str(raw.startDate) || null,
       endDate: str(raw.endDate) || null,
+      addedAt: parseYmd(str(raw.addedAt)) !== null ? str(raw.addedAt) : null,
       affiliate,
       _badDates: false,
     };
@@ -311,6 +322,15 @@
     }
 
     return item;
+  }
+
+  // NEW 여부: addedAt이 오늘(KST) 기준 NEW_WINDOW_DAYS일 이내인가
+  function isNewItem(item, todayStr = state.today) {
+    const addedMs = parseYmd(item.addedAt);
+    const todayMs = parseYmd(todayStr);
+    if (addedMs === null || todayMs === null) return false;
+    const days = daysBetween(addedMs, todayMs);
+    return days >= 0 && days < NEW_WINDOW_DAYS;
   }
 
   /* ---------- Status (auto-expire is the core rule) ---------- */
@@ -418,12 +438,25 @@
     return comparePopularity(a, b);
   }
 
-  // 전체 탭 추천순: 제휴(affiliate) 연결 상품 우선 → 진행 중 공구(마감임박순) → 상시 육아템(인기순)
+  // 전체 탭 추천순: NEW(오늘 추가) 최상단 → 제휴(affiliate) 연결 상품 우선 → 진행 중 공구(마감임박순) → 상시 육아템(인기순)
   function defaultOrder(a, b) {
+    const na = isNewItem(a.item) ? 0 : 1;
+    const nb = isNewItem(b.item) ? 0 : 1;
+    if (na !== nb) return na - nb;
     const fa = a.item.affiliate ? 0 : 1;
     const fb = b.item.affiliate ? 0 : 1;
     if (fa !== fb) return fa - fb;
     return baseOrder(a, b);
+  }
+
+  // 최신순: addedAt 내림차순(없으면 뒤로), 같은 날짜는 추천순으로 정렬
+  function compareNewest(a, b) {
+    const am = parseYmd(a.item.addedAt);
+    const bm = parseYmd(b.item.addedAt);
+    if (am === null && bm !== null) return 1;
+    if (am !== null && bm === null) return -1;
+    if (am !== null && bm !== null && am !== bm) return bm - am;
+    return defaultOrder(a, b);
   }
 
   function compareByMetric(a, b, key, dir) {
@@ -445,6 +478,7 @@
       case 'sales': cmp = (a, b) => compareByMetric(a, b, 'salesCount', 'desc'); break;
       case 'reviews': cmp = (a, b) => compareByMetric(a, b, 'reviewCount', 'desc'); break;
       case 'deadline': cmp = compareDeadline; break;
+      case 'newest': cmp = compareNewest; break;
       case 'default':
       default: cmp = defaultOrder; break;
     }
@@ -633,6 +667,12 @@
       const catBadge = el('span', 'card__cat', item.category);
       catBadge.title = item.categories.join(' · ');
       media.append(catBadge);
+    }
+
+    if (isNewItem(item)) {
+      const newBadge = el('span', 'card__new', 'NEW');
+      newBadge.setAttribute('aria-label', '신규 상품');
+      media.append(newBadge);
     }
 
     const tools = el('div', 'card__tools');
@@ -913,7 +953,83 @@
     }
   }
 
+  // 페이지 번호 목록: 현재 페이지 중심 최대 5개 + 필요 시 첫/끝 페이지와 말줄임표
+  function buildPageItems(current, totalPages) {
+    const windowSize = 5;
+    let start = Math.max(1, current - Math.floor(windowSize / 2));
+    let end = Math.min(totalPages, start + windowSize - 1);
+    start = Math.max(1, end - windowSize + 1);
+    const items = [];
+    if (start > 1) {
+      items.push({ type: 'page', page: 1 });
+      if (start > 2) items.push({ type: 'ellipsis' });
+    }
+    for (let p = start; p <= end; p += 1) items.push({ type: 'page', page: p });
+    if (end < totalPages) {
+      if (end < totalPages - 1) items.push({ type: 'ellipsis' });
+      items.push({ type: 'page', page: totalPages });
+    }
+    return items;
+  }
+
+  function renderPagination(total) {
+    const nav = $('#pagination');
+    if (!nav) return;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    const show = state.loadState === 'ready' && total > PAGE_SIZE;
+    nav.hidden = !show;
+    if (!show) {
+      $('#pageNumbers').replaceChildren();
+      return;
+    }
+
+    const page = state.page;
+    $('#pageNumbers').replaceChildren(...buildPageItems(page, totalPages).map((entry) => {
+      if (entry.type === 'ellipsis') {
+        const dots = el('span', 'pagination__ellipsis', '…');
+        dots.setAttribute('aria-hidden', 'true');
+        return dots;
+      }
+      const btn = el('button', 'pagination__num', String(entry.page));
+      btn.type = 'button';
+      btn.dataset.page = String(entry.page);
+      btn.setAttribute('aria-label', `${entry.page} 페이지`);
+      if (entry.page === page) {
+        btn.classList.add('is-active');
+        btn.setAttribute('aria-current', 'page');
+      }
+      return btn;
+    }));
+
+    $('#pagePrev').disabled = page <= 1;
+    $('#pageNext').disabled = page >= totalPages;
+    $('#pageInfo').textContent = `${page} / ${totalPages} 페이지 (총 ${total}개)`;
+  }
+
+  function goToPage(page) {
+    const total = computeView().entries.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    const next = Math.min(Math.max(1, page), totalPages);
+    if (next === state.page) return;
+    state.page = next;
+    render();
+    const grid = $('#itemGrid');
+    if (grid) {
+      requestAnimationFrame(() => grid.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  }
+
   function render() {
+    // 탭·검색·필터·정렬·찜 보기·날짜가 바뀌면 1페이지로 자동 복귀
+    const viewSig = [
+      state.tab, state.season, state.category, state.query, state.onlyWish ? '1' : '0',
+      state.sort[state.tab] || DEFAULT_SORT[state.tab], state.today,
+    ].join('|');
+    if (viewSig !== state._lastViewSig) {
+      state.page = 1;
+      state._lastViewSig = viewSig;
+    }
+
     const view = computeView();
     const grid = $('#itemGrid');
     const resultBar = $('#resultBar');
@@ -929,13 +1045,18 @@
     const searchBox = $('#searchInput').closest('.search');
     if (searchBox) searchBox.classList.toggle('has-value', query.length > 0);
 
-    grid.replaceChildren(...view.entries.map(renderCard));
+    const total = view.entries.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (state.page > totalPages) state.page = totalPages;
+    if (state.page < 1) state.page = 1;
+    const pageStart = (state.page - 1) * PAGE_SIZE;
+    grid.replaceChildren(...view.entries.slice(pageStart, pageStart + PAGE_SIZE).map(renderCard));
 
     loadingNote.hidden = state.loadState !== 'loading';
 
     const ready = state.loadState === 'ready';
     const error = state.loadState === 'error';
-    const hasEntries = view.entries.length > 0;
+    const hasEntries = total > 0;
     const isEmptyAll = ready && view.visibleCount === 0;
     const isEmptyFiltered = ready && view.visibleCount > 0 && !hasEntries;
 
@@ -949,12 +1070,13 @@
       const count = $('#resultCount');
       count.replaceChildren(
         document.createTextNode('총 '),
-        el('strong', null, String(view.entries.length)),
+        el('strong', null, String(total)),
         document.createTextNode('개')
       );
       const [, mm, dd] = (state.today || '').split('-');
       $('#resultDate').textContent = (mm && dd) ? `오늘 ${Number(mm)}.${Number(dd)} 기준` : '';
     }
+    renderPagination(total);
   }
 
   /* ---------- Bottom-sheet filter ---------- */
@@ -1087,6 +1209,15 @@
     $('#sortSelect').addEventListener('change', (event) => {
       state.sort[state.tab] = event.target.value;
       render();
+    });
+
+    // Pagination
+    $('#pagePrev').addEventListener('click', () => goToPage(state.page - 1));
+    $('#pageNext').addEventListener('click', () => goToPage(state.page + 1));
+    $('#pageNumbers').addEventListener('click', (event) => {
+      const btn = event.target.closest('.pagination__num');
+      if (!btn) return;
+      goToPage(Number(btn.dataset.page));
     });
 
     // Filter bottom sheet

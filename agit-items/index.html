@@ -233,8 +233,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=20261227">
+  <script defer src="app.js?v=20261227"></script>
 </head>
 <body>
   <div id="app">
@@ -266,7 +266,10 @@
     <main class="wrap">
       <section class="hero" aria-labelledby="heroTitle">
         <h1 class="hero__title" id="heroTitle">아이랑 지내는 트렌드,<br><em>아지트</em>가 골라 담았어요</h1>
-        <p class="hero__desc">진행 중인 공구는 마감 임박순으로, 육아템은 인기·판매량·리뷰순으로 골라보세요. 마감이 지난 공구는 자동으로 숨겨져요.</p>
+        <p class="hero__desc">
+          <span class="hero__desc--full">진행 중인 공구는 마감 임박순으로, 육아템은 인기·판매량·리뷰순으로 골라보세요. 마감이 지난 공구는 자동으로 숨겨져요.</span>
+          <span class="hero__desc--short">공구는 마감 임박순, 육아템은 인기순으로 골라보세요</span>
+        </p>
       </section>
 
       <section class="urgent" id="urgentStrip" aria-labelledby="urgentTitle" hidden>
@@ -353,6 +356,15 @@
         <p class="loading" id="loadingNote" hidden>아이템을 불러오고 있어요…</p>
 
         <div class="grid" id="itemGrid"></div>
+
+        <nav class="pagination" id="pagination" aria-label="페이지 이동" hidden>
+          <div class="pagination__pages" id="pageNumbers"></div>
+          <div class="pagination__foot">
+            <button type="button" class="pagination__nav" id="pagePrev" aria-label="이전 페이지">&lt; 이전</button>
+            <span class="pagination__info" id="pageInfo" aria-live="polite"></span>
+            <button type="button" class="pagination__nav" id="pageNext" aria-label="다음 페이지">다음 &gt;</button>
+          </div>
+        </nav>
 
         <section class="empty" id="emptyAll" hidden aria-live="polite">
           <div class="empty__art" aria-hidden="true">

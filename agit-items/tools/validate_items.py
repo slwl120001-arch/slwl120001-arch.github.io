@@ -32,7 +32,7 @@ ALLOWED_ITEM_KEYS = {
     "id", "type", "title", "brand", "category", "categories", "season", "seasons", "ageTag", "point", "keywords",
     "image", "imageAlt", "originalPrice", "price", "discountRate",
     "rank", "salesCount", "reviewCount", "popularityNote",
-    "startDate", "endDate", "url", "affiliate", "createdAt", "updatedAt",
+    "startDate", "endDate", "url", "affiliate", "createdAt", "updatedAt", "addedAt",
 }
 
 
@@ -245,8 +245,8 @@ def validate(data_path: Path) -> tuple[list[str], list[str], dict]:
                 if extra:
                     errors.append(f"{p}: affiliate에 알 수 없는 필드 {sorted(extra)}")
 
-        # createdAt/updatedAt
-        for key in ("createdAt", "updatedAt"):
+        # createdAt/updatedAt/addedAt
+        for key in ("createdAt", "updatedAt", "addedAt"):
             if key in it and it[key] is not None:
                 if not (isinstance(it[key], str) and YMD_RE.match(it[key]) and parse_ymd(it[key])):
                     errors.append(f"{p}: {key}는 YYYY-MM-DD 형식이어야 합니다.")
