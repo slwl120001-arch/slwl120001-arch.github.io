@@ -96,7 +96,7 @@
   };
 
   /* ─────────── 🔋 AI 사용량 · 한도 현황판 기본값 (2026-12-18 23:05 KST) ───────────
-     · 대상 5인 — 하리보 · 비서 · 국내비서 · 국내비서2 · 국내비서3
+     · 대상 6인 — 하리보 · 비서 · 국내비서 · 국내비서2 · 국내비서3 · 국내비서4
      · 각 AI마다 영상(I2V) 한도 / 토큰·크레딧 / 일일 조회·한도 3줄 + 상태 · 잔여율 · 초기화 시각 · 담당자
      · 실시간 사용량 API가 없으므로 값은 보드에서 담당자(또는 분담한 하리보·비서)가 갱신해 Firebase에 저장한다.
      · 2026-12-18: Muse 3계정(국내비서·국내비서2·국내비서3) 7일 동영상 한도 소진 → 재설정 12/22~23. */
@@ -140,7 +140,7 @@
       video: '7일 동영상 한도 소진 · 12/22~23 재설정 대기', videoTone: 'limit',
       credit: '블로그·텍스트 작업 정상 (오늘 독감 글 발행)', creditTone: 'ok',
       daily: '선작업 모드 — 멍냥이 EP.08 기제작분 보관', dailyTone: 'ok',
-      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '작업 모드' },
+      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '주간 무료 한도' },
       note: 'Your video limit for the last 7 days has been reached. — 한도 회복까지 대본·스틸·음성만 비축',
       updatedBy: 'haribo'
     },
@@ -160,9 +160,19 @@
       video: '7일 동영상 한도 소진 · 12/22~23 재설정 대기', videoTone: 'limit',
       credit: '추가 토큰 확인 전 (정규 님 직접 계정)', creditTone: 'warn',
       daily: '한도 대기 — 「통역관」 티탄전쟁 4편', dailyTone: 'warn',
-      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '작업 모드' },
+      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '주간 무료 한도' },
       note: '08_유튜브_통역관 폴더 + 추가사항*.md 전부 열람 완료 · 12/22~23 회복 후 재개',
       updatedBy: 'user'
+    },
+    {
+      id: 'guknae4', name: '국내비서4', role: '@mbh3926 말랑말랑경제 · 임시저장 전용',
+      status: 'ok', remaining: 70, resetAt: 1798815600000,
+      video: '제작 0컷 / 맥스 14컷 (남은 14컷) · I2V 미사용', videoTone: 'ok',
+      credit: '추가 토큰 0% 사용 · 10억 개 남음', creditTone: 'ok',
+      daily: '무료 주간 30% 사용 (70% 남음) · 리셋 1월 2일', dailyTone: 'ok',
+      labels: { video: '영상(I2V) 한도', credit: '토큰·크레딧', daily: '주간 무료 한도' },
+      note: '2026-12-27 22:38 실측 · 말랑말랑경제(mbh3926) · I2V 미사용',
+      updatedBy: 'haribo'
     }
   ];
 
@@ -212,7 +222,7 @@
   var state = {
     tasks: {},        // id -> task
     guides: {},       // id -> guide
-    usage: {},        // id -> AI별 사용량·한도 (5인: haribo·biseo·guknae1·guknae2·guknae3)
+    usage: {},        // id -> AI별 사용량·한도 (6인: haribo·biseo·guknae1·guknae2·guknae3·guknae4)
     checks: {},       // id -> 자가 완료 체크 항목
     notes: {},        // id -> 지원 AI 비고 메모
     meta: {},         // 보드 기준 시각 등
@@ -262,7 +272,7 @@
      '샘플'이 아니라 실제 운영 카드입니다. 복구 버튼을 눌러도 이 6장이 돌아옵니다. */
 
   /* ─────────────── 기준 데이터 (2026-12-18 23:05 KST 최신 현황) ───────────────
-     3트랙(ajk15 · slwl1260 · 통역관) + 공통/보류 + 자가 체크 19항목 + 사용량 5인.
+     3트랙(ajk15 · slwl1260 · 통역관) + 공통/보류 + 자가 체크 19항목 + 사용량 6인.
      '샘플'이 아니라 실제 운영 카드입니다. 복구 버튼을 누르면 이 기준 데이터로 교체됩니다. */
 
   function seedTasks() {
@@ -1275,7 +1285,7 @@
     }
   }
 
-  /* ─────────────── 🔋 AI 사용량 · 한도 — 렌더 · 갱신 (5인 · 3줄 지표) ─────────────── */
+  /* ─────────────── 🔋 AI 사용량 · 한도 — 렌더 · 갱신 (6인 · 3줄 지표) ─────────────── */
 
   var usageEditing = null;   // { id, status }
   var usageTimer = null;
@@ -2812,7 +2822,7 @@
       toast('내 이름을 ' + person(state.me).name + '(으)로 바꿨습니다');
     });
     $('btnReseed').addEventListener('click', function () {
-      askConfirm('12-18 최신 데이터로 복구', '12-18(금) 23:05 KST 기준 작업 카드 13장 · 지침서 10장 · 자가 체크 19항목 · 사용량 5인으로 보드를 교체합니다. 이전 작업 카드·자가 체크 항목은 지워지고 12-18 기준 데이터로 덮어씁니다.').then(function (ok) {
+      askConfirm('12-18 최신 데이터로 복구', '12-18(금) 23:05 KST 기준 작업 카드 13장 · 지침서 10장 · 자가 체크 19항목 · 사용량 6인으로 보드를 교체합니다. 이전 작업 카드·자가 체크 항목은 지워지고 12-18 기준 데이터로 덮어씁니다.').then(function (ok) {
         if (!ok) return;
         reseedAll();
         toast('12-18 최신 데이터로 복구했습니다');

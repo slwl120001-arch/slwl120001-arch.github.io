@@ -46,7 +46,7 @@
 - 한 번 맞는 PIN을 넣으면 그 해시를 `localStorage`(`atb.v2.unlock`)에 저장해, 같은 기기(휴대폰 포함)는 다음부터 PIN 없이 바로 열립니다.
 
 ### 📋 작업보드 (잠금 해제 후)
-- **🔋 AI 사용량 · 한도** — 보드 맨 위에 **하리보 · 비서 · 국내비서 · 국내비서2 · 국내비서3** 5인의 카드를 보여 줍니다. 카드마다 **상태(정상 / 주의 / 한도) · 잔여율 · 영상(I2V) 한도 · 토큰/크레딧 · 일일 조회·한도 · 초기화 시각(남은 시간 자동 계산) · 비고 · 최근 갱신 시각 · 갱신자(담당)** 가 표시됩니다.
+- **🔋 AI 사용량 · 한도** — 보드 맨 위에 **하리보 · 비서 · 국내비서 · 국내비서2 · 국내비서3 · 국내비서4** 6인의 카드를 보여 줍니다. 카드마다 **상태(정상 / 주의 / 한도) · 잔여율 · 영상(I2V) 한도 · 토큰/크레딧 · 일일 조회·한도 · 초기화 시각(남은 시간 자동 계산) · 비고 · 최근 갱신 시각 · 갱신자(담당)** 가 표시됩니다.
   - `✏️ 갱신`을 누르면 모달에서 상태 · 잔여율 · 3줄 지표(텍스트 + 정상/주의/한도/해당 없음) · 초기화 시각 · 비고 · **갱신자(담당)** 를 고쳐 저장합니다(Firebase에 저장 → 다른 기기에 즉시 반영). 카드의 `⛔ 한도` / `↻ 정상` 버튼은 한 번에 상태를 바꾸는 단축 버튼입니다.
   - 2026-12-18 23:05 KST 기본값: `하리보` 정상(일일 크레딧 충전 확인 · 블라이 무료 분석 1/3회 남음) · `비서` 정상(크몽 일일 5/5 소진) · `국내비서`/`국내비서2`/`국내비서3` **한도**(Muse 7일 동영상 한도 소진 · 12/22~23 재설정 대기 · 선작업 모드) · `국내비서2` 추가 토큰 48% · 5.2억 남음.
   - **🖊 지원 AI 메모** — `키링`·`부이`·`GPT`·`클로드`·`제미나이`는 실시간 사용량 API가 없어 한 줄 비고만 수동으로 남깁니다(칸을 고치고 포커스를 빼면 저장).
@@ -152,7 +152,7 @@ vault/{secretKey}/board/
     createdAt, updatedAt, doneAt?, prevId?, prevLabel?
   guides/{guideId}
     id, name, owner, rules[], url, updatedAt
-  usage/{haribo|biseo|guknae1|guknae2|guknae3}
+  usage/{haribo|biseo|guknae1|guknae2|guknae3|guknae4}
     id, status: ok|warn|limit, remaining: 0~100 | -1(미입력),
     video, videoTone, credit, creditTone, daily, dailyTone  (tone: ok|warn|limit|none),
     resetAt(ms), note, updatedAt, updatedBy(사람 id)
@@ -181,11 +181,11 @@ vault/{secretKey}/board/
 - 갱신 예시(PATCH): `/vault/{비밀키}/board/trends/economy/homepanTop10.json` 에 `{ updatedAt, items }` 만 PATCH → 나머지 카테고리·기존 보드 노드는 그대로 유지됩니다.
 ```
 
-- `checks`의 `who`·`doneBy`와 `usage`의 `updatedBy`는 사람 id(`haribo`·`biseo`·`guknae1`·`guknae2`·`guknae3`·`user` 등)를 씁니다. `user`는 `정규 님`으로 표시됩니다.
+- `checks`의 `who`·`doneBy`와 `usage`의 `updatedBy`는 사람 id(`haribo`·`biseo`·`guknae1`·`guknae2`·`guknae3`·`guknae4`·`user` 등)를 씁니다. `user`는 `정규 님`으로 표시됩니다.
 
 사람 id: `user`(정규 님), `haribo`, `biseo`, `guknae1`, `guknae2`, `guknae3`, `kiring`, `bui`, `gpt`, `claude`, `gemini`
 
-- 보드 화면에서 `⚙️ → 데이터`의 `12-18 최신 데이터 복구` / `전체 비우기`는 잠금 해제된 화면에서만 실행할 수 있습니다. `복구`는 12-18(금) 23:05 KST 기준 **작업 카드 13장 · 지침서 10장 · 자가 체크 19항목 · 사용량 5인**으로 보드를 교체합니다(이전 카드·체크 항목은 지워지고 기준 데이터로 덮어씀). `비우기`는 작업 카드만 삭제합니다.
+- 보드 화면에서 `⚙️ → 데이터`의 `12-18 최신 데이터 복구` / `전체 비우기`는 잠금 해제된 화면에서만 실행할 수 있습니다. `복구`는 12-18(금) 23:05 KST 기준 **작업 카드 13장 · 지침서 10장 · 자가 체크 19항목 · 사용량 6인**으로 보드를 교체합니다(이전 카드·체크 항목은 지워지고 기준 데이터로 덮어씀). `비우기`는 작업 카드만 삭제합니다.
 
 ## 6. 파일
 
@@ -193,7 +193,7 @@ vault/{secretKey}/board/
 |---|---|
 | `index.html` | 팀 PIN 입력 게이트 + 보드 템플릿(`<template>`) + Firebase Database SDK 로드 |
 | `css/style.css` | 스타일 (모바일 390px 기준 · PC 반응형 · PIN 게이트 · 사용량 현황판 · 홈판·트렌드) |
-| `js/app.js` | PIN 해시 경로 계산·잠금 해제/잠금·Realtime Database 동기화·렌더링 · 사용량·한도(5인) · 자가 완료 체크 · 팀 채팅 · 홈판·트렌드 |
+| `js/app.js` | PIN 해시 경로 계산·잠금 해제/잠금·Realtime Database 동기화·렌더링 · 사용량·한도(6인) · 자가 완료 체크 · 팀 채팅 · 홈판·트렌드 |
 | `manifest.json` | PWA 매니페스트 (`AI 팀 작업보드` / `AI 작업보드`, standalone) |
 | `icons/icon.svg` · `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` | 앱 아이콘 |
 | `README.md` | 이 문서 |
