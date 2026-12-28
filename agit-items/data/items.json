@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28",
   "items": [
     {
       "id": "pinpin-fruits-vest-2026-12",
@@ -127,7 +127,7 @@
         "사계절"
       ],
       "ageTag": "돌 전후",
-      "point": "키디단독 3일 특가, 실온이유식 단계별 30봉 105,000원→60,000원",
+      "point": "키디단독 3일 특가, 실온이유식 단계별 30봉 105,000원→58,800원 · 산골이유식 2% 즉시할인",
       "keywords": [
         "산골이유식",
         "실온이유식",
@@ -137,8 +137,8 @@
       "image": "images/04_sangol_meal.jpg",
       "imageAlt": "산골이유식 실온이유식 30봉 쟁여팩 (단계별 이유식 파우치와 식재료)",
       "originalPrice": 105000,
-      "price": 60000,
-      "discountRate": 43,
+      "price": 58800,
+      "discountRate": 44,
       "rank": 14,
       "salesCount": null,
       "reviewCount": 75,
@@ -309,7 +309,7 @@
         "겨울"
       ],
       "ageTag": "돌 전후",
-      "point": "80% 클리어런스 니트 비니, 13,600원→2,720원",
+      "point": "해피프린스 샌드 니트 아기 비니, 13,600원→8,160원(40% 할인)",
       "keywords": [
         "해피프린스",
         "니트비니",
@@ -319,8 +319,8 @@
       "image": "images/09_happyprince_beanie.jpg",
       "imageAlt": "해피프린스 샌드 니트 아기 비니 (브라운 니트 비니 모델 착용컷)",
       "originalPrice": 13600,
-      "price": 2720,
-      "discountRate": 80,
+      "price": 8160,
+      "discountRate": 40,
       "rank": 146,
       "salesCount": null,
       "reviewCount": 50,
@@ -496,7 +496,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "아이 영양간식 초코맛 24팩, 성장대전 특가 51,000원→32,900원",
+      "point": "아이 영양간식 초코맛 24팩, 성장대전 특가 51,000원→34,900원",
       "keywords": [
         "뉴케어",
         "마이키즈",
@@ -507,8 +507,8 @@
       "image": "images/14_mykids_drink.png",
       "imageAlt": "뉴케어 마이키즈 초코맛 150ml 24팩 제품 박스컷",
       "originalPrice": 51000,
-      "price": 32900,
-      "discountRate": 35,
+      "price": 34900,
+      "discountRate": 32,
       "rank": null,
       "salesCount": null,
       "reviewCount": 336,
@@ -532,7 +532,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "키디단독 플레이 테이블 유아 소파(크림옐로우), 285,000원→186,000원(35% 할인) · ~2027.01.31까지",
+      "point": "키디단독 플레이 테이블 유아 소파(크림옐로우), 285,000원→172,980원(39% 할인) · ~2027.01.31까지 · 디자인스킨 브랜드위크 7% 즉시할인",
       "keywords": [
         "디자인스킨",
         "플레이테이블",
@@ -543,8 +543,8 @@
       "image": "images/15_designer_skin_sofa.jpg",
       "imageAlt": "[키디단독] 디자인스킨 플레이 테이블 유아 소파 - 크림옐로우 공식 상품 이미지",
       "originalPrice": 285000,
-      "price": 186000,
-      "discountRate": 35,
+      "price": 172980,
+      "discountRate": 39,
       "rank": 3,
       "salesCount": null,
       "reviewCount": 769,
@@ -642,7 +642,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "프로스트 팝 숏다운 패딩, 199,000원→95,000원(52% 할인) · 12/22~12/31",
+      "point": "프로스트 팝 숏다운 패딩, 199,000원→64,600원(68% 할인) · 12/22~12/31 · 네파키즈 32% 즉시할인",
       "keywords": [
         "네파키즈",
         "프로스트팝",
@@ -653,8 +653,8 @@
       "image": "images/18_nepa_frost_down.jpg",
       "imageAlt": "NEPA KIDS 네파키즈 프로스트 팝 숏다운 KMF2059 공식 상품 이미지",
       "originalPrice": 199000,
-      "price": 95000,
-      "discountRate": 52,
+      "price": 64600,
+      "discountRate": 68,
       "rank": 13,
       "salesCount": null,
       "reviewCount": 65,
@@ -714,7 +714,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "윈터 플로우 롱 덕다운 자켓, 279,000원→130,000원(53% 할인) · 12/22~12/31",
+      "point": "윈터 플로우 롱 덕다운 자켓, 279,000원→79,290원(72% 할인) · 12/22~12/31 · 네파키즈 32% 즉시할인",
       "keywords": [
         "네파키즈",
         "윈터플로우",
@@ -725,8 +725,8 @@
       "image": "images/20_nepa_winter_flow_longdown.jpg",
       "imageAlt": "NEPA KIDS 네파키즈 윈터 플로우 롱 덕다운 자켓 KM72058 공식 상품 이미지",
       "originalPrice": 279000,
-      "price": 130000,
-      "discountRate": 53,
+      "price": 79290,
+      "discountRate": 72,
       "rank": 20,
       "salesCount": null,
       "reviewCount": 36,
@@ -785,7 +785,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "덕다운 80% 배색 다운 점퍼(3컬러), 117,900원→74,900원(36% 할인) · 12/21~12/27",
+      "point": "덕다운 80% 배색 다운 점퍼(3컬러), 117,900원→99,900원(15% 할인) · 12/21~12/27",
       "keywords": [
         "로토토베베",
         "아뜰리에",
@@ -795,8 +795,8 @@
       "image": "images/22_rototo_down_jumper.jpg",
       "imageAlt": "[로토토베베] 아뜰리에 에센셜 배색 다운 점퍼 (3 color) 공식 상품 이미지",
       "originalPrice": 117900,
-      "price": 74900,
-      "discountRate": 36,
+      "price": 99900,
+      "discountRate": 15,
       "rank": 45,
       "salesCount": null,
       "reviewCount": 9,
@@ -820,7 +820,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "트윙클 롱다운 자켓 3종 택1, 329,000원→99,000원(70% 할인) · 12/10~12/30 15:45",
+      "point": "트윙클 롱다운 자켓 3종 택1, 329,000원→74,250원(77% 할인) · 12/10~12/30 15:45 · 블랙야크키즈 아울렛 25% 즉시할인쿠폰",
       "keywords": [
         "블랙야크키즈",
         "트윙클",
@@ -830,8 +830,8 @@
       "image": "images/23_blackyak_twinkle_longdown.jpg",
       "imageAlt": "[블랙야크키즈] O트윙클 롱다운 자켓 (3종 택1) 공식 상품 이미지",
       "originalPrice": 329000,
-      "price": 99000,
-      "discountRate": 70,
+      "price": 74250,
+      "discountRate": 77,
       "rank": 74,
       "salesCount": null,
       "reviewCount": 29,
@@ -855,7 +855,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "선착순특가 2차 리오더 점핑볼, 29,900원→27,900원 · 12/15~12/27",
+      "point": "선착순특가 2차 리오더 점핑볼, 29,900원→20,000원(33% 할인) · 12/15~12/27",
       "keywords": [
         "핀핀",
         "점핑볼",
@@ -866,8 +866,8 @@
       "image": "images/24_pinpin_fox_jumpingball.jpg",
       "imageAlt": "[핀핀] 선착순특가 2차 리오더 팡팡 폭스 점핑볼 공식 상품 이미지",
       "originalPrice": 29900,
-      "price": 27900,
-      "discountRate": 7,
+      "price": 20000,
+      "discountRate": 33,
       "rank": 9,
       "salesCount": null,
       "reviewCount": 72,
@@ -891,7 +891,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "26 리오더 코지 허그 키즈소파(2컬러), 89,900원→59,900원(33% 할인) · 12/23~12/31",
+      "point": "26 리오더 코지 허그 키즈소파(2컬러), 89,900원→69,900원(22% 할인) · 12/23~12/31",
       "keywords": [
         "핀핀",
         "키즈소파",
@@ -901,8 +901,8 @@
       "image": "images/25_pinfin_cozy_hug_sofa.jpg",
       "imageAlt": "[핀핀] 26 리오더 코지 허그 키즈소파 (2컬러) 공식 상품 이미지",
       "originalPrice": 89900,
-      "price": 59900,
-      "discountRate": 33,
+      "price": 69900,
+      "discountRate": 22,
       "rank": 111,
       "salesCount": null,
       "reviewCount": 34,
@@ -1148,7 +1148,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "마르셰 수면조끼, 27,900원→15,900원(43% 할인)",
+      "point": "마르셰 수면조끼, 27,900원→13,510원(52% 할인) · 코디아이 26 F/W 실내복 15% 즉시할인",
       "keywords": [
         "코디아이",
         "마르셰",
@@ -1158,8 +1158,8 @@
       "image": "images/32_codi_marsche_sleepvest.jpg",
       "imageAlt": "[코디아이] 마르셰 수면조끼 공식 상품 이미지",
       "originalPrice": 27900,
-      "price": 15900,
-      "discountRate": 43,
+      "price": 13510,
+      "discountRate": 52,
       "rank": 133,
       "salesCount": null,
       "reviewCount": 99,
@@ -1182,7 +1182,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "핀핀마롱 레더슈즈(브라운/블랙/아이보리), 39,900원→29,900원(25% 할인)",
+      "point": "핀핀마롱 레더슈즈(브라운/블랙/아이보리), 39,900원→19,900원(50% 할인)",
       "keywords": [
         "핀핀",
         "마롱",
@@ -1192,8 +1192,8 @@
       "image": "images/33_pinfin_marron_shoes.jpg",
       "imageAlt": "[핀핀] 핀핀마롱 레더슈즈 (브라운/블랙/아이보리) 공식 상품 이미지",
       "originalPrice": 39900,
-      "price": 29900,
-      "discountRate": 25,
+      "price": 19900,
+      "discountRate": 50,
       "rank": 6,
       "salesCount": null,
       "reviewCount": 73,
@@ -1218,7 +1218,7 @@
         "겨울"
       ],
       "ageTag": "돌 전후",
-      "point": "코코 겨울 아기 니삭스(S-L), 5,600원→1,680원(70% 할인)",
+      "point": "코코 겨울 아기 니삭스(S-L), 5,600원→2,800원(50% 할인)",
       "keywords": [
         "해피프린스",
         "코코",
@@ -1228,8 +1228,8 @@
       "image": "images/34_happyprince_coco_nisocks.jpg",
       "imageAlt": "[해피프린스] 코코 겨울 아기 니삭스 (size S-L) 공식 상품 이미지",
       "originalPrice": 5600,
-      "price": 1680,
-      "discountRate": 70,
+      "price": 2800,
+      "discountRate": 50,
       "rank": 177,
       "salesCount": null,
       "reviewCount": 12,
@@ -1329,7 +1329,7 @@
         "겨울"
       ],
       "ageTag": "신생아·영아",
-      "point": "엔젤라 플리스 기모 방한 아기 보넷(46-50), 17,800원→3,560원(80% 할인)",
+      "point": "엔젤라 플리스 기모 방한 아기 보넷(46-50), 17,800원→8,900원(50% 할인)",
       "keywords": [
         "해피프린스",
         "엔젤라",
@@ -1339,8 +1339,8 @@
       "image": "images/37_happyprince_angela_bonnet.jpg",
       "imageAlt": "[해피프린스] 엔젤라 플리스 기모 방한 아기 보넷 (size 46-50) 공식 상품 이미지",
       "originalPrice": 17800,
-      "price": 3560,
-      "discountRate": 80,
+      "price": 8900,
+      "discountRate": 50,
       "rank": 173,
       "salesCount": null,
       "reviewCount": 1,
@@ -1546,7 +1546,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "마이키즈 멀티비타민미네랄 구미 1박스(20일분), 35,000원→19,000원(45% 할인, 성장대전)",
+      "point": "마이키즈 멀티비타민미네랄 구미 1박스(20일분), 35,000원→23,900원(32% 할인, 성장대전)",
       "keywords": [
         "뉴케어",
         "마이키즈",
@@ -1557,8 +1557,8 @@
       "image": "images/43_mykidz_multivitamin_gummy.png",
       "imageAlt": "뉴케어 마이키즈 멀티비타민미네랄 구미 1박스 (20일분) 공식 상품 이미지",
       "originalPrice": 35000,
-      "price": 19000,
-      "discountRate": 45,
+      "price": 23900,
+      "discountRate": 32,
       "rank": null,
       "salesCount": null,
       "reviewCount": 48,
@@ -1582,7 +1582,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "마이키즈 딸기맛 150ml 24팩, 51,000원→32,900원(35% 할인, 성장대전)",
+      "point": "마이키즈 딸기맛 150ml 24팩, 51,000원→34,900원(32% 할인, 성장대전)",
       "keywords": [
         "뉴케어",
         "마이키즈",
@@ -1593,8 +1593,8 @@
       "image": "images/44_mykidz_strawberry.jpg",
       "imageAlt": "뉴케어 마이키즈 딸기맛 150ml (24팩) 공식 상품 이미지",
       "originalPrice": 51000,
-      "price": 32900,
-      "discountRate": 35,
+      "price": 34900,
+      "discountRate": 32,
       "rank": null,
       "salesCount": null,
       "reviewCount": 153,
@@ -2069,7 +2069,7 @@
         "봄"
       ],
       "ageTag": "유아·아동",
-      "point": "슈펜키즈 스퀘어 보조가방(실내화·신발주머니 겸용), 25,900원→18,130원(30% 할인) · 12/1~12/31",
+      "point": "슈펜키즈 스퀘어 보조가방(실내화·신발주머니 겸용), 25,900원→16,320원(37% 할인) · 12/1~12/31 · 슈펜키즈 10% 즉시할인",
       "keywords": [
         "슈펜키즈",
         "보조가방",
@@ -2080,8 +2080,8 @@
       "image": "images/57_shupen_square_bag.jpg",
       "imageAlt": "[슈펜키즈] 키즈 스퀘어 보조가방 HPKBMGA23M 공식 상품 이미지",
       "originalPrice": 25900,
-      "price": 18130,
-      "discountRate": 30,
+      "price": 16320,
+      "discountRate": 37,
       "rank": null,
       "salesCount": null,
       "reviewCount": 1,
@@ -2179,7 +2179,7 @@
         "가을"
       ],
       "ageTag": "유아·아동",
-      "point": "골지 스트라이프 가디건 셋업(2컬러), 47,900원→31,920원(33% 할인) · 12/21~12/27",
+      "point": "골지 스트라이프 가디건 셋업(2컬러), 47,900원→39,900원(17% 할인) · 12/21~12/27",
       "keywords": [
         "로토토베베",
         "가디건",
@@ -2190,8 +2190,8 @@
       "image": "images/60_rototo_cardigan_set.jpg",
       "imageAlt": "[로토토베베] 골지 스트라이프 가디건 셋업 (2 color) 공식 상품 이미지",
       "originalPrice": 47900,
-      "price": 31920,
-      "discountRate": 33,
+      "price": 39900,
+      "discountRate": 17,
       "rank": null,
       "salesCount": null,
       "reviewCount": 21,
@@ -2216,7 +2216,7 @@
         "가을"
       ],
       "ageTag": "유아·아동",
-      "point": "해피프린스 페이블 가디건 세트(80~130), 36,000원→14,400원(60% 할인) · 12/14~12/27",
+      "point": "해피프린스 페이블 가디건 세트(80~130), 36,000원→28,800원(20% 할인) · 12/14~12/27 · 20% 해피뉴어 쿠폰",
       "keywords": [
         "해피프린스",
         "페이블",
@@ -2227,8 +2227,8 @@
       "image": "images/61_happyprince_fable_cardigan.jpg",
       "imageAlt": "[해피프린스] [size 80-130] 페이블 가디건 세트 공식 상품 이미지",
       "originalPrice": 36000,
-      "price": 14400,
-      "discountRate": 60,
+      "price": 28800,
+      "discountRate": 20,
       "rank": null,
       "salesCount": null,
       "reviewCount": 11,
@@ -2366,7 +2366,7 @@
         "여름"
       ],
       "ageTag": "돌 전후",
-      "point": "아기 버킷햇(48~52), 28,800원→5,760원(80% 할인) · 12/14~12/27",
+      "point": "아기 버킷햇(48~52), 28,800원→14,400원(50% 할인) · 12/14~12/27 · 50% 해피뉴어 쿠폰",
       "keywords": [
         "해피프린스",
         "셰이드",
@@ -2377,8 +2377,8 @@
       "image": "images/65_happyprince_shade_bucket.jpg",
       "imageAlt": "[해피프린스] [size 48-52] 셰이드 아기 버킷햇 공식 상품 이미지",
       "originalPrice": 28800,
-      "price": 5760,
-      "discountRate": 80,
+      "price": 14400,
+      "discountRate": 50,
       "rank": 61,
       "salesCount": null,
       "reviewCount": 2,
@@ -2403,7 +2403,7 @@
         "여름"
       ],
       "ageTag": "유아·아동",
-      "point": "해피랜드 페이 민소매 내의, 27,000원→24,300원(10% 할인) · 압소바/해피랜드 단독전 30% 적용 시 17,010원",
+      "point": "해피랜드 페이 민소매 내의, 27,000원→17,010원(37% 할인) · 압소바/해피랜드/미피 키디 단독전 30% 즉시할인",
       "keywords": [
         "해피랜드",
         "페이",
@@ -2414,8 +2414,8 @@
       "image": "images/66_happyland_sleeveless_inner.jpg",
       "imageAlt": "[해피랜드] 페이 민소매 내의 H2310419 공식 상품 이미지",
       "originalPrice": 27000,
-      "price": 24300,
-      "discountRate": 10,
+      "price": 17010,
+      "discountRate": 37,
       "rank": null,
       "salesCount": null,
       "reviewCount": 21,
@@ -2665,7 +2665,7 @@
         "사계절"
       ],
       "ageTag": "돌 전후",
-      "point": "해피프린스 티니 아기 니삭스(S~L), 4,200원 · 12/14~12/27 40% 즉시할인 쿠폰 시 2,520원",
+      "point": "해피프린스 티니 아기 니삭스(S~L), 4,200원→3,360원(20% 할인) · 12/14~12/27 · 20% 해피뉴어 쿠폰",
       "keywords": [
         "해피프린스",
         "티니",
@@ -2676,8 +2676,8 @@
       "image": "images/73_happyprince_tini_kneesocks.jpg",
       "imageAlt": "해피프린스 티니 아기 니삭스 (size S-L) 공식 상품 이미지",
       "originalPrice": 4200,
-      "price": 4200,
-      "discountRate": 0,
+      "price": 3360,
+      "discountRate": 20,
       "rank": 44,
       "salesCount": null,
       "reviewCount": 40,
@@ -2994,7 +2994,7 @@
         "가을"
       ],
       "ageTag": "유아·아동",
-      "point": "해피프린스 로하 파일럿 티셔츠(90~130), 28,000원→5,600원(80% 할인) · 12/14~12/27",
+      "point": "해피프린스 로하 파일럿 티셔츠(90~130), 28,000원→16,800원(40% 할인) · 12/14~12/27 · 40% 해피뉴어 쿠폰",
       "keywords": [
         "해피프린스",
         "로하",
@@ -3005,8 +3005,8 @@
       "image": "images/82_happyprince_loha_pilot_tee.jpg",
       "imageAlt": "해피프린스 로하 파일럿 티셔츠 (size 90-130) 공식 상품 이미지",
       "originalPrice": 28000,
-      "price": 5600,
-      "discountRate": 80,
+      "price": 16800,
+      "discountRate": 40,
       "rank": 26,
       "salesCount": null,
       "reviewCount": 13,
@@ -3032,7 +3032,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "핀핀 쁘띠 레슬러 멜빵 타이즈팬츠(3컬러), 19,900원→16,900원 · 12/10~12/31 즉시할인 쿠폰 시 9,900원",
+      "point": "핀핀 쁘띠 레슬러 멜빵 타이즈팬츠(3컬러), 19,900원→9,900원(50% 할인) · 12/10~12/31",
       "keywords": [
         "핀핀",
         "쁘띠레슬러",
@@ -3043,8 +3043,8 @@
       "image": "images/83_pinfin_wrestler_tights_pants.jpg",
       "imageAlt": "핀핀 쁘띠 레슬러 멜빵 타이즈팬츠 (3컬러) 공식 상품 이미지",
       "originalPrice": 19900,
-      "price": 16900,
-      "discountRate": 15,
+      "price": 9900,
+      "discountRate": 50,
       "rank": 1,
       "salesCount": null,
       "reviewCount": 45,
@@ -3068,7 +3068,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "해피프린스 스모어 기모 코듀로이 와이드바지(80~130), 31,000원→21,700원(30% 할인) · 12/21~12/27 · 더블쿠폰 시 19,700원",
+      "point": "해피프린스 스모어 기모 코듀로이 와이드바지(80~130), 31,000원→24,800원(20% 할인) · 12/21~12/27 · 20% 해피뉴어 쿠폰",
       "keywords": [
         "해피프린스",
         "스모어",
@@ -3079,8 +3079,8 @@
       "image": "images/84_happyprince_smore_wide_pants.jpg",
       "imageAlt": "해피프린스 스모어 기모 코듀로이 와이드바지 (size 80-130) 공식 상품 이미지",
       "originalPrice": 31000,
-      "price": 21700,
-      "discountRate": 30,
+      "price": 24800,
+      "discountRate": 20,
       "rank": 25,
       "salesCount": null,
       "reviewCount": 18,
@@ -3434,7 +3434,7 @@
         "사계절"
       ],
       "ageTag": "신생아·영아",
-      "point": "몽디에스 [1+1] 올인원 바스앤샴푸 400ml+400ml, 42,000원 · 15% 즉시할인 쿠폰 시 35,700원",
+      "point": "몽디에스 [1+1] 올인원 바스앤샴푸 400ml+400ml, 42,000원→35,700원(15% 할인) · 15% 즉시할인 (~2027-03-31)",
       "keywords": [
         "몽디에스",
         "바스앤샴푸",
@@ -3445,8 +3445,8 @@
       "image": "images/94_mondies_bath_shampoo.jpg",
       "imageAlt": "몽디에스 [1+1] 올인원 바스앤샴푸 400ml+400ml 공식 상품 이미지",
       "originalPrice": 42000,
-      "price": 42000,
-      "discountRate": 0,
+      "price": 35700,
+      "discountRate": 15,
       "rank": 30,
       "salesCount": null,
       "reviewCount": 32,
@@ -3469,7 +3469,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "브리드케어 슈팅스타 캐치티니핑 시즌5 마스크 20매(깡총핑), 28,400원 · 최대혜택가 26,410원 · 12/21~12/31",
+      "point": "브리드케어 슈팅스타 캐치티니핑 시즌5 마스크 20매(깡총핑), 25,000원 · 7% 더블쿠폰 시 23,250원 · 12/21~12/31",
       "keywords": [
         "브리드케어",
         "캐치티니핑",
@@ -3479,8 +3479,8 @@
       ],
       "image": "images/95_bridecare_teenieping_mask.jpg",
       "imageAlt": "슈팅스타 캐치티니핑 시즌5 유아 어린이 마스크 20매 (깡총핑) 공식 상품 이미지",
-      "originalPrice": 28400,
-      "price": 28400,
+      "originalPrice": 25000,
+      "price": 25000,
       "discountRate": 0,
       "rank": 6,
       "salesCount": null,
@@ -3599,7 +3599,8 @@
       "startDate": "2026-09-30",
       "endDate": "2026-12-31",
       "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2605416164&lowerVendNo=LV22036019",
-      "addedAt": "2026-12-23"
+      "addedAt": "2026-12-23",
+      "soldOut": true
     },
     {
       "id": "gap-coi-fur-maryjane",
@@ -3732,7 +3733,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "해피프린스 멜로우 더블 벨로아 셋업(80~130), 36,000원→28,800원(20% 할인) · 12/21~12/27 · 10% 더블쿠폰 중복 시 26,800원",
+      "point": "해피프린스 멜로우 더블 벨로아 셋업(80~130), 36,000원→32,400원(10% 할인) · 12/21~12/27 · 10% 해피뉴어 쿠폰",
       "keywords": [
         "해피프린스",
         "멜로우",
@@ -3743,8 +3744,8 @@
       "image": "images/102_happyprince_mellow_beloa_set.jpg",
       "imageAlt": "해피프린스 멜로우 더블 벨로아 셋업 (size 80-130) 공식 상품 이미지",
       "originalPrice": 36000,
-      "price": 28800,
-      "discountRate": 20,
+      "price": 32400,
+      "discountRate": 10,
       "rank": 85,
       "salesCount": null,
       "reviewCount": 61,
@@ -3913,7 +3914,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "네파키즈 공용 스노우팝 숏다운 점퍼 KMF2051, 199,000원→60,800원(69% 할인) · 12/22~12/31 · 네파키즈 36% 즉시할인",
+      "point": "네파키즈 공용 스노우팝 숏다운 점퍼 KMF2051, 199,000원→64,600원(68% 할인) · 12/22~12/31 · 네파키즈 32% 즉시할인",
       "keywords": [
         "네파키즈",
         "스노우팝",
@@ -3924,8 +3925,8 @@
       "image": "images/107_nepa_snowpop_short_down.jpg",
       "imageAlt": "NEPA KIDS 네파키즈 공용 스노우팝 숏다운 점퍼 KMF2051 공식 상품 이미지",
       "originalPrice": 199000,
-      "price": 60800,
-      "discountRate": 69,
+      "price": 64600,
+      "discountRate": 68,
       "rank": 14,
       "salesCount": null,
       "reviewCount": 6,
@@ -4063,7 +4064,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "스파오키즈 WARMTECH 상하세트 SPXVGAVKU3, 19,900원→15,900원(20% 할인) · 12/24~12/27 · 오늘 11:32 공구 오픈 · 리뷰 29건·평점 5.0 BEST·HIT",
+      "point": "스파오키즈 WARMTECH 상하세트 SPXVGAVKU3, 19,900원 · 12/24~12/27 · 오늘 11:32 공구 오픈 · 리뷰 29건·평점 5.0 BEST·HIT",
       "keywords": [
         "스파오키즈",
         "WARMTECH",
@@ -4074,8 +4075,8 @@
       "image": "images/111_spao_warmtech_set.jpg",
       "imageAlt": "스파오키즈 WARMTECH 상하세트 SPXVGAVKU3 공식 상품 이미지",
       "originalPrice": 19900,
-      "price": 15900,
-      "discountRate": 20,
+      "price": 19900,
+      "discountRate": 0,
       "rank": 56,
       "salesCount": null,
       "reviewCount": 29,
@@ -4100,7 +4101,7 @@
         "겨울"
       ],
       "ageTag": "신생아·영아",
-      "point": "해피프린스 듀베베 아기 방한부츠(one size), 11,800원→5,900원(50% 할인) · 12/14~12/27 · 클리어런스 즉시할인 쿠폰",
+      "point": "해피프린스 듀베베 아기 방한부츠(one size), 11,800원→9,440원(20% 할인) · 12/14~12/27 · 20% 해피뉴어 쿠폰",
       "keywords": [
         "해피프린스",
         "듀베베",
@@ -4111,8 +4112,8 @@
       "image": "images/112_happyprince_dubebe_boots.jpg",
       "imageAlt": "해피프린스 듀베베 아기 방한부츠 (one size) 공식 상품 이미지",
       "originalPrice": 11800,
-      "price": 5900,
-      "discountRate": 50,
+      "price": 9440,
+      "discountRate": 20,
       "rank": 141,
       "salesCount": null,
       "reviewCount": 26,
@@ -4137,7 +4138,7 @@
         "겨울"
       ],
       "ageTag": "신생아·영아",
-      "point": "해피프린스 모먼트 골지 아기 비니(46~52), 7,200원→3,600원(50% 할인) · 12/14~12/27 · 클리어런스 즉시할인 쿠폰",
+      "point": "해피프린스 모먼트 골지 아기 비니(46~52), 7,200원→4,320원(40% 할인) · 12/14~12/27 · 40% 해피뉴어 쿠폰",
       "keywords": [
         "해피프린스",
         "모먼트",
@@ -4148,8 +4149,8 @@
       "image": "images/113_happyprince_moment_beanie.jpg",
       "imageAlt": "해피프린스 모먼트 골지 아기 비니 (size 46-52) 공식 상품 이미지",
       "originalPrice": 7200,
-      "price": 3600,
-      "discountRate": 50,
+      "price": 4320,
+      "discountRate": 40,
       "rank": 119,
       "salesCount": null,
       "reviewCount": 31,
@@ -4173,7 +4174,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "해피프린스 데일리 모먼트 실내복(80~130), 22,000원→13,200원(40% 할인) · 12/21~12/27 · 10% 더블쿠폰 중복 시 11,880원",
+      "point": "해피프린스 데일리 모먼트 실내복(80~130), 22,000원→18,700원(15% 할인) · 12/21~12/27 · 15% 해피뉴어 쿠폰",
       "keywords": [
         "해피프린스",
         "데일리모먼트",
@@ -4184,8 +4185,8 @@
       "image": "images/114_happyprince_daily_moment_inner.jpg",
       "imageAlt": "해피프린스 데일리 모먼트 실내복 (size 80-130) 공식 상품 이미지",
       "originalPrice": 22000,
-      "price": 13200,
-      "discountRate": 40,
+      "price": 18700,
+      "discountRate": 15,
       "rank": 71,
       "salesCount": null,
       "reviewCount": 14,
@@ -4209,7 +4210,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "코디아이 데일리웜 실내복, 23,900원→11,120원(53% 할인) · 11/27~12/31 · 코디아이 26 FW 브랜드데이 단독 20% 즉시할인",
+      "point": "코디아이 데일리웜 실내복, 23,900원→11,810원(51% 할인) · 11/27~12/31 · 코디아이 26 F/W 실내복 15% 즉시할인",
       "keywords": [
         "코디아이",
         "데일리웜",
@@ -4220,8 +4221,8 @@
       "image": "images/115_codi_dailywarm_inner.jpg",
       "imageAlt": "코디아이 데일리웜 실내복 공식 상품 이미지",
       "originalPrice": 23900,
-      "price": 11120,
-      "discountRate": 53,
+      "price": 11810,
+      "discountRate": 51,
       "rank": null,
       "salesCount": null,
       "reviewCount": 45,
@@ -4352,7 +4353,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "반스 키즈 클래식 슬립온 키즈(체커보드), 49,000원→26,460원(46% 할인)",
+      "point": "반스 키즈 클래식 슬립온 키즈(체커보드), 49,000원→44,100원(10% 할인)",
       "keywords": [
         "반스키즈",
         "클래식슬립온",
@@ -4363,8 +4364,8 @@
       "image": "images/119_vans_classic_slipon.jpg",
       "imageAlt": "반스 키즈 클래식 슬립온 키즈 (체커보드) 블랙:화이트 공식 상품 이미지",
       "originalPrice": 49000,
-      "price": 26460,
-      "discountRate": 46,
+      "price": 44100,
+      "discountRate": 10,
       "rank": null,
       "salesCount": null,
       "reviewCount": 1078,
@@ -4575,7 +4576,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "해피프린스 테네 더블 벨로아 바지(80~130), 23,000원→13,800원(40% 할인) · 12/21~12/27 단독행사 · 10% 더블쿠폰 적용 시 12,420원",
+      "point": "해피프린스 테네 더블 벨로아 바지(80~130), 23,000원→18,400원(20% 할인) · 12/21~12/27 · 20% 해피뉴어 쿠폰",
       "keywords": [
         "해피프린스",
         "테네",
@@ -4586,8 +4587,8 @@
       "image": "images/125_happyprince_tene_velour_pants.jpg",
       "imageAlt": "해피프린스 테네 더블 벨로아 바지 (size 80-130) 공식 상품 이미지",
       "originalPrice": 23000,
-      "price": 13800,
-      "discountRate": 40,
+      "price": 18400,
+      "discountRate": 20,
       "rank": 74,
       "salesCount": null,
       "reviewCount": 49,
@@ -4631,7 +4632,8 @@
       "startDate": "2026-11-30",
       "endDate": "2026-12-31",
       "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2508024815&lowerVendNo=LV16003626",
-      "addedAt": "2026-12-25"
+      "addedAt": "2026-12-25",
+      "soldOut": true
     },
     {
       "id": "spao-pleats-skirt-spwhf49kg1",
@@ -4683,7 +4685,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "코디아이 메이플 모달골지실내복, 30,900원→16,720원(46% 할인) · 11/27~12/31 · 코디아이 26 FW 브랜드데이 단독 20% 즉시할인 · 최대혜택가 15,880원",
+      "point": "코디아이 메이플 모달골지실내복, 30,900원→17,760원(43% 할인) · 11/27~12/31 · 코디아이 26 F/W 실내복 15% 즉시할인",
       "keywords": [
         "코디아이",
         "메이플",
@@ -4694,8 +4696,8 @@
       "image": "images/128_codi_maple_modal_inner.jpg",
       "imageAlt": "코디아이 메이플 모달골지실내복 공식 상품 이미지",
       "originalPrice": 30900,
-      "price": 16720,
-      "discountRate": 46,
+      "price": 17760,
+      "discountRate": 43,
       "rank": null,
       "salesCount": null,
       "reviewCount": 116,
@@ -4828,7 +4830,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "GAP 스웨이드 윈터 어그부츠, 45,900원→32,310원(30% 할인) · 무신사 키즈 리뷰순 1위",
+      "point": "GAP 스웨이드 윈터 어그부츠, 45,900원→35,900원(22% 할인) · 무신사 키즈 리뷰순 1위",
       "keywords": [
         "GAP",
         "갭키즈",
@@ -4839,8 +4841,8 @@
       "image": "images/132_gap_suede_winter_ugg_boots.jpg",
       "imageAlt": "GAP 스웨이드 윈터 어그부츠 공식 상품 이미지",
       "originalPrice": 45900,
-      "price": 32310,
-      "discountRate": 30,
+      "price": 35900,
+      "discountRate": 22,
       "rank": null,
       "salesCount": null,
       "reviewCount": 1688,
@@ -5189,7 +5191,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "네파키즈 여아 허그 트렌치 덕다운 KM82059, 279,000원→83,200원(70% 할인) · 12/9~2027-01-01 네파키즈 36% 즉시할인 · 키아페 단독특가",
+      "point": "네파키즈 여아 허그 트렌치 덕다운 KM82059, 279,000원→88,400원(68% 할인) · 12/9~2027-01-01 네파키즈 32% 즉시할인 · 키아페 단독특가",
       "keywords": [
         "네파키즈",
         "허그",
@@ -5200,8 +5202,8 @@
       "image": "images/142_nepa_hug_trench_down.jpg",
       "imageAlt": "[키아페 단독특가] NEPA KIDS 네파키즈 여아 허그 트렌치 덕다운 KM82059 공식 상품 이미지",
       "originalPrice": 279000,
-      "price": 83200,
-      "discountRate": 70,
+      "price": 88400,
+      "discountRate": 68,
       "rank": 178,
       "salesCount": null,
       "reviewCount": 31,
@@ -5225,7 +5227,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "바브키즈 알프스 후리스 아노락 티셔츠, 63,900원→19,920원(69% 할인) · 11/30~2027-01-01 바브키즈 12월 20% 추가 할인",
+      "point": "바브키즈 알프스 후리스 아노락 티셔츠, 63,900원→17,920원(72% 할인) · 11/30~2027-01-01 바브키즈 20% 즉시할인",
       "keywords": [
         "바브키즈",
         "알프스",
@@ -5236,8 +5238,8 @@
       "image": "images/143_barbkids_alps_fleece_anorak.jpg",
       "imageAlt": "바브키즈 *엄마 커플룩 추천* 알프스 후리스 아노락 티셔츠 공식 상품 이미지",
       "originalPrice": 63900,
-      "price": 19920,
-      "discountRate": 69,
+      "price": 17920,
+      "discountRate": 72,
       "rank": 139,
       "salesCount": null,
       "reviewCount": 12,
@@ -5261,7 +5263,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "코디아이 스탈릿 모달골지실내복(키디단독), 28,900원→14,170원(51% 할인) · 11/27~12/31 · 코디아이 26 FW 브랜드데이 단독 25% 즉시할인 · 최대혜택가 13,460원",
+      "point": "코디아이 스탈릿 모달골지실내복(키디단독), 28,900원→16,060원(44% 할인) · 11/27~12/31 · 코디아이 26 F/W 실내복 15% 즉시할인",
       "keywords": [
         "코디아이",
         "스탈릿",
@@ -5272,8 +5274,8 @@
       "image": "images/144_codi_starry_modal_inner.jpg",
       "imageAlt": "코디아이 [*26연말결산특가*] [키디단독] 스탈릿 모달골지실내복 공식 상품 이미지",
       "originalPrice": 28900,
-      "price": 14170,
-      "discountRate": 51,
+      "price": 16060,
+      "discountRate": 44,
       "rank": 161,
       "salesCount": null,
       "reviewCount": 14,
@@ -5297,7 +5299,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "네파키즈 코지 플리스 자켓 KKF6151, 79,000원→13,650원(83% 할인) · 12/7~2027-01-01 네파키즈 한겨울 특가 35% 즉시할인",
+      "point": "네파키즈 코지 플리스 자켓 KKF6151, 79,000원→14,280원(82% 할인) · 12/7~2027-01-01 네파키즈 32% 즉시할인",
       "keywords": [
         "네파키즈",
         "코지",
@@ -5308,8 +5310,8 @@
       "image": "images/145_nepa_cozy_fleece_jacket.jpg",
       "imageAlt": "NEPA KIDS 네파키즈 코지 플리스 자켓 KKF6151 공식 상품 이미지",
       "originalPrice": 79000,
-      "price": 13650,
-      "discountRate": 83,
+      "price": 14280,
+      "discountRate": 82,
       "rank": 105,
       "salesCount": null,
       "reviewCount": 5,
@@ -5476,7 +5478,7 @@
         "봄"
       ],
       "ageTag": "유아·아동",
-      "point": "반스 키즈 올드스쿨 V 토들러 블랙:트루 화이트, 55,000원→34,160원(38% 할인) · 새학기 등원화 선점",
+      "point": "반스 키즈 올드스쿨 V 토들러 블랙:트루 화이트, 55,000원→44,100원(20% 할인) · 새학기 등원화 선점",
       "keywords": [
         "반스",
         "올드스쿨V",
@@ -5487,8 +5489,8 @@
       "image": "images/150_vans_oldskool_v_toddler.jpg",
       "imageAlt": "반스 키즈 올드스쿨 V 토들러 - 블랙:트루 화이트 공식 상품 이미지",
       "originalPrice": 55000,
-      "price": 34160,
-      "discountRate": 38,
+      "price": 44100,
+      "discountRate": 20,
       "rank": null,
       "salesCount": null,
       "reviewCount": 712,
@@ -5511,7 +5513,7 @@
         "사계절"
       ],
       "ageTag": "신생아·영아",
-      "point": "루비락 골든그램 1단계 800g 3개, 135,000원→124,070원(8% 할인) · 무신사 리뷰순 8위",
+      "point": "루비락 골든그램 1단계 800g 3개, 135,000원 · 무신사 리뷰순 8위",
       "keywords": [
         "루비락",
         "골든그램",
@@ -5522,8 +5524,8 @@
       "image": "images/151_rubylac_goldengram_step1.jpg",
       "imageAlt": "루비락 골든그램 1단계 800g 3개 공식 상품 이미지",
       "originalPrice": 135000,
-      "price": 124070,
-      "discountRate": 8,
+      "price": 135000,
+      "discountRate": 0,
       "rank": null,
       "salesCount": null,
       "reviewCount": 979,
@@ -5695,7 +5697,7 @@
         "겨울"
       ],
       "ageTag": "유아·아동",
-      "point": "핀핀 후르츠가든 니트 가디건+비니 세트, 59,800원→46,000원(23% 할인) · 주말 더블쿠폰 적용 시 최대혜택가 35,000원(41% 할인, 12/27까지)",
+      "point": "핀핀 후르츠가든 니트 가디건+비니 세트, 59,800원→47,900원(20% 할인) · 핀핀 신상 후르츠가든 즉시할인 4,000원(~12/31)",
       "keywords": [
         "핀핀",
         "후르츠가든",
@@ -5706,8 +5708,8 @@
       "image": "images/156_pinpin_fruits_knit_set.jpg",
       "imageAlt": "핀핀 *세트특가* 후르츠가든 니트 가디건+비니 세트 공식 상품 이미지",
       "originalPrice": 59800,
-      "price": 46000,
-      "discountRate": 23,
+      "price": 47900,
+      "discountRate": 20,
       "rank": 9,
       "salesCount": null,
       "reviewCount": 91,
@@ -5875,7 +5877,7 @@
         "봄"
       ],
       "ageTag": "유아·아동",
-      "point": "무신사 스탠다드 키즈 오버사이즈 스웨트 바시티 재킷 [블랙], 59,900원→29,890원(50% 할인) · 봄 간절기 아우터 선점",
+      "point": "무신사 스탠다드 키즈 오버사이즈 스웨트 바시티 재킷 [블랙], 59,900원→41,890원(30% 할인) · 봄 간절기 아우터 선점",
       "keywords": [
         "무신사스탠다드키즈",
         "바시티",
@@ -5886,8 +5888,8 @@
       "image": "images/161_musinsa_std_varsity_jacket.jpg",
       "imageAlt": "무신사 스탠다드 키즈 오버사이즈 스웨트 바시티 재킷 [블랙] 공식 상품 이미지",
       "originalPrice": 59900,
-      "price": 29890,
-      "discountRate": 50,
+      "price": 41890,
+      "discountRate": 30,
       "rank": null,
       "salesCount": null,
       "reviewCount": 637,
@@ -6124,7 +6126,7 @@
         "사계절"
       ],
       "ageTag": "유아·아동",
-      "point": "[광천김] 핑크퐁 키즈김 미니도시락김 2종(택1), 4,900원→4,410원(10% 할인) · 후기 6,194건 · 새학기 어린이집 도시락김 선점",
+      "point": "[광천김] 핑크퐁 키즈김 미니도시락김 2종(택1), 4,900원→4,250원(13% 할인) · 후기 6,194건 · 새학기 어린이집 도시락김 선점",
       "keywords": [
         "광천김",
         "핑크퐁",
@@ -6135,8 +6137,8 @@
       "image": "images/168_ghckkim_pinkfong_kids_gim.jpg",
       "imageAlt": "[광천김] 핑크퐁 키즈김 미니도시락김 2종, 택1 공식 상품 이미지",
       "originalPrice": 4900,
-      "price": 4410,
-      "discountRate": 10,
+      "price": 4250,
+      "discountRate": 13,
       "rank": null,
       "salesCount": null,
       "reviewCount": 6194,
@@ -6181,6 +6183,547 @@
       "endDate": null,
       "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2610608271&lowerVendNo=LV26022225",
       "addedAt": "2026-12-27"
+    },
+    {
+      "id": "spao-manggom-ls-tee-2026-12",
+      "type": "groupbuy",
+      "title": "스파오키즈 [키즈] (망그러진곰) 긴팔 티셔츠 SPLAG12KU2",
+      "brand": "스파오키즈(SPAO KIDS) · 키디키디",
+      "category": "상의",
+      "categories": [
+        "상의"
+      ],
+      "seasons": [
+        "가을",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "스파오키즈 (망그러진곰) 긴팔 티셔츠 SPLAG12KU2, 29,900원→14,900원(50% 할인) · 12/28~1/3 20% 더블쿠폰 적용 시 11,920원 · 무료배송 · 12/10~12/31 · 새학기·봄 간절기 등원룩 선점",
+      "keywords": [
+        "스파오키즈",
+        "망그러진곰",
+        "긴팔티셔츠",
+        "SPLAG12KU2",
+        "키디키디"
+      ],
+      "image": "images/170_spao_manggom_ls_tee.jpg",
+      "imageAlt": "스파오키즈 [키즈] (망그러진곰) 긴팔 티셔츠 SPLAG12KU2 공식 상품 이미지",
+      "originalPrice": 29900,
+      "price": 14900,
+      "discountRate": 50,
+      "rank": 172,
+      "salesCount": null,
+      "reviewCount": 12,
+      "popularityNote": "[급상승 라이징템] 스파오키즈 (망그러진곰) 긴팔 티셔츠 SPLAG12KU2 — 리뷰 12건·평점 5.0·BEST·무료배송, 키디키디 실시간 랭킹 200위→172위(28계단↑), 29,900원→14,900원(50% 할인)·12/28~1/3 20% 더블쿠폰 시 11,920원, 12/10~12/31, 새학기·봄 간절기 등원룩 선점(2026-12-28 13:25 확인)",
+      "startDate": "2026-12-10",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2601239515&lowerVendNo=LV16003626",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "millibam-toggle-jumper-2026-12",
+      "type": "groupbuy",
+      "title": "밀리밤 밀리 토글 점퍼 MLJP26T62",
+      "brand": "밀리밤 · 키디키디",
+      "category": "외투",
+      "categories": [
+        "외투"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "밀리밤 밀리 토글 점퍼 MLJP26T62, 79,900원→59,900원(25% 할인) · BEST·HIT · 11/26~12/31",
+      "keywords": [
+        "밀리밤",
+        "토글점퍼",
+        "MLJP26T62",
+        "겨울점퍼",
+        "키디키디"
+      ],
+      "image": "images/171_millibam_toggle_jumper.jpg",
+      "imageAlt": "밀리밤 밀리 토글 점퍼 MLJP26T62 공식 상품 이미지",
+      "originalPrice": 79900,
+      "price": 59900,
+      "discountRate": 25,
+      "rank": 88,
+      "salesCount": null,
+      "reviewCount": 47,
+      "popularityNote": "[숨은보석] 밀리밤 밀리 토글 점퍼 MLJP26T62 — 리뷰 47건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 88위 신규 진입(전일 200위 밖), 79,900원→59,900원(25% 할인), 11/26~12/31(2026-12-28 13:25 확인)",
+      "startDate": "2026-11-26",
+      "endDate": "2026-12-31",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2607500140&lowerVendNo=CN003567",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "happyprince-bubbly-velour-vest-2026-12",
+      "type": "groupbuy",
+      "title": "해피프린스 [size 80-130] 버블리 더블 벨로아 조끼",
+      "brand": "해피프린스 · 키디키디",
+      "category": "외투",
+      "categories": [
+        "외투",
+        "방한"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "해피프린스 버블리 더블 벨로아 조끼(size 80-130), 31,000원→27,900원(10% 할인) · 12/28~1/17 해피뉴어 10% 쿠폰 · 선착순 10% 더블쿠폰 적용 시 25,900원 · BEST·HIT",
+      "keywords": [
+        "해피프린스",
+        "버블리",
+        "벨로아조끼",
+        "더블벨로아",
+        "키디키디"
+      ],
+      "image": "images/172_happyprince_velour_vest.jpg",
+      "imageAlt": "해피프린스 [size 80-130] 버블리 더블 벨로아 조끼 공식 상품 이미지",
+      "originalPrice": 31000,
+      "price": 27900,
+      "discountRate": 10,
+      "rank": 56,
+      "salesCount": null,
+      "reviewCount": 13,
+      "popularityNote": "[급상승 라이징템] 해피프린스 버블리 더블 벨로아 조끼 — 리뷰 13건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 153위→56위(97계단↑), 31,000원→27,900원(10% 할인)·10% 더블쿠폰 시 25,900원, 12/28~2027-01-17 해피뉴어(2026-12-28 13:25 확인)",
+      "startDate": "2026-12-28",
+      "endDate": "2027-01-17",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2510131972&lowerVendNo=LV22036647",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "happyprince-aubry-gloves-2026-12",
+      "type": "groupbuy",
+      "title": "해피프린스 [one size] 오브리 아기 장갑",
+      "brand": "해피프린스 · 키디키디",
+      "category": "방한",
+      "categories": [
+        "방한",
+        "악세사리"
+      ],
+      "seasons": [
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "해피프린스 오브리 아기 장갑(one size), 10,600원→8,480원(20% 할인) · 12/28~1/17 해피뉴어 20% 쿠폰 · 겨울 방한 아기 장갑",
+      "keywords": [
+        "해피프린스",
+        "오브리",
+        "아기장갑",
+        "방한장갑",
+        "키디키디"
+      ],
+      "image": "images/173_happyprince_aubry_gloves.jpg",
+      "imageAlt": "해피프린스 [one size] 오브리 아기 장갑 공식 상품 이미지",
+      "originalPrice": 10600,
+      "price": 8480,
+      "discountRate": 20,
+      "rank": 177,
+      "salesCount": null,
+      "reviewCount": 59,
+      "popularityNote": "[숨은보석] 해피프린스 오브리 아기 장갑 — 리뷰 59건·평점 5.0, 키디키디 실시간 랭킹 177위(전일 200위 밖), 10,600원→8,480원(20% 할인), 12/28~2027-01-17 해피뉴어 20% 쿠폰(2026-12-28 13:25 확인)",
+      "startDate": "2026-12-28",
+      "endDate": "2027-01-17",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2212665145&lowerVendNo=LV22036647",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "happyprince-boni-winter-hat-2026-12",
+      "type": "groupbuy",
+      "title": "해피프린스 [size 48-50] 보니 방한 아기 모자",
+      "brand": "해피프린스 · 키디키디",
+      "category": "모자",
+      "categories": [
+        "모자",
+        "방한"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "해피프린스 보니 방한 아기 모자(size 48-50), 26,800원→21,440원(20% 할인) · 12/28~1/17 해피뉴어 20% 쿠폰 · 선착순 10% 더블쿠폰 적용 시 19,440원 · BEST",
+      "keywords": [
+        "해피프린스",
+        "보니",
+        "방한모자",
+        "아기모자",
+        "키디키디"
+      ],
+      "image": "images/174_happyprince_boni_winter_hat.jpg",
+      "imageAlt": "해피프린스 [size 48-50] 보니 방한 아기 모자 공식 상품 이미지",
+      "originalPrice": 26800,
+      "price": 21440,
+      "discountRate": 20,
+      "rank": 173,
+      "salesCount": null,
+      "reviewCount": 42,
+      "popularityNote": "[숨은보석] 해피프린스 보니 방한 아기 모자 — 리뷰 42건·평점 5.0·BEST, 키디키디 실시간 랭킹 173위(전일 161위), 26,800원→21,440원(20% 할인)·10% 더블쿠폰 시 19,440원, 12/28~2027-01-17 해피뉴어(2026-12-28 13:25 확인)",
+      "startDate": "2026-12-28",
+      "endDate": "2027-01-17",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2212665231&lowerVendNo=LV22036647",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "happyprince-deli-snow-pants-2026-12",
+      "type": "groupbuy",
+      "title": "해피프린스 [size 80-110] 델리 패딩 아기 스노우 바지",
+      "brand": "해피프린스 · 키디키디",
+      "category": "하의",
+      "categories": [
+        "하의",
+        "방한"
+      ],
+      "seasons": [
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "해피프린스 델리 패딩 아기 스노우 바지(size 80-110), 32,000원→25,600원(20% 할인) · 12/28~1/17 해피뉴어 20% 쿠폰 · 선착순 10% 더블쿠폰 적용 시 23,600원 · BEST·HIT",
+      "keywords": [
+        "해피프린스",
+        "델리",
+        "스노우바지",
+        "패딩바지",
+        "키디키디"
+      ],
+      "image": "images/175_happyprince_deli_snow_pants.jpg",
+      "imageAlt": "해피프린스 [size 80-110] 델리 패딩 아기 스노우 바지 공식 상품 이미지",
+      "originalPrice": 32000,
+      "price": 25600,
+      "discountRate": 20,
+      "rank": 72,
+      "salesCount": null,
+      "reviewCount": 16,
+      "popularityNote": "[급상승 라이징템] 해피프린스 델리 패딩 아기 스노우 바지 — 리뷰 16건·평점 5.0·BEST·HIT, 키디키디 실시간 랭킹 72위 신규 진입(전일 200위 밖), 32,000원→25,600원(20% 할인)·10% 더블쿠폰 시 23,600원, 12/28~2027-01-17(2026-12-28 13:25 확인)",
+      "startDate": "2026-12-28",
+      "endDate": "2027-01-17",
+      "url": "https://kidikidi.elandmall.co.kr/i/item?itemNo=2311724118&lowerVendNo=LV22036647",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "econde-sleep-vest-cream-2026-12",
+      "type": "item",
+      "title": "에콘드 수면조끼_크림",
+      "brand": "에콘드(ECHOND) · 29CM",
+      "category": "잠옷",
+      "categories": [
+        "잠옷",
+        "방한"
+      ],
+      "seasons": [
+        "가을",
+        "겨울"
+      ],
+      "ageTag": "유아·아동",
+      "point": "에콘드 수면조끼_크림, 42,000원 · 29CM 키즈 실시간 베스트 50위 · 리뷰 1,808건·평점 5.0·하트 10,754",
+      "keywords": [
+        "에콘드",
+        "수면조끼",
+        "크림",
+        "아기수면조끼",
+        "29CM"
+      ],
+      "image": "images/176_econde_sleep_vest.jpg",
+      "imageAlt": "에콘드 수면조끼_크림 공식 상품 이미지",
+      "originalPrice": 42000,
+      "price": 42000,
+      "discountRate": 0,
+      "rank": 50,
+      "salesCount": null,
+      "reviewCount": 1808,
+      "popularityNote": "[국민템] 에콘드 수면조끼_크림 — 리뷰 1,808건·평점 5.0·하트 10,754, 29CM 키즈 실시간 베스트 50위(전일 100위 밖→신규 진입), 42,000원, 아기 수면조끼 베스트셀러(2026-12-28 13:27 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/555363",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "tackaon-ecozen-4div-tray-set-2026-12",
+      "type": "item",
+      "title": "탁가온 네모 에코젠 4구식판+전용 볼 SET",
+      "brand": "탁가온(TACKAON) · 29CM",
+      "category": "유아식",
+      "categories": [
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "탁가온 네모 에코젠 4구식판+전용 볼 SET, 28,900원 · 29CM 키즈 실시간 베스트 62위 · 리뷰 237건·평점 5.0 · 새학기 식판 선점",
+      "keywords": [
+        "탁가온",
+        "에코젠",
+        "4구식판",
+        "유아식판",
+        "29CM"
+      ],
+      "image": "images/177_tackaon_4div_tray.jpg",
+      "imageAlt": "탁가온 네모 에코젠 4구식판+전용 볼 SET 공식 상품 이미지",
+      "originalPrice": 28900,
+      "price": 28900,
+      "discountRate": 0,
+      "rank": 62,
+      "salesCount": null,
+      "reviewCount": 237,
+      "popularityNote": "[숨은보석] 탁가온 네모 에코젠 4구식판+전용 볼 SET — 리뷰 237건·평점 5.0·하트 3,422, 29CM 키즈 실시간 베스트 62위, 28,900원, 새학기 어린이집·유치원 4구 식판 선점(2026-12-28 13:27 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/2831027",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "musinsa-std-rugby-shirt-2026-12",
+      "type": "item",
+      "title": "무신사 스탠다드 키즈 스트라이프 럭비 셔츠 [네이비/그린]",
+      "brand": "무신사 스탠다드 키즈 · 무신사",
+      "category": "상의",
+      "categories": [
+        "상의"
+      ],
+      "seasons": [
+        "봄",
+        "가을"
+      ],
+      "ageTag": "유아·아동",
+      "point": "무신사 스탠다드 키즈 스트라이프 럭비 셔츠 [네이비/그린], 39,900원→29,890원(25% 할인) · 봄 간절기·새학기 등원룩 선점",
+      "keywords": [
+        "무신사스탠다드키즈",
+        "럭비셔츠",
+        "스트라이프셔츠",
+        "등원룩",
+        "무신사"
+      ],
+      "image": "images/178_musinsa_rugby_shirt.jpg",
+      "imageAlt": "무신사 스탠다드 키즈 스트라이프 럭비 셔츠 [네이비/그린] 공식 상품 이미지",
+      "originalPrice": 39900,
+      "price": 29890,
+      "discountRate": 25,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 454,
+      "popularityNote": "[숨은보석] 무신사 스탠다드 키즈 스트라이프 럭비 셔츠 [네이비/그린] — 무신사 키즈 리뷰순 49위, 리뷰 454건·평점 4.9, 39,900원→29,890원(25% 할인), 봄 간절기·새학기 등원룩 선점(2026-12-28 13:26 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/3034264",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "musinsa-std-skate-socks-5pack-2026-12",
+      "type": "item",
+      "title": "무신사 스탠다드 키즈 스케이트 삭스 5팩 [화이트]",
+      "brand": "무신사 스탠다드 키즈 · 무신사",
+      "category": "악세사리",
+      "categories": [
+        "악세사리"
+      ],
+      "seasons": [
+        "사계절",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "무신사 스탠다드 키즈 스케이트 삭스 5팩 [화이트], 15,900원→11,090원(30% 할인) · 새학기 등원룩 양말 5팩",
+      "keywords": [
+        "무신사스탠다드키즈",
+        "스케이트삭스",
+        "양말5팩",
+        "화이트양말",
+        "무신사"
+      ],
+      "image": "images/179_musinsa_skate_socks_5pack.jpg",
+      "imageAlt": "무신사 스탠다드 키즈 스케이트 삭스 5팩 [화이트] 공식 상품 이미지",
+      "originalPrice": 15900,
+      "price": 11090,
+      "discountRate": 30,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 842,
+      "popularityNote": "[국민템] 무신사 스탠다드 키즈 스케이트 삭스 5팩 [화이트] — 무신사 키즈 리뷰순 14위, 리뷰 842건·평점 4.8, 15,900원→11,090원(30% 할인), 새학기 등원룩 양말 5팩 선점(2026-12-28 13:26 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/2738093",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "bebecook-korean-side-dish-13-2026-12",
+      "type": "item",
+      "title": "[베이비본죽] 13개월 이후 한식 반찬 13종 (택1)",
+      "brand": "베이비본죽 · 마켓컬리",
+      "category": "유아식",
+      "categories": [
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "[베이비본죽] 13개월 이후 한식 반찬 13종(택1), 4,900원→4,410원(10% 할인) · 후기 10,903건 · 설 명절·장거리 귀성 간편식 선점",
+      "keywords": [
+        "베이비본죽",
+        "한식반찬",
+        "유아반찬",
+        "13종",
+        "마켓컬리"
+      ],
+      "image": "images/180_bebecook_korean_side_dish_13.jpg",
+      "imageAlt": "[베이비본죽] 13개월 이후 한식 반찬 13종 (택1) 공식 상품 이미지",
+      "originalPrice": 4900,
+      "price": 4410,
+      "discountRate": 10,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 10903,
+      "popularityNote": "[국민템] 베이비본죽 13개월 이후 한식 반찬 13종 — 마켓컬리 후기 10,903건(평점 표기 없음), 4,900원→4,410원(10% 할인), 13개월 이후 유아 한식 반찬 13종, 설 명절·장거리 귀성 식사 준비 선점(2026-12-28 13:28 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.kurly.com/goods/5125442",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "bebecook-seolleongtang-2026-12",
+      "type": "item",
+      "title": "[베이비본죽] 설렁탕",
+      "brand": "베이비본죽 · 마켓컬리",
+      "category": "유아식",
+      "categories": [
+        "유아식"
+      ],
+      "seasons": [
+        "사계절"
+      ],
+      "ageTag": "유아·아동",
+      "point": "[베이비본죽] 설렁탕(150g), 5,500원→4,950원(10% 할인) · 후기 2,385건 · 설 명절 선점",
+      "keywords": [
+        "베이비본죽",
+        "설렁탕",
+        "유아식",
+        "이유식",
+        "마켓컬리"
+      ],
+      "image": "images/181_bebecook_seolleongtang.jpg",
+      "imageAlt": "[베이비본죽] 설렁탕 공식 상품 이미지",
+      "originalPrice": 5500,
+      "price": 4950,
+      "discountRate": 10,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 2385,
+      "popularityNote": "[국민템] 베이비본죽 설렁탕 — 마켓컬리 후기 2,385건(평점 표기 없음), 5,500원→4,950원(10% 할인), 150g, 설 명절 한 끼 유아 설렁탕 선점(2026-12-28 13:28 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.kurly.com/goods/5036418",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "detamy-mone-kangaroo-suit-2026-12",
+      "type": "item",
+      "title": "드타미프로젝트 [BABY] 모네ST캥거루슈트",
+      "brand": "드타미프로젝트(DETAMY PROJECT) · 29CM",
+      "category": "한벌옷",
+      "categories": [
+        "한벌옷"
+      ],
+      "seasons": [
+        "가을",
+        "겨울",
+        "봄"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "드타미프로젝트 [BABY] 모네ST캥거루슈트, 44,900원 · 30% 쿠폰 적용 시 31,430원(30% 할인) · 29CM 키즈 실시간 베스트 7위",
+      "keywords": [
+        "드타미프로젝트",
+        "모네ST",
+        "캥거루슈트",
+        "베이비슈트",
+        "29CM"
+      ],
+      "image": "images/182_detamy_kangaroo_suit.jpg",
+      "imageAlt": "드타미프로젝트 [BABY] 모네ST캥거루슈트 공식 상품 이미지",
+      "originalPrice": 44900,
+      "price": 44900,
+      "discountRate": 0,
+      "rank": 7,
+      "salesCount": null,
+      "reviewCount": 128,
+      "popularityNote": "[급상승 라이징템] 드타미프로젝트 [BABY] 모네ST캥거루슈트 — 29CM 키즈 실시간 베스트 전일 100위 밖→7위 신규 진입, 리뷰 128건·평점 5.0·하트 3,588, 44,900원·30% 쿠폰 시 31,430원(2026-12-28 13:27 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.29cm.co.kr/products/3829950",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "micro-kickboard-maxi-t-deluxe-led-2026-12",
+      "type": "item",
+      "title": "마이크로킥보드 맥시T 디럭스 LED (색상선택)",
+      "brand": "마이크로킥보드 · 무신사",
+      "category": "나들이",
+      "categories": [
+        "나들이"
+      ],
+      "seasons": [
+        "사계절",
+        "봄"
+      ],
+      "ageTag": "유아·아동",
+      "point": "마이크로킥보드 맥시T 디럭스 LED (색상선택), 253,000원→242,880원(4% 할인) · 리뷰 622건·평점 5.0 · 봄 나들이 선점",
+      "keywords": [
+        "마이크로킥보드",
+        "맥시T",
+        "디럭스LED",
+        "킥보드",
+        "무신사"
+      ],
+      "image": "images/183_micro_kickboard_maxit_led.jpg",
+      "imageAlt": "마이크로킥보드 맥시T 디럭스 LED (색상선택) 공식 상품 이미지",
+      "originalPrice": 253000,
+      "price": 242880,
+      "discountRate": 4,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 622,
+      "popularityNote": "[국민템] 마이크로킥보드 맥시T 디럭스 LED — 무신사 키즈 리뷰순 25위, 리뷰 622건·평점 5.0, 253,000원→242,880원(4% 할인), 봄 나들이 선점(라이브 맥시T 프로와 다른 모델)(2026-12-28 13:26 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.musinsa.com/products/3057566",
+      "addedAt": "2026-12-28"
+    },
+    {
+      "id": "putto-watery-sun-lotion-2026-12",
+      "type": "item",
+      "title": "퓨토 워터리 선로션 70ml SPF50+ PA++++",
+      "brand": "퓨토(Putto) · 아가방몰",
+      "category": "위생",
+      "categories": [
+        "위생"
+      ],
+      "seasons": [
+        "사계절",
+        "봄"
+      ],
+      "ageTag": "신생아·영아",
+      "point": "퓨토 워터리 선로션 70ml SPF50+ PA++++, 22,000원→19,800원(10% 할인) · 리뷰 186건·평점 4.8 · 봄 나들이 유아 논나노 무기자차 선로션 선점",
+      "keywords": [
+        "퓨토",
+        "워터리선로션",
+        "선로션",
+        "무기자차",
+        "아가방몰"
+      ],
+      "image": "images/184_putto_watery_sun_lotion.jpg",
+      "imageAlt": "퓨토 워터리 선로션 70ml SPF50+ PA++++ 공식 상품 이미지",
+      "originalPrice": 22000,
+      "price": 19800,
+      "discountRate": 10,
+      "rank": null,
+      "salesCount": null,
+      "reviewCount": 186,
+      "popularityNote": "[숨은보석] 퓨토 워터리 선로션 70ml SPF50+ PA++++ — 아가방 공식몰 리뷰 186건·평점 4.8, 소비자가 22,000원→19,800원(10% 할인), InStock, 논나노 무기자차 워터리 선로션으로 봄 나들이 자외선 차단 선점(2026-12-28 13:30 확인)",
+      "startDate": null,
+      "endDate": null,
+      "url": "https://www.agabangmall.com/product/퓨토-워터리-선로션-70ml/52415/",
+      "addedAt": "2026-12-28"
     }
   ]
 }
