@@ -583,12 +583,27 @@
     return img;
   }
 
+  // GA4 구매·외부 링크 클릭 추적 — gtag가 없거나 실패해도 페이지 동작에는 영향 없음
+  function trackItemClick(item) {
+    try {
+      if (typeof window.gtag !== 'function') return;
+      window.gtag('event', 'item_click', {
+        item_id: item.id,
+        item_title: item.title,
+        store: item.source ? item.source.label : '',
+        is_affiliate: item.affiliate ? 'yes' : 'no',
+        item_type: item.type === 'groupbuy' ? 'gonggu' : 'item',
+      });
+    } catch (err) { /* 추적 실패는 무시 */ }
+  }
+
   function makeExternalLink(item, className) {
     const link = document.createElement('a');
     link.className = className;
     link.href = item.url;
     link.target = '_blank';
     link.rel = item.affiliate ? 'sponsored noopener noreferrer' : 'noopener noreferrer';
+    link.addEventListener('click', () => trackItemClick(item));
     return link;
   }
 
