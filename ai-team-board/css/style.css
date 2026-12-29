@@ -1881,3 +1881,115 @@ select.input {
   .chat-tags { gap: 3px; }
   .chat-room-tag { font-size: 10px; padding: 1px 6px; }
 }
+
+/* ═══════════════════════════════════════════════════════════
+   ⚡ 12-29 1안 — 완료 기본 숨김 · 상단 1줄 요약(사용량·체크 기본 접힘) · 카드 압축
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── 상단 1줄 요약 바 + 사용량 패널 (기본 접힘) ── */
+.usage-panel { padding: 0; overflow: hidden; }
+.summary-bar {
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 11px 7px 12px; min-height: 40px;
+}
+.summary-text {
+  flex: 1 1 auto; min-width: 0;
+  font-size: 12.5px; font-weight: 800; color: var(--ink);
+  letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.summary-toggle, .check-toggle {
+  flex: 0 0 auto;
+  height: 28px; padding: 0 10px; border-radius: 999px;
+  border: 1px solid var(--line); background: #fbfcfe; color: var(--ink-2);
+  font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 3px;
+}
+.summary-toggle:hover, .check-toggle:hover { background: #f1f3f7; border-color: #d6dae3; }
+.summary-toggle[aria-expanded="true"], .check-toggle[aria-expanded="true"] {
+  background: var(--accent-weak); border-color: #cddcf7; color: #17418f;
+}
+.usage-body { padding: 0 14px 12px; }
+.usage-body[hidden] { display: none; }
+.usage-body .usage-head { padding-top: 8px; border-top: 1px dashed var(--line-2); }
+
+/* ── 자가 완료 체크 패널 (기본 접힘) ── */
+.check-panel { padding: 0; overflow: hidden; }
+.check-head { padding: 7px 11px 7px 12px; min-height: 40px; }
+.check-body { padding: 0 14px 12px; }
+.check-body[hidden] { display: none; }
+.check-body .panel-sub { padding-top: 8px; border-top: 1px dashed var(--line-2); }
+
+/* ── 목록 머리: 완료 N건 보기/숨기기 · 완료 카드 정리 ── */
+.list-head { align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.list-tools { margin-left: auto; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.done-toggle, .done-clean {
+  height: 28px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: #fbfcfe; color: var(--ink-2); font-size: 11.5px; font-weight: 800;
+  display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; cursor: pointer;
+}
+.done-toggle:hover { background: #f1f3f7; border-color: #d6dae3; }
+.done-toggle.is-on { background: var(--done-bg); border-color: var(--done-line); color: #1b6b34; }
+.done-clean { color: #a32a2a; border-color: #f3cfcf; background: #fdf6f6; }
+.done-clean:hover { background: #fdecec; border-color: #e9b4b4; }
+.done-toggle[hidden], .done-clean[hidden], .done-toggle[hidden]:hover { display: none; }
+
+/* ── 상태 요약 4칸 압축 ── */
+.stats { gap: 6px; }
+.stat { display: flex; align-items: baseline; justify-content: center; gap: 5px; padding: 4px 6px 5px; }
+.stat b { font-size: 15px; }
+.stat span { font-size: 10.5px; }
+
+/* ── 지시 작성 접힌 머리 압축 ── */
+.composer summary { padding: 9px 12px; }
+.composer-sum { font-size: 13.5px; }
+
+/* ── 작업 카드 높이 압축 (모바일 한 화면 카드 3~5장) ── */
+.task-list { gap: 7px; margin-top: 5px; }
+.card { padding: 8px 10px 8px 11px; gap: 5px; border-radius: 12px; }
+.card .pill { height: 20px; padding: 0 7px; font-size: 11px; }
+.card .arrow { font-size: 11px; }
+.card-x { font-size: 13px; padding: 0 3px; line-height: 1.1; }
+.card-title {
+  font-size: 13px; line-height: 1.35;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card-body { font-size: 11.5px; line-height: 1.45; -webkit-line-clamp: 2; cursor: pointer; }
+.more-btn { font-size: 10.5px; }
+.card-meta { font-size: 10.5px; gap: 2px 6px; }
+.card-meta .track { padding: 0 5px; border-radius: 5px; }
+.chain { font-size: 10.5px; padding: 1px 6px; }
+.status-row { padding: 2px; border-radius: 8px; gap: 3px; }
+.stbtn { height: 24px; font-size: 10.5px; border-radius: 6px; }
+.card-actions { flex-wrap: nowrap; overflow-x: auto; gap: 4px; scrollbar-width: none; }
+.card-actions::-webkit-scrollbar { display: none; }
+.card-actions .btn {
+  flex: 0 0 auto; height: 26px; padding: 0 8px; font-size: 10.5px;
+  border-radius: 7px; font-weight: 700; white-space: nowrap;
+}
+.handoff { padding-top: 6px; gap: 5px; }
+.handoff-row .input { height: 32px; }
+
+@media (max-width: 700px) {
+  #tab-board > * + * { margin-top: 8px; }
+  .wrap { padding-top: 10px; }
+  .summary-bar { padding: 6px 10px; min-height: 38px; gap: 6px; }
+  .summary-text { font-size: 12px; }
+  .summary-toggle, .check-toggle, .done-toggle, .done-clean { height: 27px; padding: 0 8px; font-size: 11px; }
+  .usage-body { padding: 0 10px 10px; }
+  .check-head { padding: 6px 10px; min-height: 38px; gap: 5px; }
+  .check-body { padding: 0 10px 10px; }
+  .check-panel.is-collapsed .check-updated,
+  .check-panel.is-collapsed #btnAddCheck { display: none; }
+  .filter-block { gap: 4px; }
+  .chip { height: 30px; font-size: 12px; padding: 0 9px; }
+  .chips--status .chip { height: 25px; font-size: 11px; }
+  .composer summary { padding: 8px 10px; }
+  .composer-hint { display: none; }
+  .list-tools { gap: 4px; }
+  .card { padding: 7px 9px 7px 10px; gap: 4px; }
+}
+@media (max-width: 420px) {
+  .card-actions .btn { flex: 0 0 auto; }
+  .stat b { font-size: 14px; }
+}

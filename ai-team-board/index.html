@@ -15,7 +15,7 @@
 <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./css/style.css?v=20261227c">
+<link rel="stylesheet" href="./css/style.css?v=20261229a">
 </head>
 <body>
 
@@ -76,34 +76,43 @@
   <!-- ══════════════ 작업보드 ══════════════ -->
   <section id="tab-board" class="tab-panel">
 
-    <!-- ══════════════ 🔋 AI 사용량 · 한도 (6인 · 3줄 지표) ══════════════ -->
-    <section class="usage-panel" id="usagePanel" aria-labelledby="usageTitle">
-      <div class="usage-head">
-        <h2 class="panel-title" id="usageTitle">🔋 AI 사용량 · 한도</h2>
-        <span class="usage-sum" id="usageSum">불러오는 중…</span>
-        <span class="usage-updated" id="usageUpdated"></span>
+    <!-- ══════════════ 🔋 상단 1줄 요약 바 + AI 사용량 · 한도 (기본 접힘) ══════════════ -->
+    <section class="usage-panel is-collapsed" id="usagePanel" aria-labelledby="usageTitle">
+      <div class="summary-bar" id="summaryBar">
+        <span class="summary-text" id="summaryText">불러오는 중…</span>
+        <button class="summary-toggle" id="usageToggle" type="button" aria-expanded="false" aria-controls="usageBody">자세히 펼치기 ▾</button>
       </div>
-      <p class="panel-sub"><b>국내비서 1~4</b>는 <b>I2V 잔여 컷</b> 게이지가 메인입니다. 주간 무료·토큰·리셋은 한 줄 요약, 긴 설명·이력과 <b>✏️ 갱신</b>은 카드의 <b>세부 보기</b>에 접혀 있습니다.</p>
-      <div class="usage-grid" id="usageGrid" aria-live="polite"></div>
-      <details class="usage-memo" id="usageMemoBox">
-        <summary>
-          <span>🖊 지원 AI 메모</span>
-          <span class="usage-memo-hint">키링 · 부이 · GPT · 클로드 · 제미나이 — 실시간 사용량 API 없음 · 수동 메모</span>
-        </summary>
-        <div class="usage-memo-list" id="usageMemoList"></div>
-      </details>
+      <div class="usage-body" id="usageBody" hidden>
+        <div class="usage-head">
+          <h2 class="panel-title" id="usageTitle">🔋 AI 사용량 · 한도</h2>
+          <span class="usage-sum" id="usageSum">불러오는 중…</span>
+          <span class="usage-updated" id="usageUpdated"></span>
+        </div>
+        <p class="panel-sub"><b>국내비서 1~4</b>는 <b>I2V 잔여 컷</b> 게이지가 메인입니다. 주간 무료·토큰·리셋은 한 줄 요약, 긴 설명·이력과 <b>✏️ 갱신</b>은 카드의 <b>세부 보기</b>에 접혀 있습니다.</p>
+        <div class="usage-grid" id="usageGrid" aria-live="polite"></div>
+        <details class="usage-memo" id="usageMemoBox">
+          <summary>
+            <span>🖊 지원 AI 메모</span>
+            <span class="usage-memo-hint">키링 · 부이 · GPT · 클로드 · 제미나이 — 실시간 사용량 API 없음 · 수동 메모</span>
+          </summary>
+          <div class="usage-memo-list" id="usageMemoList"></div>
+        </details>
+      </div>
     </section>
 
-    <!-- ══════════════ ✅ 자가 완료 체크 (지가 일한 거 지가 체크) ══════════════ -->
-    <section class="check-panel" id="checkPanel" aria-labelledby="checkTitle">
+    <!-- ══════════════ ✅ 자가 완료 체크 (지가 일한 거 지가 체크 · 기본 접힘) ══════════════ -->
+    <section class="check-panel is-collapsed" id="checkPanel" aria-labelledby="checkTitle">
       <div class="check-head">
         <h2 class="panel-title" id="checkTitle">✅ 자가 완료 체크</h2>
         <span class="check-sum" id="checkSum">불러오는 중…</span>
         <span class="check-updated" id="checkUpdated"></span>
         <button class="btn ghost sm" id="btnAddCheck" type="button">＋ 오늘 할 일 추가</button>
+        <button class="btn ghost sm check-toggle" id="checkToggle" type="button" aria-expanded="false" aria-controls="checkBody">펼치기 ▾</button>
       </div>
-      <p class="panel-sub">담당 AI가 작업을 마치면 <b>스스로 체크</b>합니다 — 누르면 <b>완료 시각 · 체크한 담당자</b>가 자동 기록되고, 증빙 링크는 <b>✏️</b>로 남깁니다. (기준일 <span id="checkDate">2026-12-18</span>)</p>
-      <div class="check-grid" id="checkGrid" aria-live="polite"></div>
+      <div class="check-body" id="checkBody" hidden>
+        <p class="panel-sub">담당 AI가 작업을 마치면 <b>스스로 체크</b>합니다 — 누르면 <b>완료 시각 · 체크한 담당자</b>가 자동 기록되고, 증빙 링크는 <b>✏️</b>로 남깁니다. (기준일 <span id="checkDate">2026-12-18</span>)</p>
+        <div class="check-grid" id="checkGrid" aria-live="polite"></div>
+      </div>
     </section>
 
     <div class="stats" id="stats" aria-label="상태별 작업 수"></div>
@@ -113,7 +122,7 @@
       <div class="chips chips--status" id="statusChips" role="group" aria-label="상태 필터"></div>
     </div>
 
-    <details class="composer" id="composer" open>
+    <details class="composer" id="composer">
       <summary>
         <span class="composer-sum">✍️ 새 지시 · 바톤 넘기기</span>
         <span class="composer-hint">호출할 AI를 고르고 지시를 적으면 바로 보드에 올라갑니다</span>
@@ -155,6 +164,10 @@
     <div class="list-head">
       <h2 id="listTitle">전체 작업</h2>
       <span id="listCount" class="list-count"></span>
+      <div class="list-tools">
+        <button id="doneToggle" class="done-toggle" type="button" aria-pressed="false" hidden>완료 0건 보기</button>
+        <button id="doneClean" class="done-clean" type="button" hidden>🧹 완료 카드 정리</button>
+      </div>
     </div>
 
     <div id="taskList" class="task-list" aria-live="polite"></div>
@@ -609,6 +622,6 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
-<script src="./js/app.js?v=20261227c"></script>
+<script src="./js/app.js?v=20261229a"></script>
 </body>
 </html>

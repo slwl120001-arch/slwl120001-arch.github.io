@@ -236,6 +236,9 @@
     meta: {},         // 보드 기준 시각 등
     filterMember: 'all',
     filterStatus: 'all',
+    hideDone: true,      // 완료(done) 카드 기본 숨김 — 데이터는 그대로, 화면 표시만
+    showUsage: false,    // 상단 사용량·한도 패널 기본 접힘
+    showChecks: false,   // 자가 완료 체크 패널 기본 접힘
     me: 'haribo',
     sync: 'connecting',    // connecting | live | error
     lastSync: null,
@@ -796,10 +799,8 @@
     var nameLabel = document.getElementById('myNameLabel');
     if (nameLabel) nameLabel.textContent = '@' + person(state.me).name;
 
-    if (window.matchMedia && window.matchMedia('(max-width: 640px)').matches) {
-      var comp = document.getElementById('composer');
-      if (comp) comp.open = false;
-    }
+    var comp = document.getElementById('composer');
+    if (comp) comp.open = false;   // 새 지시 작성 폼은 접힌 상태로 시작 (누르면 펼침)
     render();
     startUsageClock();
   }
@@ -830,6 +831,9 @@
     state.openBody = {};
     state.editingGuide = null;
     state.sync = 'connecting';
+    state.hideDone = true;
+    state.showUsage = false;
+    state.showChecks = false;
     var root = document.getElementById('appRoot');
     if (root) { root.innerHTML = ''; root.hidden = true; }
     boardMounted = false;
@@ -1040,6 +1044,86 @@
     }).length;
   }
 
+  // 완료 카드 목록 · 24시간 이상 지난 완료 카드(일괄 정리 대상)
+  function doneTasks() {
+    return taskListArray().filter(function (t) { return t.status === 'done'; });
+  }
+  function doneCleanTargets() {
+    var done = doneTasks();
+    var cutoff = Date.now() - 24 * 3600 * 1000;
+    var old = done.filter(function (t) {
+      var ts = Number(t.doneAt || t.updatedAt || t.createdAt || 0);
+      return ts > 0 && ts < cutoff;
+    });
+    return { done: done, old: old };
+  }
+
+  // 상단 1줄 요약 바 — I2V 잔여 컷(국내비서 1~4 합계) · 진행 · 대기 · 완료
+  function i2vRemainTotal() {
+    var total = 0, has = false;
+    usageList().forEach(function (u) {
+      var iv = i2vInfo(u);
+      if (iv.has) { total += iv.remain; has = true; }
+    });
+    return has ? total : null;
+  }
+
+  function renderSummaryBar() {
+    var el = $('summaryText');
+    if (!el) return;
+    var c = counts();
+    var active = c.doing + c.review;
+    var i2v = i2vRemainTotal();
+    var parts = [];
+    if (i2v !== null) parts.push('🔋 I2V 잔여 ' + i2v + '컷');
+    parts.push('진행 ' + active);
+    parts.push('대기 ' + c.wait);
+    parts.push('완료 ' + c.done);
+    el.textContent = state.remoteLoaded ? parts.join(' · ') : '불러오는 중…';
+    el.title = state.remoteLoaded
+      ? 'I2V 잔여 ' + (i2v === null ? '-' : i2v + '컷') + ' · 진행 ' + active + ' (진행중 ' + c.doing + ' · 검수중 ' + c.review + ') · 대기 ' + c.wait + ' · 완료 ' + c.done
+      : '보드 데이터를 불러오는 중';
+    var tg = $('usageToggle');
+    if (tg) {
+      tg.textContent = state.showUsage ? '접기 ▴' : '자세히 펼치기 ▾';
+      tg.setAttribute('aria-expanded', state.showUsage ? 'true' : 'false');
+    }
+    var body = $('usageBody');
+    if (body) body.hidden = !state.showUsage;
+    var panel = $('usagePanel');
+    if (panel) panel.classList.toggle('is-collapsed', !state.showUsage);
+  }
+
+  function renderCheckToggle() {
+    var tg = $('checkToggle');
+    if (!tg) return;
+    tg.textContent = state.showChecks ? '접기 ▴' : '펼치기 ▾';
+    tg.setAttribute('aria-expanded', state.showChecks ? 'true' : 'false');
+    var body = $('checkBody');
+    if (body) body.hidden = !state.showChecks;
+    var panel = $('checkPanel');
+    if (panel) panel.classList.toggle('is-collapsed', !state.showChecks);
+  }
+
+  function renderDoneTools() {
+    var tg = $('doneToggle');
+    var cl = $('doneClean');
+    if (!tg) return;
+    var info = doneCleanTargets();
+    var n = info.done.length;
+    tg.hidden = (n === 0);
+    tg.textContent = state.hideDone ? '완료 ' + n + '건 보기' : '완료 숨기기';
+    tg.classList.toggle('is-on', !state.hideDone);
+    tg.setAttribute('aria-pressed', state.hideDone ? 'false' : 'true');
+    if (cl) {
+      cl.hidden = (n === 0);
+      cl.textContent = '🧹 완료 카드 정리' + (info.old.length ? ' (' + info.old.length + ')' : '');
+      cl.title = info.old.length
+        ? '24시간 이상 지난 완료 카드 ' + info.old.length + '건을 정리합니다'
+        : '24시간 지난 완료 카드가 없어 완료 카드 ' + n + '건을 정리합니다';
+    }
+  }
+
   function renderStats() {
     var c = counts();
     var rows = [
@@ -1107,7 +1191,7 @@
           '</div>' +
           '<button class="card-x" data-act="delete" type="button" aria-label="이 작업 삭제">✕</button>' +
         '</div>' +
-        '<h3 class="card-title">' + esc(title) + '</h3>' +
+        '<h3 class="card-title" title="' + esc(title) + '">' + esc(title) + '</h3>' +
         (body && !redundantBody ? '<p class="card-body' + (open ? ' open' : '') + '">' + esc(body) + '</p><button class="more-btn" data-act="more" type="button" hidden>' + (open ? '접기' : '더 보기') + '</button>' : '') +
         chain +
         '<div class="card-meta">' +
@@ -1148,7 +1232,12 @@
         // 내가 보낸 것도 보이게: 필터는 '받는 쪽' 기준이 원칙
         if (mkey(t.from) !== state.filterMember) return false;
       }
-      if (state.filterStatus !== 'all' && t.status !== state.filterStatus) return false;
+      if (state.filterStatus !== 'all') {
+        if (t.status !== state.filterStatus) return false;
+      } else if (state.hideDone && t.status === 'done') {
+        // 기본 숨김 — 완료 카드는 지우지 않고 표시만 숨긴다
+        return false;
+      }
       return true;
     });
 
@@ -1159,15 +1248,18 @@
       return (b.updatedAt || 0) - (a.updatedAt || 0);
     });
 
+    var hiddenDone = (state.filterStatus === 'all' && state.hideDone) ? doneTasks().length : 0;
     var title = state.filterMember === 'all' ? '전체 작업' : '@' + person(state.filterMember).name + ' 작업';
     if (state.filterStatus !== 'all') title += ' · ' + statusLabel(state.filterStatus);
     $('listTitle').textContent = title;
     $('listCount').textContent = list.length + '건';
 
     if (!list.length) {
-      $('taskList').innerHTML = '<div class="empty"><b>조건에 맞는 작업이 없습니다</b>' +
-        (state.filterMember !== 'all' ? '@' + esc(person(state.filterMember).name) + '에게 온 작업이 아직 없어요. ' : '') +
-        '위 <b>새 지시</b>에서 바로 하나 올려 보세요.</div>';
+      var onlyHidden = (hiddenDone && state.filterMember === 'all');
+      $('taskList').innerHTML = '<div class="empty"><b>' + (onlyHidden ? '지금 할 일이 없습니다 — 완료 카드 ' + hiddenDone + '건만 있어요' : '조건에 맞는 작업이 없습니다') + '</b>' +
+        (onlyHidden ? '<b>완료 ' + hiddenDone + '건 보기</b>를 누르면 완료 카드를 볼 수 있어요.' :
+          (state.filterMember !== 'all' ? '@' + esc(person(state.filterMember).name) + '에게 온 작업이 아직 없어요. ' : '') +
+          '위 <b>새 지시</b>에서 바로 하나 올려 보세요.') + '</div>';
       return;
     }
     $('taskList').innerHTML = list.map(cardHTML).join('');
@@ -2716,8 +2808,11 @@
     renderUsageMemos();
     renderChecks();
     renderStats();
+    renderSummaryBar();
+    renderCheckToggle();
     renderChips();
     renderTasks();
+    renderDoneTools();
     renderGuides();
     renderGuideTables();
     renderPaste();
@@ -2884,8 +2979,45 @@
       var chip = e.target.closest('.chip');
       if (!chip) return;
       state.filterStatus = chip.getAttribute('data-status');
+      if (state.filterStatus === 'done' && state.hideDone) state.hideDone = false;
       renderChips();
       renderTasks();
+      renderDoneTools();
+    });
+
+    // ⚡ 1안 — 상단 요약 바 펼치기 · 자가 체크 펼치기 · 완료 N건 보기/숨기기 · 완료 카드 정리
+    $('usageToggle').addEventListener('click', function () {
+      state.showUsage = !state.showUsage;
+      // 펼치면 기존 사용량 카드와 지원 AI 메모 목록을 함께 보여 준다
+      if (state.showUsage) {
+        var memo = $('usageMemoBox');
+        if (memo) memo.open = true;
+      }
+      renderSummaryBar();
+    });
+    $('checkToggle').addEventListener('click', function () {
+      state.showChecks = !state.showChecks;
+      renderCheckToggle();
+    });
+    $('doneToggle').addEventListener('click', function () {
+      state.hideDone = !state.hideDone;
+      if (state.hideDone && state.filterStatus === 'done') state.filterStatus = 'all';
+      renderChips();
+      renderTasks();
+      renderDoneTools();
+    });
+    $('doneClean').addEventListener('click', function () {
+      var info = doneCleanTargets();
+      if (!info.done.length) { toast('정리할 완료 카드가 없습니다'); return; }
+      var targets = info.old.length ? info.old : info.done;
+      var msg = info.old.length
+        ? '완료 카드 ' + info.done.length + '건 중 24시간 이상 지난 완료 카드 ' + info.old.length + '건을 Firebase에서 지웁니다. 되돌릴 수 없습니다.'
+        : '24시간 이상 지난 완료 카드는 없습니다. 완료 카드 ' + info.done.length + '건을 Firebase에서 지웁니다. 되돌릴 수 없습니다.';
+      askConfirm('완료 카드 정리', msg).then(function (ok) {
+        if (!ok) return;
+        targets.forEach(function (t) { removeTask(t.id); });
+        toast('완료 카드 ' + targets.length + '건을 정리했습니다');
+      });
     });
 
     // 새 지시
@@ -2924,6 +3056,13 @@
       var id = card.getAttribute('data-id');
       var t = state.tasks[id];
       if (!t) return;
+
+      // 설명 글줄임 — 본문을 누르면 펼침/접힘 (기존 '더 보기' 버튼과 같은 동작)
+      if (e.target.closest('.card-body')) {
+        state.openBody[id] = !state.openBody[id];
+        renderTasks();
+        return;
+      }
 
       // 상태 버튼
       var stBtn = e.target.closest('.stbtn');
